@@ -1,0 +1,59 @@
+{
+  "id": "lesson-09",
+  "number": 9,
+  "unit": 5,
+  "titleZh": "他们喜欢做什么",
+  "titlePinyin": "Tāmen xǐhuan zuò shénme",
+  "titleEn": "What do they like doing",
+  "titleIt": "Cosa gli piace fare?",
+  "summaryIt": "Hobby, verbo 喜欢, avverbio 都, suffisso plurale -们 e particella ellittica 呢 (你呢？).",
+  "summaryEn": "Hobbies, verb 喜欢, adverb 都, plural suffix -们, and elliptical question particle 呢 (你呢？).",
+  "slideRefs": [],
+  "vocab": [
+    { "id": "v09-xihuan", "hanzi": "喜欢", "pinyin": "xǐhuan", "pos": "v.", "meaningEn": "to like, to love", "meaningIt": "piacere, amare", "category": "verbs", "lesson": 9, "examples": [{ "zh": "我喜欢上网。", "pinyin": "Wǒ xǐhuan shàng wǎng.", "en": "I like surfing the Internet.", "it": "Mi piace navigare su Internet." }] },
+    { "id": "v09-da", "hanzi": "打", "pinyin": "dǎ", "pos": "v.", "meaningEn": "to hit, to play (ball/taiji)", "meaningIt": "giocare / praticare", "category": "verbs", "lesson": 9, "examples": [{ "zh": "他喜欢打篮球。", "pinyin": "Tā xǐhuan dǎ lánqiú.", "en": "He likes playing basketball.", "it": "Gli piace giocare a basket." }] },
+    { "id": "v09-lanqiu", "hanzi": "篮球", "pinyin": "lánqiú", "pos": "n.", "meaningEn": "basketball", "meaningIt": "pallacanestro, basket", "category": "hobbies", "lesson": 9, "image": "./photo/textbook/basketball.jpg", "examples": [{ "zh": "林木喜欢打篮球。", "pinyin": "Lín Mù xǐhuan dǎ lánqiú.", "en": "Lin Mu likes playing basketball.", "it": "A Lin Mu piace giocare a basket." }] },
+    { "id": "v09-changge", "hanzi": "唱歌", "pinyin": "chàng gē", "pos": "v.", "meaningEn": "to sing (songs)", "meaningIt": "cantare", "category": "hobbies", "lesson": 9, "image": "./photo/textbook/singing.jpg", "examples": [{ "zh": "她喜欢唱歌。", "pinyin": "Tā xǐhuan chàng gē.", "en": "She likes singing.", "it": "Le piace cantare." }] },
+    { "id": "v09-taijiquan", "hanzi": "太极拳", "pinyin": "tàijíquán", "pos": "n.", "meaningEn": "taijiquan (shadow boxing)", "meaningIt": "taijiquan", "category": "hobbies", "lesson": 9, "image": "./photo/textbook/taijiquan.jpg", "examples": [{ "zh": "他喜欢打太极拳。", "pinyin": "Tā xǐhuan dǎ tàijíquán.", "en": "He likes practicing taijiquan.", "it": "Gli piace praticare il taijiquan." }] },
+    { "id": "v09-shangwang", "hanzi": "上网", "pinyin": "shàng wǎng", "pos": "v.", "meaningEn": "to surf the Internet", "meaningIt": "navigare su Internet", "category": "hobbies", "lesson": 9, "image": "./photo/textbook/internet.jpg", "examples": [{ "zh": "她喜欢上网。", "pinyin": "Tā xǐhuan shàng wǎng.", "en": "She likes surfing the Internet.", "it": "Le piace navigare online." }] },
+    { "id": "v09-tamen", "hanzi": "他们", "pinyin": "tāmen", "pos": "pron.", "meaningEn": "they, them", "meaningIt": "loro", "category": "pronouns", "lesson": 9, "examples": [{ "zh": "他们都喜欢吃中国菜。", "pinyin": "Tāmen dōu xǐhuan chī zhōngguócài.", "en": "They all like eating Chinese food.", "it": "A tutti loro piace mangiare cibo cinese." }] },
+    { "id": "v09-dou", "hanzi": "都", "pinyin": "dōu", "pos": "adv.", "meaningEn": "both, all", "meaningIt": "tutti, entrambi", "category": "grammar_numbers", "lesson": 9, "examples": [{ "zh": "他们都喜欢吃中国菜。", "pinyin": "Tāmen dōu xǐhuan chī zhōngguócài.", "en": "They all like Chinese food.", "it": "A tutti loro piace il cibo cinese." }] },
+    { "id": "v09-chi", "hanzi": "吃", "pinyin": "chī", "pos": "v.", "meaningEn": "to eat", "meaningIt": "mangiare", "category": "verbs", "lesson": 9, "examples": [{ "zh": "我喜欢吃中国菜。", "pinyin": "Wǒ xǐhuan chī zhōngguócài.", "en": "I like eating Chinese food.", "it": "Mi piace mangiare cibo cinese." }] },
+    { "id": "v09-zhongguocai", "hanzi": "中国菜", "pinyin": "zhōngguócài", "pos": "n.", "meaningEn": "Chinese food", "meaningIt": "cucina / cibo cinese", "category": "hobbies", "lesson": 9, "image": "./photo/textbook/chinese_food.jpg", "examples": [{ "zh": "他们都喜欢吃中国菜。", "pinyin": "Tāmen dōu xǐhuan chī zhōngguócài.", "en": "They all like Chinese food.", "it": "Tutti amano il cibo cinese." }] },
+    { "id": "v09-ne", "hanzi": "呢", "pinyin": "ne", "pos": "part.", "meaningEn": "elliptical question particle (and you?)", "meaningIt": "particella ellittica (e tu?)", "category": "grammar_numbers", "lesson": 9, "examples": [{ "zh": "我不忙，你呢？", "pinyin": "Wǒ bù máng, nǐ ne?", "en": "I'm not busy, and you?", "it": "Non sono impegnato, e tu?" }] },
+    { "id": "v09-shuijiao", "hanzi": "睡觉", "pinyin": "shuì jiào", "pos": "v.", "meaningEn": "to sleep", "meaningIt": "dormire", "category": "hobbies", "lesson": 9, "image": "./photo/textbook/sleeping.jpg", "examples": [{ "zh": "我喜欢睡觉。", "pinyin": "Wǒ xǐhuan shuì jiào.", "en": "I like sleeping.", "it": "Mi piace dormire." }] }
+  ],
+  "dialogues": [
+    {
+      "id": "d09-main",
+      "titleEn": "Who likes singing?",
+      "titleIt": "A chi piace cantare?",
+      "lines": [
+        { "speaker": "A", "speakerGender": "female", "zh": "林木喜欢做什么？", "pinyin": "Lín Mù xǐhuan zuò shénme?", "en": "What does Lin Mu like doing?", "it": "Cosa piace fare a Lin Mu?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "他喜欢打篮球。", "pinyin": "Tā xǐhuan dǎ lánqiú.", "en": "He likes playing basketball.", "it": "Gli piace giocare a basket." },
+        { "speaker": "A", "speakerGender": "female", "zh": "王方方喜欢做什么？", "pinyin": "Wáng Fāngfāng xǐhuan zuò shénme?", "en": "What does Wang Fangfang like doing?", "it": "Cosa piace fare a Wang Fangfang?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "她喜欢唱歌。", "pinyin": "Tā xǐhuan chàng gē.", "en": "She likes singing.", "it": "Le piace cantare." },
+        { "speaker": "A", "speakerGender": "female", "zh": "他们喜欢做什么？", "pinyin": "Tāmen xǐhuan zuò shénme?", "en": "What do they like doing?", "it": "Cosa piace fare a loro?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "他们都喜欢吃中国菜。", "pinyin": "Tāmen dōu xǐhuan chī zhōngguócài.", "en": "They all like eating Chinese food.", "it": "A tutti loro piace mangiare cibo cinese." },
+        { "speaker": "A", "speakerGender": "female", "zh": "你呢？", "pinyin": "Nǐ ne?", "en": "What about you?", "it": "E tu?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "我喜欢睡觉。", "pinyin": "Wǒ xǐhuan shuì jiào.", "en": "I like sleeping.", "it": "Mi piace dormire." }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g09-xihuan-dou-ne",
+      "lesson": 9,
+      "titleEn": "喜欢, 都 & Elliptical 呢",
+      "titleIt": "Uso di 喜欢, 都 e della particella 呢",
+      "formula": "S + 都 + 喜欢 + Noun / Verb Phrase | N + 呢？",
+      "explanationEn": "喜欢 takes either a noun (中国菜) or a verb phrase (上网). 都 sits AFTER the plural subject and BEFORE the verb/adjective to mean 'all/both'. 呢 turns a noun/pronoun into an elliptical follow-up question (你呢？ = What about you?).",
+      "explanationIt": "喜欢 regge sia un nome (中国菜) sia un sintagma verbale (上网). 都 sta DOPO il soggetto plurale e PRIMA del verbo/aggettivo. 呢 forma una domanda di rimando ellittica (你呢？ = e tu?).",
+      "examples": [
+        { "zh": "他们都喜欢吃中国菜。", "pinyin": "Tāmen dōu xǐhuan chī zhōngguócài.", "en": "They all like Chinese food.", "it": "Tutti amano il cibo cinese.", "highlight": "都" },
+        { "zh": "你呢？", "pinyin": "Nǐ ne?", "en": "What about you?", "it": "E tu?", "highlight": "呢" }
+      ]
+    }
+  ],
+  "exercises": []
+}

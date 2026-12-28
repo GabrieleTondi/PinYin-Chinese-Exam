@@ -1,0 +1,58 @@
+{
+  "id": "lesson-04",
+  "number": 4,
+  "unit": 2,
+  "titleZh": "他是哪国人",
+  "titlePinyin": "Tā shì nǎ guó rén",
+  "titleEn": "What's his nationality",
+  "titleIt": "Di che nazionalità è",
+  "summaryIt": "Altre nazionalità (tedesco, spagnolo, sudafricano, americano) e pratica di 是 / 也 / 哪国人.",
+  "summaryEn": "Additional nationalities (German, Spanish, South African, American) and practice with 是 / 也 / 哪国人.",
+  "slideRefs": [],
+  "vocab": [
+    { "id": "v04-deguoren", "hanzi": "德国人", "pinyin": "Déguórén", "pos": "p.n.", "meaningEn": "German (person)", "meaningIt": "tedesco/a", "category": "nationalities", "lesson": 4, "examples": [{ "zh": "贝多芬是德国人。", "pinyin": "Bèiduōfēn shì Déguórén.", "en": "Beethoven is German.", "it": "Beethoven è tedesco." }] },
+    { "id": "v04-xibanyaren", "hanzi": "西班牙人", "pinyin": "Xībānyárén", "pos": "p.n.", "meaningEn": "Spanish (person)", "meaningIt": "spagnolo/a", "category": "nationalities", "lesson": 4, "examples": [{ "zh": "毕加索是西班牙人。", "pinyin": "Bìjiāsuǒ shì Xībānyárén.", "en": "Picasso is Spanish.", "it": "Picasso è spagnolo." }] },
+    { "id": "v04-nanfeiren", "hanzi": "南非人", "pinyin": "Nánfēirén", "pos": "p.n.", "meaningEn": "South African (person)", "meaningIt": "sudafricano/a", "category": "nationalities", "lesson": 4, "examples": [{ "zh": "曼德拉是南非人。", "pinyin": "Màndélā shì Nánfēirén.", "en": "Mandela is South African.", "it": "Mandela è sudafricano." }] },
+    { "id": "v04-meiguoren", "hanzi": "美国人", "pinyin": "Měiguórén", "pos": "p.n.", "meaningEn": "American (person)", "meaningIt": "americano/a", "category": "nationalities", "lesson": 4, "examples": [{ "zh": "梦露是美国人。", "pinyin": "Mènglù shì Měiguórén.", "en": "Monroe is American.", "it": "Monroe è americana." }] }
+  ],
+  "dialogues": [
+    {
+      "id": "d04-script",
+      "titleEn": "Audio 04-2 — Who is he/she?",
+      "titleIt": "Audio 04-2 — Chi è e di che nazionalità?",
+      "lines": [
+        { "speaker": "A", "speakerGender": "female", "zh": "他是谁？", "pinyin": "Tā shì shéi?", "en": "Who is he?", "it": "Chi è lui?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "他是大卫。", "pinyin": "Tā shì Dàwèi.", "en": "He is David.", "it": "È David." },
+        { "speaker": "A", "speakerGender": "female", "zh": "他是哪国人？", "pinyin": "Tā shì nǎ guó rén?", "en": "What is his nationality?", "it": "Di che nazionalità è?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "他是法国人。", "pinyin": "Tā shì Fǎguórén.", "en": "He is French.", "it": "È francese." }
+      ]
+    }
+  ],
+  "grammar": [],
+  "exercises": [
+    {
+      "id": "ex04-fill",
+      "lesson": 4,
+      "source": "textbook",
+      "kind": "fill_blank",
+      "titleEn": "L4 · Choose the correct word",
+      "titleIt": "L4 · Riempi gli spazi (p. 9)",
+      "instructionsEn": "Select the appropriate word from the bank for each sentence.",
+      "instructionsIt": "Scegli la parola corretta dalla banca per completare le frasi.",
+      "grammarRefId": "g03-ye",
+      "wordBank": [
+        { "key": "a", "zh": "叫", "pinyin": "jiào", "meaningEn": "be called" },
+        { "key": "b", "zh": "姓", "pinyin": "xìng", "meaningEn": "be surnamed" },
+        { "key": "c", "zh": "是", "pinyin": "shì", "meaningEn": "to be" },
+        { "key": "d", "zh": "也", "pinyin": "yě", "meaningEn": "also, too" }
+      ],
+      "items": [
+        { "id": "ex04-f1", "zh": "他 ____ 美国人。", "pinyin": "Tā ____ Měiguórén.", "promptEn": "He is American.", "promptIt": "Lui è americano.", "blankAnswer": "c" },
+        { "id": "ex04-f2", "zh": "她 ____ 是美国人。", "pinyin": "Tā ____ shì Měiguórén.", "promptEn": "She is also American.", "promptIt": "Anche lei è americana.", "blankAnswer": "d" },
+        { "id": "ex04-f3", "zh": "他 ____ 刘，叫刘大双。", "pinyin": "Tā ____ Liú, jiào Liú Dàshuāng.", "promptEn": "His surname is Liu, his name is Liu Dashuang.", "promptIt": "Fa di cognome Liu, si chiama Liu Dashuang.", "blankAnswer": "b" },
+        { "id": "ex04-f4", "zh": "他 ____ 毕加索。", "pinyin": "Tā ____ Bìjiāsuǒ.", "promptEn": "He is called Picasso.", "promptIt": "Si chiama Picasso.", "blankAnswer": "a" },
+        { "id": "ex04-f5", "zh": "他 ____ 德国人。", "pinyin": "Tā ____ Déguórén.", "promptEn": "He (Beethoven) is German.", "promptIt": "Lui (Beethoven) è tedesco.", "blankAnswer": "c" }
+      ]
+    }
+  ]
+}

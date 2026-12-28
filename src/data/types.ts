@@ -1,0 +1,303 @@
+export type UiLang = 'it' | 'en';
+export type ThemeMode = 'light' | 'dark';
+export type ActiveTab = 'map' | 'flashcards' | 'exercises' | 'tone-gym' | 'grammar';
+export type VoiceMode = 'alternating' | 'female' | 'male' | 'specific';
+export type SrsRating = 'forget' | 'hard' | 'recalled' | 'easy';
+export type MapStatus = 'unmarked' | 'learning' | 'known';
+export type ExamSectionId = 'I' | 'II' | 'III' | 'IV' | 'V' | 'VI' | 'VII' | 'VIII';
+
+export type SemanticCategoryId =
+  | 'greetings'
+  | 'pronouns'
+  | 'family'
+  | 'professions'
+  | 'nationalities'
+  | 'hobbies'
+  | 'objects'
+  | 'home_location'
+  | 'verbs'
+  | 'adjectives'
+  | 'grammar_numbers';
+
+export interface DisplayToggles {
+  showHanzi: boolean;
+  showPinyin: boolean;
+  colorTones: boolean;
+  showTranslation: boolean;
+}
+
+export interface AudioSettings {
+  mode: VoiceMode;
+  specificVoiceUri: string | null;
+  rate: 0.75 | 1.0;
+}
+
+export interface VocabExample {
+  zh: string;
+  pinyin: string;
+  en: string;
+  it: string;
+}
+
+export interface VocabItem {
+  id: string;
+  hanzi: string;
+  pinyin: string;
+  pos?: string;
+  meaningEn: string;
+  meaningIt: string;
+  category: string; // SemanticCategoryId or custom category id
+  lesson: number; // 0 = Phonetics/Slides Extra, 1..14 = NCC1 Lessons
+  image?: string; // relative path e.g. ./photo/textbook/driver.jpg
+  sandhiNoteIt?: string;
+  sandhiNoteEn?: string;
+  mnemonicHintIt?: string;
+  mnemonicHintEn?: string;
+  examples?: VocabExample[];
+  isCustom?: boolean;
+}
+
+export interface DialogueLine {
+  speaker: string;
+  speakerGender?: 'male' | 'female';
+  zh: string;
+  pinyin: string;
+  en: string;
+  it: string;
+}
+
+export interface Dialogue {
+  id: string;
+  titleEn: string;
+  titleIt: string;
+  contextEn?: string;
+  contextIt?: string;
+  lines: DialogueLine[];
+}
+
+export interface GrammarExample {
+  zh: string;
+  pinyin: string;
+  en: string;
+  it: string;
+  highlight?: string;
+}
+
+export interface GrammarPoint {
+  id: string;
+  lesson: number;
+  titleEn: string;
+  titleIt: string;
+  formula?: string;
+  explanationEn: string;
+  explanationIt: string;
+  examples: GrammarExample[];
+  slideRefs?: string[];
+  sandhiRule?: boolean;
+  degreeScale?: boolean;
+}
+
+export type ExerciseKind =
+  | 'fill_blank'
+  | 'word_position'
+  | 'unscramble'
+  | 'transform'
+  | 'ask_underlined'
+  | 'translate_pinyin'
+  | 'matching'
+  | 'categorize';
+
+export interface ExerciseItem {
+  id: string;
+  promptEn: string;
+  promptIt: string;
+  zh?: string;
+  pinyin?: string;
+  underlined?: string;
+  /** For word_position: sentence tokens with slots placed at slotIndices */
+  sentenceBefore?: string;
+  sentenceParts?: string[];
+  sentencePartsPinyin?: string[];
+  targetWord?: string;
+  targetWordPinyin?: string;
+  correctSlot?: number; // 0=A, 1=B, 2=C
+  /** For fill_blank / transform / ask_underlined / translate_pinyin */
+  acceptedPinyin?: string[];
+  displayAnswerZh?: string;
+  displayAnswerPinyin?: string;
+  displayAnswerEn?: string;
+  displayAnswerIt?: string;
+  hintWord?: string;
+  sandhiNoteIt?: string;
+  sandhiNoteEn?: string;
+  /** For unscramble */
+  tokens?: { zh: string; pinyin: string }[];
+  correctOrder?: number[];
+  /** For fill_blank word bank option index */
+  blankAnswer?: string;
+  /** For matching / categorize */
+  left?: string;
+  right?: string;
+  correctCategory?: string;
+}
+
+export interface Exercise {
+  id: string;
+  lesson: number;
+  source: 'textbook' | 'workbook' | 'slides';
+  kind: ExerciseKind;
+  titleEn: string;
+  titleIt: string;
+  instructionsEn: string;
+  instructionsIt: string;
+  grammarRefId?: string;
+  wordBank?: { key: string; zh: string; pinyin: string; meaningEn?: string }[];
+  categories?: { id: string; labelEn: string; labelIt: string }[];
+  items: ExerciseItem[];
+}
+
+export interface LessonData {
+  id: string;
+  number: number; // 0..14
+  unit: number; // 0..7
+  titleZh: string;
+  titlePinyin: string;
+  titleEn: string;
+  titleIt: string;
+  summaryIt: string;
+  summaryEn: string;
+  slideRefs: string[];
+  vocab: VocabItem[];
+  dialogues: Dialogue[];
+  grammar: GrammarPoint[];
+  exercises: Exercise[];
+}
+
+export interface ExamItemListeningWord3Img {
+  id: string;
+  lesson: number;
+  audioZh: string;
+  audioPinyin: string;
+  options: { image: string; labelEn: string; labelIt: string; correct: boolean }[];
+}
+
+export interface ExamItemListeningSent5Img {
+  id: string;
+  lesson: number;
+  audioZh: string;
+  audioPinyin: string;
+  meaningEn: string;
+  meaningIt: string;
+  answerKey: string; // 'A'..'E'
+}
+
+export interface ExamListeningSent5Set {
+  id: string;
+  titleEn: string;
+  titleIt: string;
+  pictures: { key: string; image: string; altEn: string; altIt: string }[];
+  items: ExamItemListeningSent5Img[];
+}
+
+export interface ExamItemListeningDialogueMC {
+  id: string;
+  lesson: number;
+  lines: { speaker: 'A' | 'B'; gender: 'male' | 'female'; zh: string; pinyin: string; en: string; it: string }[];
+  questionZh: string;
+  questionPinyin: string;
+  questionEn: string;
+  questionIt: string;
+  options: { key: string; zh: string; pinyin: string; en: string; it: string; correct: boolean }[];
+}
+
+export interface ExamItemPictureSentence {
+  id: string;
+  lesson: number;
+  image: string;
+  requiredWords: { zh: string; pinyin: string }[];
+  promptEn: string;
+  promptIt: string;
+  acceptedPinyin: string[];
+  displayAnswerZh: string;
+  displayAnswerPinyin: string;
+  displayAnswerEn: string;
+  displayAnswerIt: string;
+  sandhiNoteIt?: string;
+  sandhiNoteEn?: string;
+}
+
+export interface ExamDialogueMatchSet {
+  id: string;
+  titleEn: string;
+  titleIt: string;
+  lesson: number;
+  questions: { key: string; zh: string; pinyin: string; en: string; it: string; correctAnswerKey: string }[];
+  answers: { key: string; zh: string; pinyin: string; en: string; it: string }[];
+}
+
+export interface ThreeWordListeningItem {
+  id: string;
+  lesson: number;
+  sentenceZh: string;
+  sentencePinyin: string;
+  sentenceEn: string;
+  sentenceIt: string;
+  correctWords: { zh: string; pinyin: string; meaningEn: string; meaningIt: string }[]; // exactly 3
+  distractorWords: { zh: string; pinyin: string; meaningEn: string; meaningIt: string }[]; // 3..5
+}
+
+export interface CharEntry {
+  pinyin: string;
+  tone: 1 | 2 | 3 | 4 | 5;
+  meaningEn: string;
+  meaningIt: string;
+  pos?: string;
+}
+
+export interface StrokeDataEntry {
+  strokes: string[];
+  /** Auto-chosen mnemonic stroke index per tone 1..5 */
+  defaults: Record<'1' | '2' | '3' | '4' | '5', number>;
+}
+
+export interface SrsRecord {
+  id: string;
+  reps: number;
+  intervalDays: number;
+  ease: number;
+  lapses: number;
+  dueAt: number; // timestamp ms
+  lastRating: SrsRating;
+  lastReviewedAt: number;
+  errorCount: number;
+  lastErrorAt?: number;
+}
+
+export interface CustomCategory {
+  id: string;
+  labelIt: string;
+  labelEn: string;
+}
+
+export interface SlideRefInfo {
+  file: string;
+  titleIt: string;
+  titleEn: string;
+  lesson: number;
+}
+
+export interface AppState {
+  version: number;
+  srs: Record<string, SrsRecord>;
+  completedExercises: Record<string, { score: number; total: number; completedAt: number }>;
+  customCards: VocabItem[];
+  customCategories: CustomCategory[];
+  /** Override mnemonic stroke index per `${char}:${tone}` */
+  strokeOverrides: Record<string, number>;
+  toggles: DisplayToggles;
+  audio: AudioSettings;
+  theme: ThemeMode;
+  uiLang: UiLang;
+  /** Tracks total error hits on items inside exercises */
+  errorLog: Record<string, { count: number; lastAt: number; label: string }>;
+}

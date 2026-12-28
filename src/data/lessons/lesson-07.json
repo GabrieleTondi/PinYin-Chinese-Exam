@@ -1,0 +1,77 @@
+{
+  "id": "lesson-07",
+  "number": 7,
+  "unit": 4,
+  "titleZh": "他做什么工作",
+  "titlePinyin": "Tā zuò shénme gōngzuò",
+  "titleEn": "What does he do",
+  "titleIt": "Che lavoro fa?",
+  "summaryIt": "Professioni principali, predicato aggettivale (很忙), scala di intensità (非常, 最) e domanda A-non-A (忙不忙).",
+  "summaryEn": "Core professions, adjective predicates (很忙), degree adverbs (非常, 最), and A-not-A questions (忙不忙).",
+  "slideRefs": [
+    "./photo/slides/slide_36_professions.jpg",
+    "./photo/slides/slide_37_feichang.jpg",
+    "./photo/slides/slide_38_zui.jpg",
+    "./photo/slides/slide_42_anota.jpg"
+  ],
+  "vocab": [
+    { "id": "v07-zuo", "hanzi": "做", "pinyin": "zuò", "pos": "v.", "meaningEn": "to do", "meaningIt": "fare", "category": "verbs", "lesson": 7, "examples": [{ "zh": "他做什么工作？", "pinyin": "Tā zuò shénme gōngzuò?", "en": "What does he do?", "it": "Che lavoro fa?" }] },
+    { "id": "v07-gongzuo", "hanzi": "工作", "pinyin": "gōngzuò", "pos": "n.", "meaningEn": "job, work", "meaningIt": "lavoro", "category": "professions", "lesson": 7, "examples": [{ "zh": "她做什么工作？", "pinyin": "Tā zuò shénme gōngzuò?", "en": "What does she do?", "it": "Che lavoro fa lei?" }] },
+    { "id": "v07-siji", "hanzi": "司机", "pinyin": "sījī", "pos": "n.", "meaningEn": "driver", "meaningIt": "autista", "category": "professions", "lesson": 7, "image": "./photo/textbook/driver.jpg", "examples": [{ "zh": "他是司机。他很忙。", "pinyin": "Tā shì sījī. Tā hěn máng.", "en": "He is a driver. He is very busy.", "it": "È autista. È molto impegnato." }] },
+    { "id": "v07-mang", "hanzi": "忙", "pinyin": "máng", "pos": "adj.", "meaningEn": "busy", "meaningIt": "occupato, impegnato", "category": "adjectives", "lesson": 7, "examples": [{ "zh": "她忙不忙？她很忙。", "pinyin": "Tā máng bu máng? Tā hěn máng.", "en": "Is she busy? She is very busy.", "it": "È occupata? È molto occupata." }] },
+    { "id": "v07-jizhe", "hanzi": "记者", "pinyin": "jìzhě", "pos": "n.", "meaningEn": "journalist, reporter", "meaningIt": "giornalista, reporter", "category": "professions", "lesson": 7, "image": "./photo/textbook/reporter.jpg", "examples": [{ "zh": "她是记者。", "pinyin": "Tā shì jìzhě.", "en": "She is a reporter.", "it": "È una giornalista." }] },
+    { "id": "v07-yisheng", "hanzi": "医生", "pinyin": "yīshēng", "pos": "n.", "meaningEn": "doctor, medical practitioner", "meaningIt": "medico, dottore", "category": "professions", "lesson": 7, "image": "./photo/textbook/doctor.jpg", "examples": [{ "zh": "他是医生。", "pinyin": "Tā shì yīshēng.", "en": "He is a doctor.", "it": "È un medico." }] },
+    { "id": "v07-feichang", "hanzi": "非常", "pinyin": "fēicháng", "pos": "adv.", "meaningEn": "very much, extremely", "meaningIt": "estremamente, moltissimo", "category": "grammar_numbers", "lesson": 7, "examples": [{ "zh": "他非常忙。", "pinyin": "Tā fēicháng máng.", "en": "He is extremely busy.", "it": "È estremamente impegnato." }] },
+    { "id": "v07-jiatingzhufu", "hanzi": "家庭主妇", "pinyin": "jiātíng zhǔfù", "pos": "n.", "meaningEn": "housewife", "meaningIt": "casalinga", "category": "professions", "lesson": 7, "image": "./photo/textbook/housewife.jpg", "examples": [{ "zh": "她是家庭主妇。", "pinyin": "Tā shì jiātíng zhǔfù.", "en": "She is a housewife.", "it": "È una casalinga." }] },
+    { "id": "v07-zui", "hanzi": "最", "pinyin": "zuì", "pos": "adv.", "meaningEn": "most, superlatively", "meaningIt": "il/la più (superlativo)", "category": "grammar_numbers", "lesson": 7, "examples": [{ "zh": "她最忙。", "pinyin": "Tā zuì máng.", "en": "She is the busiest.", "it": "È la più occupata." }] }
+  ],
+  "dialogues": [
+    {
+      "id": "d07-main",
+      "titleEn": "Who is the busiest?",
+      "titleIt": "Chi è il più occupato?",
+      "lines": [
+        { "speaker": "A", "speakerGender": "female", "zh": "他做什么工作？", "pinyin": "Tā zuò shénme gōngzuò?", "en": "What does he do?", "it": "Che lavoro fa?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "他是司机。他很忙。", "pinyin": "Tā shì sījī. Tā hěn máng.", "en": "He is a driver. He is very busy.", "it": "È autista. È molto occupato." },
+        { "speaker": "A", "speakerGender": "female", "zh": "她做什么工作？", "pinyin": "Tā zuò shénme gōngzuò?", "en": "What does she do?", "it": "Che lavoro fa?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "她是记者。她很忙。", "pinyin": "Tā shì jìzhě. Tā hěn máng.", "en": "She is a reporter. She is very busy.", "it": "È giornalista. È molto occupata." },
+        { "speaker": "A", "speakerGender": "female", "zh": "他是经理。他非常忙。", "pinyin": "Tā shì jīnglǐ. Tā fēicháng máng.", "en": "He is a manager. He is extremely busy.", "it": "È direttore. È estremamente occupato." },
+        { "speaker": "B", "speakerGender": "male", "zh": "她是家庭主妇。她最忙。", "pinyin": "Tā shì jiātíng zhǔfù. Tā zuì máng.", "en": "She is a housewife. She is the busiest.", "it": "È casalinga. È la più occupata." }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g07-adj",
+      "lesson": 7,
+      "titleEn": "Adjective Predicate & Degree Scale (不 → 很 → 非常 → 最)",
+      "titleIt": "Predicato aggettivale e scala di grado (不 → 很 → 非常 → 最)",
+      "formula": "Subject + (不 / 很 / 非常 / 最) + Adjective",
+      "explanationEn": "In Chinese, adjectives serve directly as predicates without 是. An adverb like 很 usually precedes them (他很忙). Notice the intensity scale taught in class: 不忙 < 忙 < 很忙 < 非常忙 < 最忙.",
+      "explanationIt": "In cinese gli aggettivi fungono da predicato senza 是! Si usa di norma un avverbio come 很 prima dell'aggettivo (他很忙). Scala vista a lezione: 不忙 < 忙 < 很忙 < 非常忙 < 最忙.",
+      "degreeScale": true,
+      "examples": [
+        { "zh": "他很忙。", "pinyin": "Tā hěn máng.", "en": "He is very busy.", "it": "È molto occupato.", "highlight": "很" },
+        { "zh": "她非常累。", "pinyin": "Tā fēicháng lèi.", "en": "She is extremely tired.", "it": "È estremamente stanca.", "highlight": "非常" },
+        { "zh": "她最忙。", "pinyin": "Tā zuì máng.", "en": "She is the busiest.", "it": "È la più occupata.", "highlight": "最" }
+      ],
+      "slideRefs": ["./photo/slides/slide_15_hen.jpg", "./photo/slides/slide_37_feichang.jpg", "./photo/slides/slide_38_zui.jpg"]
+    },
+    {
+      "id": "g07-anota",
+      "lesson": 7,
+      "titleEn": "Affirmative-Negative Questions (正反疑问句 · A不A)",
+      "titleIt": "Domanda affermativo-negativa (正反疑问句 · A不A)",
+      "formula": "S + Adj/V + 不 + Adj/V？ (never add 吗!)",
+      "explanationEn": "Putting the affirmative and negative forms side by side (e.g. 忙不忙, 累不累, 辛苦不辛苦) has the same function as a question with 吗. Never use 吗 at the end of an A-not-A question.",
+      "explanationIt": "Accostare forma affermativa e negativa (忙不忙, 累不累, 辛苦不辛苦) equivale a una domanda con 吗. Non aggiungere mai 吗 in fondo!",
+      "examples": [
+        { "zh": "她忙不忙？", "pinyin": "Tā máng bu máng?", "en": "Is she busy?", "it": "È occupata?", "highlight": "忙不忙" },
+        { "zh": "他累不累？", "pinyin": "Tā lèi bu lèi?", "en": "Is he tired?", "it": "È stanco?", "highlight": "累不累" },
+        { "zh": "她辛苦不辛苦？", "pinyin": "Tā xīnkǔ bu xīnkǔ?", "en": "Is her job tough?", "it": "È faticoso il suo lavoro?", "highlight": "辛苦不辛苦" }
+      ],
+      "slideRefs": ["./photo/slides/slide_42_anota.jpg", "./photo/slides/slide_41_dialogue_busy.jpg"]
+    }
+  ],
+  "exercises": []
+}

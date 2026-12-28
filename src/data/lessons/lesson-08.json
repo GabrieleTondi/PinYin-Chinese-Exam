@@ -1,0 +1,60 @@
+{
+  "id": "lesson-08",
+  "number": 8,
+  "unit": 4,
+  "titleZh": "她很忙",
+  "titlePinyin": "Tā hěn máng",
+  "titleEn": "She is very busy",
+  "titleIt": "Lei è molto occupata",
+  "summaryIt": "Altre professioni (服务员, 秘书, 厨师, 律师, 运动员, 学生) e stati fisici/mentali (累, 辛苦, 快乐).",
+  "summaryEn": "More professions (waiter, secretary, chef, lawyer, athlete, student) and physical/mental states (tired, toilsome, happy).",
+  "slideRefs": [
+    "./photo/slides/slide_39_lei.jpg",
+    "./photo/slides/slide_41_dialogue_busy.jpg"
+  ],
+  "vocab": [
+    { "id": "v08-fuwuyuan", "hanzi": "服务员", "pinyin": "fúwùyuán", "pos": "n.", "meaningEn": "waiter, waitress, attendant", "meaningIt": "cameriere/a, commesso/a", "category": "professions", "lesson": 8, "image": "./photo/textbook/waiter.jpg", "examples": [{ "zh": "他是服务员。", "pinyin": "Tā shì fúwùyuán.", "en": "He is a waiter.", "it": "È cameriere." }] },
+    { "id": "v08-mishu", "hanzi": "秘书", "pinyin": "mìshū", "pos": "n.", "meaningEn": "secretary", "meaningIt": "segretario/a", "category": "professions", "lesson": 8, "image": "./photo/textbook/secretary.jpg", "examples": [{ "zh": "她是秘书。她不忙。", "pinyin": "Tā shì mìshū. Tā bù máng.", "en": "She is a secretary. She isn't busy.", "it": "È segretaria. Non è occupata." }] },
+    { "id": "v08-chushi", "hanzi": "厨师", "pinyin": "chúshī", "pos": "n.", "meaningEn": "chef, cook", "meaningIt": "cuoco, chef", "category": "professions", "lesson": 8, "image": "./photo/textbook/chef.jpg", "examples": [{ "zh": "他是厨师。他非常累。", "pinyin": "Tā shì chúshī. Tā fēicháng lèi.", "en": "He is a chef. He is extremely tired.", "it": "È cuoco. È stanchissimo." }] },
+    { "id": "v08-lei", "hanzi": "累", "pinyin": "lèi", "pos": "adj.", "meaningEn": "tired, weary", "meaningIt": "stanco/a", "category": "adjectives", "lesson": 8, "examples": [{ "zh": "她不累。", "pinyin": "Tā bú lèi.", "en": "She is not tired.", "it": "Non è stanca." }] },
+    { "id": "v08-lvshi", "hanzi": "律师", "pinyin": "lǜshī", "pos": "n.", "meaningEn": "lawyer", "meaningIt": "avvocato", "category": "professions", "lesson": 8, "image": "./photo/textbook/lawyer.jpg", "mnemonicHintIt": "Nota i due punti sulla ü dopo l: lǜshī!", "mnemonicHintEn": "Keep the dots on ü after l: lǜshī!", "examples": [{ "zh": "她是律师。她很辛苦。", "pinyin": "Tā shì lǜshī. Tā hěn xīnkǔ.", "en": "She is a lawyer. Her work is hard.", "it": "È avvocato. È molto faticoso." }] },
+    { "id": "v08-xinku", "hanzi": "辛苦", "pinyin": "xīnkǔ", "pos": "adj.", "meaningEn": "toilsome, hard-working", "meaningIt": "faticoso, duro", "category": "adjectives", "lesson": 8, "examples": [{ "zh": "律师很辛苦。", "pinyin": "Lǜshī hěn xīnkǔ.", "en": "Lawyers work very hard.", "it": "Gli avvocati lavorano duramente." }] },
+    { "id": "v08-yundongyuan", "hanzi": "运动员", "pinyin": "yùndòngyuán", "pos": "n.", "meaningEn": "athlete", "meaningIt": "atleta", "category": "professions", "lesson": 8, "image": "./photo/textbook/athlete.jpg", "examples": [{ "zh": "他是运动员。", "pinyin": "Tā shì yùndòngyuán.", "en": "He is an athlete.", "it": "È un atleta." }] },
+    { "id": "v08-xuesheng", "hanzi": "学生", "pinyin": "xuésheng", "pos": "n.", "meaningEn": "student", "meaningIt": "studente", "category": "professions", "lesson": 8, "image": "./photo/textbook/student.jpg", "examples": [{ "zh": "他是学生。", "pinyin": "Tā shì xuésheng.", "en": "He is a student.", "it": "È uno studente." }] },
+    { "id": "v08-kuaile", "hanzi": "快乐", "pinyin": "kuàilè", "pos": "adj.", "meaningEn": "happy, joyful", "meaningIt": "felice, allegro", "category": "adjectives", "lesson": 8, "examples": [{ "zh": "他不快乐。", "pinyin": "Tā bú kuàilè.", "en": "He is not happy.", "it": "Non è felice." }] }
+  ],
+  "dialogues": [
+    {
+      "id": "d08-script",
+      "titleEn": "Audio 08-4 — Jobs & feelings",
+      "titleIt": "Audio 08-4 — Lavoro e stati d'animo",
+      "lines": [
+        { "speaker": "A", "speakerGender": "female", "zh": "林木做什么工作？", "pinyin": "Lín Mù zuò shénme gōngzuò?", "en": "What does Lin Mu do?", "it": "Che lavoro fa Lin Mu?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "他是律师。", "pinyin": "Tā shì lǜshī.", "en": "He is a lawyer.", "it": "È avvocato." },
+        { "speaker": "A", "speakerGender": "female", "zh": "他辛苦不辛苦？", "pinyin": "Tā xīnkǔ bu xīnkǔ?", "en": "Is his work tough?", "it": "È faticoso?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "他很辛苦。", "pinyin": "Tā hěn xīnkǔ.", "en": "Yes, very tough.", "it": "Sì, molto." }
+      ]
+    }
+  ],
+  "grammar": [],
+  "exercises": [
+    {
+      "id": "ex08-ask",
+      "lesson": 8,
+      "source": "textbook",
+      "kind": "ask_underlined",
+      "titleEn": "L8 · Ask about the underlined part (Pinyin)",
+      "titleIt": "L8 · Domanda sulla parte sottolineata (p. 17)",
+      "instructionsEn": "Write a question in exact Pinyin that asks about the underlined part.",
+      "instructionsIt": "Scrivi in Pinyin la domanda corrispondente alla parte sottolineata.",
+      "grammarRefId": "g03-special-q",
+      "items": [
+        { "id": "ex08-a1", "zh": "他是林木。", "underlined": "林木", "pinyin": "Tā shì Lín Mù.", "promptEn": "Ask who he is.", "promptIt": "Chiedi chi è.", "acceptedPinyin": ["Tā shì shéi?"], "displayAnswerZh": "他是谁？", "displayAnswerPinyin": "Tā shì shéi?" },
+        { "id": "ex08-a2", "zh": "他叫大卫。", "underlined": "大卫", "pinyin": "Tā jiào Dàwèi.", "promptEn": "Ask what his name is.", "promptIt": "Chiedi come si chiama.", "acceptedPinyin": ["Tā jiào shénme?", "Tā jiào shénme míngzi?"], "displayAnswerZh": "他叫什么（名字）？", "displayAnswerPinyin": "Tā jiào shénme (míngzi)?" },
+        { "id": "ex08-a3", "zh": "他是司机。", "underlined": "司机", "pinyin": "Tā shì sījī.", "promptEn": "Ask what job he does.", "promptIt": "Chiedi che lavoro fa.", "acceptedPinyin": ["Tā zuò shénme gōngzuò?"], "displayAnswerZh": "他做什么工作？", "displayAnswerPinyin": "Tā zuò shénme gōngzuò?" },
+        { "id": "ex08-a4", "zh": "她是中国人。", "underlined": "中国人", "pinyin": "Tā shì Zhōngguórén.", "promptEn": "Ask her nationality.", "promptIt": "Chiedi la sua nazionalità.", "acceptedPinyin": ["Tā shì nǎ guó rén?"], "displayAnswerZh": "她是哪国人？", "displayAnswerPinyin": "Tā shì nǎ guó rén?" },
+        { "id": "ex08-a5", "zh": "他很忙。", "underlined": "忙", "pinyin": "Tā hěn máng.", "promptEn": "Ask if he is busy (A-not-A or 吗).", "promptIt": "Chiedi se è occupato (A-non-A o 吗).", "acceptedPinyin": ["Tā máng bu máng?", "Tā máng bù máng?", "Tā máng ma?"], "displayAnswerZh": "他忙不忙？ / 他忙吗？", "displayAnswerPinyin": "Tā máng bu máng? / Tā máng ma?" }
+      ]
+    }
+  ]
+}

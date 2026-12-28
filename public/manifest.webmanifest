@@ -1,0 +1,16 @@
+{
+  "name": "Pīnyīn Studio — Cinese 1 (L1–14)",
+  "short_name": "Pīnyīn Studio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf8f4",
+  "theme_color": "#141413",
+  "description": "Studio interattivo di pinyin, toni, flashcard SRS ed esercizi d'esame per New Concept Chinese 1 (Lezioni 1–14).",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "lesson-03",
+  "number": 3,
+  "unit": 2,
+  "titleZh": "他是中国人",
+  "titlePinyin": "Tā shì Zhōngguórén",
+  "titleEn": "He is Chinese",
+  "titleIt": "Lui è cinese",
+  "summaryIt": "Copula 是, dimostrativi 这/那, cortesia 您, avverbi 也 e 很, interrogativi 谁 e 哪国人.",
+  "summaryEn": "Copula 是, demonstratives 这/那, polite 您, adverbs 也 and 很, question words 谁 and 哪国人.",
+  "slideRefs": [
+    "./photo/slides/slide_09_shi.jpg",
+    "./photo/slides/slide_10_shei.jpg",
+    "./photo/slides/slide_13_na.jpg",
+    "./photo/slides/slide_15_hen.jpg",
+    "./photo/slides/slide_21_ye.jpg"
+  ],
+  "vocab": [
+    { "id": "v03-zhe", "hanzi": "这", "pinyin": "zhè", "pos": "pron.", "meaningEn": "this", "meaningIt": "questo/a", "category": "pronouns", "lesson": 3, "examples": [{ "zh": "这是林木。", "pinyin": "Zhè shì Lín Mù.", "en": "This is Lin Mu.", "it": "Questo è Lin Mu." }] },
+    { "id": "v03-shi", "hanzi": "是", "pinyin": "shì", "pos": "v.", "meaningEn": "to be", "meaningIt": "essere", "category": "verbs", "lesson": 3, "examples": [{ "zh": "他是中国人。", "pinyin": "Tā shì Zhōngguórén.", "en": "He is Chinese.", "it": "Lui è cinese." }] },
+    { "id": "v03-zhongguoren", "hanzi": "中国人", "pinyin": "Zhōngguórén", "pos": "p.n.", "meaningEn": "Chinese (person)", "meaningIt": "cinese (persona)", "category": "nationalities", "lesson": 3, "examples": [{ "zh": "他是中国人。", "pinyin": "Tā shì Zhōngguórén.", "en": "He is Chinese.", "it": "È cinese." }] },
+    { "id": "v03-ren", "hanzi": "人", "pinyin": "rén", "pos": "n.", "meaningEn": "person, people", "meaningIt": "persona, gente", "category": "pronouns", "lesson": 3, "examples": [{ "zh": "他家有五口人。", "pinyin": "Tā jiā yǒu wǔ kǒu rén.", "en": "There are 5 people in his family.", "it": "Nella sua famiglia ci sono 5 persone." }] },
+    { "id": "v03-faguoren", "hanzi": "法国人", "pinyin": "Fǎguórén", "pos": "p.n.", "meaningEn": "French (person)", "meaningIt": "francese (persona)", "category": "nationalities", "lesson": 3, "examples": [{ "zh": "大卫是法国人。", "pinyin": "Dàwèi shì Fǎguórén.", "en": "David is French.", "it": "David è francese." }] },
+    { "id": "v03-nin", "hanzi": "您", "pinyin": "nín", "pos": "pron.", "meaningEn": "you (polite singular)", "meaningIt": "Lei (cortese)", "category": "pronouns", "lesson": 3, "examples": [{ "zh": "您好！认识您很高兴。", "pinyin": "Nín hǎo! Rènshi nín hěn gāoxìng.", "en": "Hello! Glad to meet you.", "it": "Salve! Piacere di conoscerLa." }] },
+    { "id": "v03-renshi", "hanzi": "认识", "pinyin": "rènshi", "pos": "v.", "meaningEn": "to know, to meet", "meaningIt": "conoscere", "category": "verbs", "lesson": 3, "examples": [{ "zh": "认识您很高兴。", "pinyin": "Rènshi nín hěn gāoxìng.", "en": "Nice to meet you.", "it": "Piacere di conoscerLa." }] },
+    { "id": "v03-hen", "hanzi": "很", "pinyin": "hěn", "pos": "adv.", "meaningEn": "very, quite", "meaningIt": "molto", "category": "grammar_numbers", "lesson": 3, "examples": [{ "zh": "她很忙。", "pinyin": "Tā hěn máng.", "en": "She is very busy.", "it": "Lei è molto occupata." }] },
+    { "id": "v03-gaoxing", "hanzi": "高兴", "pinyin": "gāoxìng", "pos": "adj.", "meaningEn": "happy, glad", "meaningIt": "felice, contento", "category": "adjectives", "lesson": 3, "examples": [{ "zh": "我也很高兴。", "pinyin": "Wǒ yě hěn gāoxìng.", "en": "I'm glad too.", "it": "Anch'io sono contento." }] },
+    { "id": "v03-ye", "hanzi": "也", "pinyin": "yě", "pos": "adv.", "meaningEn": "also, too", "meaningIt": "anche", "category": "grammar_numbers", "lesson": 3, "examples": [{ "zh": "我也是中国人。", "pinyin": "Wǒ yě shì Zhōngguórén.", "en": "I am also Chinese.", "it": "Anch'io sono cinese." }] },
+    { "id": "v03-na-that",
+      "hanzi": "那",
+      "pinyin": "nà",
+      "pos": "pron.",
+      "meaningEn": "that",
+      "meaningIt": "quello/a",
+      "category": "pronouns",
+      "lesson": 3,
+      "examples": [{ "zh": "那是谁？", "pinyin": "Nà shì shéi?", "en": "Who is that?", "it": "Chi è quello/a?" }]
+    },
+    { "id": "v03-shei", "hanzi": "谁", "pinyin": "shéi", "pos": "pron.", "meaningEn": "who, whom", "meaningIt": "chi", "category": "pronouns", "lesson": 3, "examples": [{ "zh": "他是谁？", "pinyin": "Tā shì shéi?", "en": "Who is he?", "it": "Chi è lui?" }] },
+    { "id": "v03-naguoren", "hanzi": "哪国人", "pinyin": "nǎ guó rén", "pos": "expr.", "meaningEn": "what nationality", "meaningIt": "di quale nazionalità", "category": "nationalities", "lesson": 3, "examples": [{ "zh": "你是哪国人？", "pinyin": "Nǐ shì nǎ guó rén?", "en": "What is your nationality?", "it": "Di che nazionalità sei?" }] },
+    { "id": "v03-na-which", "hanzi": "哪", "pinyin": "nǎ", "pos": "pron.", "meaningEn": "which", "meaningIt": "quale", "category": "pronouns", "lesson": 3, "examples": [{ "zh": "他是哪国人？", "pinyin": "Tā shì nǎ guó rén?", "en": "Which country is he from?", "it": "Di che paese è lui?" }] }
+  ],
+  "dialogues": [
+    {
+      "id": "d03-main",
+      "titleEn": "What are their nationalities?",
+      "titleIt": "Di che nazionalità sono?",
+      "lines": [
+        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "这是林木，他是中国人。这是大卫，他是法国人。", "pinyin": "Zhè shì Lín Mù, tā shì Zhōngguórén. Zhè shì Dàwèi, tā shì Fǎguórén.", "en": "This is Lin Mu. He is Chinese. This is David. He is French.", "it": "Questo è Lin Mu, è cinese. Questo è David, è francese." },
+        { "speaker": "Dàwèi", "speakerGender": "male", "zh": "您好！认识您很高兴。", "pinyin": "Nín hǎo! Rènshi nín hěn gāoxìng.", "en": "Hello! Glad to meet you.", "it": "Salve! Piacere di conoscerLa." },
+        { "speaker": "Lín Mù", "speakerGender": "male", "zh": "您好！认识您我也很高兴。", "pinyin": "Nín hǎo! Rènshi nín wǒ yě hěn gāoxìng.", "en": "I'm glad to meet you, too.", "it": "Salve! Piacere mio di conoscerLa." },
+        { "speaker": "Dàwèi", "speakerGender": "male", "zh": "那是谁？", "pinyin": "Nà shì shéi?", "en": "Who's that?", "it": "Chi è quello?" },
+        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "他是刘大双。", "pinyin": "Tā shì Liú Dàshuāng.", "en": "That is Liu Dashuang.", "it": "È Liu Dashuang." },
+        { "speaker": "Dàwèi", "speakerGender": "male", "zh": "他是哪国人？", "pinyin": "Tā shì nǎ guó rén?", "en": "What's his nationality?", "it": "Di che nazionalità è?" },
+        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "他是中国人。", "pinyin": "Tā shì Zhōngguórén.", "en": "He is Chinese.", "it": "È cinese." }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g03-shi",
+      "lesson": 3,
+      "titleEn": "Copula Sentence with 是 & Polite 您",
+      "titleIt": "Frase con copula 是 e forma cortese 您",
+      "formula": "Subject + 是 + Noun (S = n.)",
+      "explanationEn": "Use 是 to link a subject with a noun (nationality, identity, profession). 您 (nín) is the respectful form of 你 for elders, teachers, or seniors.",
+      "explanationIt": "是 collega il soggetto a un sostantivo (identità, nazionalità, professione). 您 (nín) è la forma di cortesia di 你 per anziani, insegnanti o superiori.",
+      "examples": [
+        { "zh": "我是老师。", "pinyin": "Wǒ shì lǎoshī.", "en": "I am a teacher.", "it": "Sono un insegnante.", "highlight": "是" },
+        { "zh": "我们是学生。", "pinyin": "Wǒmen shì xuésheng.", "en": "We are students.", "it": "Siamo studenti.", "highlight": "是" }
+      ],
+      "slideRefs": ["./photo/slides/slide_09_shi.jpg"]
+    },
+    {
+      "id": "g03-ye",
+      "lesson": 3,
+      "titleEn": "Adverb 也 (also, too)",
+      "titleIt": "Avverbio 也 (anche)",
+      "formula": "S1..., S2 + 也 + Verb / Adj",
+      "explanationEn": "也 is placed strictly AFTER the subject and BEFORE the verb or adjective (never at the end of the sentence like English 'too').",
+      "explanationIt": "也 si mette sempre DOPO il soggetto e PRIMA del verbo o dell'aggettivo (mai a fine frase).",
+      "examples": [
+        { "zh": "认识您我也很高兴。", "pinyin": "Rènshi nín wǒ yě hěn gāoxìng.", "en": "I am glad to meet you too.", "it": "Anch'io sono felice di conoscerLa.", "highlight": "也" },
+        { "zh": "我也是中国人。", "pinyin": "Wǒ yě shì Zhōngguórén.", "en": "I am Chinese too.", "it": "Anch'io sono cinese.", "highlight": "也" }
+      ],
+      "slideRefs": ["./photo/slides/slide_21_ye.jpg"]
+    },
+    {
+      "id": "g03-special-q",
+      "lesson": 3,
+      "titleEn": "Special Questions (谁 / 哪国人)",
+      "titleIt": "Domande speciali (谁 / 哪国人)",
+      "formula": "S + 是 + 谁？ | S + 是 + 哪国人？",
+      "explanationEn": "Special questions keep the same word order as statements: replace the unknown part with 谁 or 哪国人. Never invert subject and verb.",
+      "explanationIt": "Le domande speciali mantengono lo stesso ordine delle frasi affermative: basta sostituire la parte ignota con 谁 o 哪国人.",
+      "examples": [
+        { "zh": "他是谁？", "pinyin": "Tā shì shéi?", "en": "Who is he?", "it": "Chi è lui?", "highlight": "谁" },
+        { "zh": "你是哪国人？", "pinyin": "Nǐ shì nǎ guó rén?", "en": "What's your nationality?", "it": "Di che nazionalità sei?", "highlight": "哪国人" }
+      ],
+      "slideRefs": ["./photo/slides/slide_10_shei.jpg", "./photo/slides/slide_13_na.jpg"]
+    }
+  ],
+  "exercises": []
+}

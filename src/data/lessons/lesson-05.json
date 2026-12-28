@@ -1,0 +1,162 @@
+{
+  "id": "lesson-05",
+  "number": 5,
+  "unit": 3,
+  "titleZh": "您是木先生吗",
+  "titlePinyin": "Nín shì Mù xiānsheng ma",
+  "titleEn": "Are you Mr. Mu",
+  "titleIt": "Lei è il signor Mu?",
+  "summaryIt": "Domande sì/no con 吗, negazione 不 (cambio tono bú), particella possessiva 的 e formule di cortesia (请问, 对不起, 没关系, 再见).",
+  "summaryEn": "Yes/no questions with 吗, negation 不 (sandhi bú), possessive 的, and polite formulas (请问, 对不起, 没关系, 再见).",
+  "slideRefs": [
+    "./photo/slides/slide_11_ma.jpg",
+    "./photo/slides/slide_19_sorry.jpg",
+    "./photo/slides/slide_23_qingwen.jpg",
+    "./photo/slides/slide_24_bu_sandhi.jpg",
+    "./photo/slides/slide_25_de_teacher.jpg",
+    "./photo/slides/slide_30_de_structure.jpg"
+  ],
+  "vocab": [
+    { "id": "v05-youdiyuan", "hanzi": "邮递员", "pinyin": "yóudìyuán", "pos": "n.", "meaningEn": "mailman, courier", "meaningIt": "postino, corriere", "category": "professions", "lesson": 5, "examples": [{ "zh": "他是邮递员。", "pinyin": "Tā shì yóudìyuán.", "en": "He is a mailman.", "it": "Lui è un postino." }] },
+    { "id": "v05-qingwen", "hanzi": "请问", "pinyin": "qǐngwèn", "pos": "v.", "meaningEn": "excuse me, may I ask...", "meaningIt": "scusi, posso chiedere…", "category": "greetings", "lesson": 5, "examples": [{ "zh": "请问，您是木先生吗？", "pinyin": "Qǐngwèn, nín shì Mù xiānsheng ma?", "en": "Excuse me, are you Mr. Mu?", "it": "Scusi, Lei è il signor Mu?" }] },
+    { "id": "v05-xiansheng", "hanzi": "先生", "pinyin": "xiānsheng", "pos": "n.", "meaningEn": "Mr., sir", "meaningIt": "signore, sig.", "category": "professions", "lesson": 5, "examples": [{ "zh": "对不起，林先生。", "pinyin": "Duìbuqǐ, Lín xiānsheng.", "en": "Sorry, Mr. Lin.", "it": "Mi scusi, signor Lin." }] },
+    { "id": "v05-ma", "hanzi": "吗", "pinyin": "ma", "pos": "part.", "meaningEn": "yes/no question particle", "meaningIt": "particella interrogativa (sì/no)", "category": "grammar_numbers", "lesson": 5, "examples": [{ "zh": "这是您的快递吗？", "pinyin": "Zhè shì nín de kuàidì ma?", "en": "Is this your express mail?", "it": "È questo il Suo pacco espresso?" }] },
+    { "id": "v05-bu", "hanzi": "不", "pinyin": "bù", "pos": "adv.", "meaningEn": "no, not", "meaningIt": "non, no", "category": "grammar_numbers", "lesson": 5, "sandhiNoteIt": "Diventa bú (2° tono) davanti a una sillaba di 4° tono (es. bú shì, bú jiào, bú zài).", "sandhiNoteEn": "Changes to bú (2nd tone) before a 4th-tone syllable (e.g. bú shì, bú jiào, bú zài).", "examples": [{ "zh": "这不是我的快递。", "pinyin": "Zhè bú shì wǒ de kuàidì.", "en": "This is not my express mail.", "it": "Questo non è il mio pacco." }] },
+    { "id": "v05-de", "hanzi": "的", "pinyin": "de", "pos": "part.", "meaningEn": "possessive/attributive particle", "meaningIt": "di (particella possessiva/attributiva)", "category": "grammar_numbers", "lesson": 5, "examples": [{ "zh": "这是我的书。", "pinyin": "Zhè shì wǒ de shū.", "en": "This is my book.", "it": "Questo è il mio libro." }] },
+    { "id": "v05-kuaidi", "hanzi": "快递", "pinyin": "kuàidì", "pos": "n.", "meaningEn": "express mail, parcel", "meaningIt": "pacco espresso, corriere", "category": "objects", "lesson": 5, "examples": [{ "zh": "这是我的快递。", "pinyin": "Zhè shì wǒ de kuàidì.", "en": "This is my express mail.", "it": "Questo è il mio pacco." }] },
+    { "id": "v05-duibuqi", "hanzi": "对不起", "pinyin": "duìbuqǐ", "pos": "v.", "meaningEn": "to be sorry", "meaningIt": "mi dispiace, scusa", "category": "greetings", "lesson": 5, "examples": [{ "zh": "对不起，大卫。", "pinyin": "Duìbuqǐ, Dàwèi.", "en": "Sorry, David.", "it": "Scusa, David." }] },
+    { "id": "v05-meiguanxi", "hanzi": "没关系", "pinyin": "méi guānxi", "pos": "expr.", "meaningEn": "it doesn't matter", "meaningIt": "non importa, non fa niente", "category": "greetings", "lesson": 5, "examples": [{ "zh": "没关系。", "pinyin": "Méi guānxi.", "en": "It doesn't matter.", "it": "Non importa." }] },
+    { "id": "v05-zaijian", "hanzi": "再见", "pinyin": "zàijiàn", "pos": "v.", "meaningEn": "to see you around, goodbye", "meaningIt": "arrivederci, a presto", "category": "greetings", "lesson": 5, "examples": [{ "zh": "再见！", "pinyin": "Zàijiàn!", "en": "See you around!", "it": "Arrivederci!" }] }
+  ],
+  "dialogues": [
+    {
+      "id": "d05-main",
+      "titleEn": "Whose express mail is it?",
+      "titleIt": "Di chi è il pacco espresso?",
+      "lines": [
+        { "speaker": "Yóudìyuán", "speakerGender": "male", "zh": "请问，您是木先生吗？", "pinyin": "Qǐngwèn, nín shì Mù xiānsheng ma?", "en": "Excuse me, are you Mr. Mu?", "it": "Scusi, Lei è il signor Mu?" },
+        { "speaker": "Lín Mù", "speakerGender": "male", "zh": "我不是。他姓木。", "pinyin": "Wǒ bú shì. Tā xìng Mù.", "en": "No. He is Mr. Mu.", "it": "No. Lui fa di cognome Mu." },
+        { "speaker": "Yóudìyuán", "speakerGender": "male", "zh": "木先生，这是您的快递。", "pinyin": "Mù xiānsheng, zhè shì nín de kuàidì.", "en": "Mr. Mu, this is your express mail.", "it": "Signor Mu, questo è il Suo pacco." },
+        { "speaker": "Mù xiānsheng", "speakerGender": "male", "zh": "对不起，这不是我的快递。", "pinyin": "Duìbuqǐ, zhè bú shì wǒ de kuàidì.", "en": "Sorry, but it isn't mine.", "it": "Mi dispiace, non è il mio pacco." },
+        { "speaker": "Yóudìyuán", "speakerGender": "male", "zh": "请问，谁是木林？", "pinyin": "Qǐngwèn, shéi shì Mù Lín?", "en": "May I ask who is Mu Lin?", "it": "Scusi, chi è Mu Lin?" },
+        { "speaker": "Lín Mù", "speakerGender": "male", "zh": "我叫林木，不叫木林。这是我的快递。", "pinyin": "Wǒ jiào Lín Mù, bú jiào Mù Lín. Zhè shì wǒ de kuàidì.", "en": "I'm Lin Mu, not Mu Lin. This is my mail.", "it": "Mi chiamo Lin Mu, non Mu Lin. Questo è il mio pacco." },
+        { "speaker": "Yóudìyuán", "speakerGender": "male", "zh": "对不起，林先生。", "pinyin": "Duìbuqǐ, Lín xiānsheng.", "en": "I'm sorry, Mr. Lin.", "it": "Mi scusi, signor Lin." },
+        { "speaker": "Lín Mù", "speakerGender": "male", "zh": "没关系。", "pinyin": "Méi guānxi.", "en": "It doesn't matter.", "it": "Non importa." },
+        { "speaker": "Yóudìyuán", "speakerGender": "male", "zh": "再见。", "pinyin": "Zàijiàn.", "en": "See you around!", "it": "Arrivederci!" },
+        { "speaker": "Lín Mù", "speakerGender": "male", "zh": "再见。", "pinyin": "Zàijiàn.", "en": "See you around!", "it": "Arrivederci!" }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g05-ma",
+      "lesson": 5,
+      "titleEn": "Yes/No Questions with 吗 & Polite 请问",
+      "titleIt": "Domande sì/no con 吗 e formula 请问",
+      "formula": "请问，[Statement] + 吗？",
+      "explanationEn": "Place 吗 at the end of a declarative sentence to turn it into a yes/no question without changing word order. Use 请问 at the beginning to ask politely.",
+      "explanationIt": "Aggiungi 吗 alla fine di una frase affermativa per trasformarla in domanda sì/no senza cambiare ordine. Usa 请问 in apertura per essere cortese.",
+      "examples": [
+        { "zh": "你是老师吗？", "pinyin": "Nǐ shì lǎoshī ma?", "en": "Are you a teacher?", "it": "Sei un insegnante?", "highlight": "吗" },
+        { "zh": "请问，您是木先生吗？", "pinyin": "Qǐngwèn, nín shì Mù xiānsheng ma?", "en": "Excuse me, are you Mr. Mu?", "it": "Scusi, Lei è il signor Mu?", "highlight": "请问" }
+      ],
+      "slideRefs": ["./photo/slides/slide_11_ma.jpg", "./photo/slides/slide_23_qingwen.jpg"]
+    },
+    {
+      "id": "g05-de",
+      "lesson": 5,
+      "titleEn": "Possessive Particle 的 (“的”字结构)",
+      "titleIt": "Particella possessiva 的 (“的”字结构)",
+      "formula": "N1 + 的 + N2 (possession)",
+      "explanationEn": "的 follows an attribute or possessor (noun/pronoun) to indicate possession ('s / of). A noun/pronoun + 的 can also stand alone as a noun phrase ('mine').",
+      "explanationIt": "的 segue un possessore/attributo per esprimere possesso. Nome/pronome + 的 può funzionare anche come sintagma nominale autonomo ('il mio').",
+      "examples": [
+        { "zh": "这是我的快递。", "pinyin": "Zhè shì wǒ de kuàidì.", "en": "This is my express mail.", "it": "Questo è il mio pacco.", "highlight": "的" },
+        { "zh": "这是谁的书？", "pinyin": "Zhè shì shéi de shū?", "en": "Whose book is this?", "it": "Di chi è questo libro?", "highlight": "的" }
+      ],
+      "slideRefs": ["./photo/slides/slide_25_de_teacher.jpg", "./photo/slides/slide_30_de_structure.jpg"]
+    },
+    {
+      "id": "g05-bu",
+      "lesson": 5,
+      "titleEn": "Negation with 不 (Tone Sandhi bù → bú)",
+      "titleIt": "Negazione con 不 (Cambio tono bù → bú)",
+      "formula": "S + 不 + V / Adj  (bù + 4° → bú + 4°)",
+      "explanationEn": "Place 不 directly before the verb or adjective to negate it. Before a 4th-tone syllable (like shì, jiào, kèqi, lèi, zài), 不 changes from bù to bú.",
+      "explanationIt": "Metti 不 prima del verbo o aggettivo per negarlo. Davanti a un 4° tono (shì, jiào, kèqi, lèi, zài), 不 cambia da bù a bú.",
+      "sandhiRule": true,
+      "examples": [
+        { "zh": "这不是我的快递。", "pinyin": "Zhè bú shì wǒ de kuàidì.", "en": "This is not my parcel.", "it": "Questo non è il mio pacco.", "highlight": "bú" },
+        { "zh": "我叫林木，不叫木林。", "pinyin": "Wǒ jiào Lín Mù, bú jiào Mù Lín.", "en": "I am Lin Mu, not Mu Lin.", "it": "Mi chiamo Lin Mu, non Mu Lin.", "highlight": "bú" }
+      ],
+      "slideRefs": ["./photo/slides/slide_24_bu_sandhi.jpg"]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "wb05-fill",
+      "lesson": 5,
+      "source": "workbook",
+      "kind": "fill_blank",
+      "titleEn": "Workbook L5 · Choose a word to fill in",
+      "titleIt": "Workbook L5 · Completa gli spazi (p. 14)",
+      "instructionsEn": "Choose a word/expression from the box to fill in each blank.",
+      "instructionsIt": "Scegli una parola/espressione dal riquadro per completare i dialoghi.",
+      "grammarRefId": "g05-ma",
+      "wordBank": [
+        { "key": "a", "zh": "吗", "pinyin": "ma" },
+        { "key": "b", "zh": "也", "pinyin": "yě" },
+        { "key": "c", "zh": "请问", "pinyin": "qǐngwèn" },
+        { "key": "d", "zh": "不", "pinyin": "bù" },
+        { "key": "e", "zh": "的", "pinyin": "de" },
+        { "key": "f", "zh": "对不起", "pinyin": "duìbuqǐ" },
+        { "key": "g", "zh": "没关系", "pinyin": "méi guānxi" }
+      ],
+      "items": [
+        { "id": "wb05-f1", "zh": "A: ____，您姓王吗？", "pinyin": "A: ____, nín xìng Wáng ma?", "promptEn": "Excuse me, is your surname Wang?", "promptIt": "Scusi, il Suo cognome è Wang?", "blankAnswer": "c" },
+        { "id": "wb05-f2", "zh": "B: ____，我不姓王，我姓刘。", "pinyin": "B: ____, wǒ bú xìng Wáng, wǒ xìng Liú.", "promptEn": "Sorry, my surname isn't Wang, it's Liu.", "promptIt": "Mi scusi, non faccio Wang, faccio Liu.", "blankAnswer": "f" },
+        { "id": "wb05-f3", "zh": "A: 这是您 ____ 快递吗？", "pinyin": "A: Zhè shì nín ____ kuàidì ma?", "promptEn": "Is this your express mail?", "promptIt": "È questo il Suo pacco?", "blankAnswer": "e" },
+        { "id": "wb05-f4", "zh": "C: 这 ____ 不是我的快递。", "pinyin": "C: Zhè ____ bú shì wǒ de kuàidì.", "promptEn": "This is not my express mail either.", "promptIt": "Anche questo non è il mio pacco.", "blankAnswer": "b" },
+        { "id": "wb05-f5", "zh": "B: 大卫，我 ____ 是美国人，我是法国人。", "pinyin": "B: Dàwèi, wǒ ____ shì Měiguórén, wǒ shì Fǎguórén.", "promptEn": "David, I'm not American, I'm French.", "promptIt": "David, non sono americano, sono francese.", "blankAnswer": "d" },
+        { "id": "wb05-f6", "zh": "A: 你认识大卫 ____？", "pinyin": "A: Nǐ rènshi Dàwèi ____?", "promptEn": "Do you know David?", "promptIt": "Conosci David?", "blankAnswer": "a" },
+        { "id": "wb05-f7", "zh": "A: 对不起，大卫。 B: ____。", "pinyin": "A: Duìbuqǐ, Dàwèi. B: ____.", "promptEn": "Sorry, David. / It doesn't matter.", "promptIt": "Scusa, David. / Non importa.", "blankAnswer": "g" }
+      ]
+    },
+    {
+      "id": "wb05-ma",
+      "lesson": 5,
+      "source": "workbook",
+      "kind": "transform",
+      "titleEn": "Workbook L5 · Turn into 吗 questions (Pinyin)",
+      "titleIt": "Workbook L5 · Trasforma in domanda con 吗 (p. 14–15)",
+      "instructionsEn": "Turn each statement into a yes/no question with 吗 and write it in exact Pinyin.",
+      "instructionsIt": "Trasforma ogni frase in domanda con 吗 scrivendo in Pinyin rigoroso con toni.",
+      "grammarRefId": "g05-ma",
+      "items": [
+        { "id": "wb05-m1", "zh": "他是木先生。", "pinyin": "Tā shì Mù xiānsheng.", "promptEn": "He is Mr. Mu.", "promptIt": "Lui è il signor Mu.", "acceptedPinyin": ["Tā shì Mù xiānsheng ma?"], "displayAnswerZh": "他是木先生吗？", "displayAnswerPinyin": "Tā shì Mù xiānsheng ma?", "displayAnswerEn": "Is he Mr. Mu?", "displayAnswerIt": "È lui il signor Mu?" },
+        { "id": "wb05-m2", "zh": "她是中国人。", "pinyin": "Tā shì Zhōngguórén.", "promptEn": "She is Chinese.", "promptIt": "Lei è cinese.", "acceptedPinyin": ["Tā shì Zhōngguórén ma?"], "displayAnswerZh": "她是中国人吗？", "displayAnswerPinyin": "Tā shì Zhōngguórén ma?", "displayAnswerEn": "Is she Chinese?", "displayAnswerIt": "È cinese lei?" },
+        { "id": "wb05-m3", "zh": "他叫大卫。", "pinyin": "Tā jiào Dàwèi.", "promptEn": "His name is David.", "promptIt": "Si chiama David.", "acceptedPinyin": ["Tā jiào Dàwèi ma?"], "displayAnswerZh": "他叫大卫吗？", "displayAnswerPinyin": "Tā jiào Dàwèi ma?", "displayAnswerEn": "Is his name David?", "displayAnswerIt": "Si chiama David?" },
+        { "id": "wb05-m4", "zh": "我认识林木。", "pinyin": "Wǒ rènshi Lín Mù.", "promptEn": "I know Lin Mu.", "promptIt": "Conosco Lin Mu.", "acceptedPinyin": ["Wǒ rènshi Lín Mù ma?"], "displayAnswerZh": "我认识林木吗？", "displayAnswerPinyin": "Wǒ rènshi Lín Mù ma?", "displayAnswerEn": "Do I know Lin Mu?", "displayAnswerIt": "Conosco Lin Mu?" },
+        { "id": "wb05-m5", "zh": "这是我的快递。", "pinyin": "Zhè shì wǒ de kuàidì.", "promptEn": "This is my parcel.", "promptIt": "Questo è il mio pacco.", "acceptedPinyin": ["Zhè shì wǒ de kuàidì ma?"], "displayAnswerZh": "这是我的快递吗？", "displayAnswerPinyin": "Zhè shì wǒ de kuàidì ma?", "displayAnswerEn": "Is this my parcel?", "displayAnswerIt": "È questo il mio pacco?" }
+      ]
+    },
+    {
+      "id": "wb05-neg",
+      "lesson": 5,
+      "source": "workbook",
+      "kind": "transform",
+      "titleEn": "Workbook L5 · Turn into negative sentences (Pinyin)",
+      "titleIt": "Workbook L5 · Trasforma al negativo con 不 (p. 15)",
+      "instructionsEn": "Turn each sentence into a negative one. Remember tone sandhi: bù → bú before 4th tone!",
+      "instructionsIt": "Volgi al negativo ricordando il sandhi: bù → bú davanti al 4° tono!",
+      "grammarRefId": "g05-bu",
+      "items": [
+        { "id": "wb05-n1", "zh": "他是中国人。", "pinyin": "Tā shì Zhōngguórén.", "promptEn": "He is Chinese.", "promptIt": "Lui è cinese.", "acceptedPinyin": ["Tā bú shì Zhōngguórén."], "displayAnswerZh": "他不是中国人。", "displayAnswerPinyin": "Tā bú shì Zhōngguórén.", "sandhiNoteIt": "bù + shì (4°) → bú shì", "sandhiNoteEn": "bù + shì (4th) → bú shì" },
+        { "id": "wb05-n2", "zh": "他是木先生。", "pinyin": "Tā shì Mù xiānsheng.", "promptEn": "He is Mr. Mu.", "promptIt": "Lui è il signor Mu.", "acceptedPinyin": ["Tā bú shì Mù xiānsheng."], "displayAnswerZh": "他不是木先生。", "displayAnswerPinyin": "Tā bú shì Mù xiānsheng.", "sandhiNoteIt": "bù + shì (4°) → bú shì", "sandhiNoteEn": "bù + shì (4th) → bú shì" },
+        { "id": "wb05-n3", "zh": "我认识林木。", "pinyin": "Wǒ rènshi Lín Mù.", "promptEn": "I know Lin Mu.", "promptIt": "Conosco Lin Mu.", "acceptedPinyin": ["Wǒ bú rènshi Lín Mù."], "displayAnswerZh": "我不认识林木。", "displayAnswerPinyin": "Wǒ bú rènshi Lín Mù.", "sandhiNoteIt": "bù + rèn (4°) → bú rènshi", "sandhiNoteEn": "bù + rèn (4th) → bú rènshi" },
+        { "id": "wb05-n4", "zh": "他叫刘大双。", "pinyin": "Tā jiào Liú Dàshuāng.", "promptEn": "His name is Liu Dashuang.", "promptIt": "Si chiama Liu Dashuang.", "acceptedPinyin": ["Tā bú jiào Liú Dàshuāng."], "displayAnswerZh": "他不叫刘大双。", "displayAnswerPinyin": "Tā bú jiào Liú Dàshuāng.", "sandhiNoteIt": "bù + jiào (4°) → bú jiào", "sandhiNoteEn": "bù + jiào (4th) → bú jiào" },
+        { "id": "wb05-n5", "zh": "她姓王。", "pinyin": "Tā xìng Wáng.", "promptEn": "Her surname is Wang.", "promptIt": "Fa di cognome Wang.", "acceptedPinyin": ["Tā bú xìng Wáng."], "displayAnswerZh": "她不姓王。", "displayAnswerPinyin": "Tā bú xìng Wáng.", "sandhiNoteIt": "bù + xìng (4°) → bú xìng", "sandhiNoteEn": "bù + xìng (4th) → bú xìng" }
+      ]
+    }
+  ]
+}

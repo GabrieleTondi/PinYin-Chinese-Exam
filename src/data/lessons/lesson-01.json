@@ -1,0 +1,147 @@
+{
+  "id": "lesson-01",
+  "number": 1,
+  "unit": 1,
+  "titleZh": "你叫什么名字",
+  "titlePinyin": "Nǐ jiào shénme míngzi",
+  "titleEn": "What's your name",
+  "titleIt": "Come ti chiami",
+  "summaryIt": "Pronomi personali singolari (我, 你, 他), saluto 你好 e struttura S+V+O per chiedere e dire nome e cognome.",
+  "summaryEn": "Singular personal pronouns (我, 你, 他), greeting 你好, and S+V+O word order for asking names and surnames.",
+  "slideRefs": [],
+  "vocab": [
+    {
+      "id": "v01-ni",
+      "hanzi": "你",
+      "pinyin": "nǐ",
+      "pos": "pron.",
+      "meaningEn": "you (singular)",
+      "meaningIt": "tu",
+      "category": "pronouns",
+      "lesson": 1,
+      "examples": [{ "zh": "你好！", "pinyin": "Nǐ hǎo!", "en": "Hello!", "it": "Ciao!" }]
+    },
+    {
+      "id": "v01-hao",
+      "hanzi": "好",
+      "pinyin": "hǎo",
+      "pos": "adj.",
+      "meaningEn": "good",
+      "meaningIt": "buono, bene",
+      "category": "adjectives",
+      "lesson": 1,
+      "examples": [{ "zh": "很好。", "pinyin": "Hěn hǎo.", "en": "Very good.", "it": "Molto bene." }]
+    },
+    {
+      "id": "v01-wo",
+      "hanzi": "我",
+      "pinyin": "wǒ",
+      "pos": "pron.",
+      "meaningEn": "I, me",
+      "meaningIt": "io, me",
+      "category": "pronouns",
+      "lesson": 1,
+      "examples": [{ "zh": "我叫王方方。", "pinyin": "Wǒ jiào Wáng Fāngfāng.", "en": "My name is Wang Fangfang.", "it": "Mi chiamo Wang Fangfang." }]
+    },
+    {
+      "id": "v01-jiao",
+      "hanzi": "叫",
+      "pinyin": "jiào",
+      "pos": "v.",
+      "meaningEn": "to be called, to be named",
+      "meaningIt": "chiamarsi",
+      "category": "verbs",
+      "lesson": 1,
+      "examples": [{ "zh": "你叫什么名字？", "pinyin": "Nǐ jiào shénme míngzi?", "en": "What is your name?", "it": "Come ti chiami?" }]
+    },
+    {
+      "id": "v01-shenme",
+      "hanzi": "什么",
+      "pinyin": "shénme",
+      "pos": "pron.",
+      "meaningEn": "what",
+      "meaningIt": "che cosa",
+      "category": "pronouns",
+      "lesson": 1,
+      "examples": [{ "zh": "他叫什么名字？", "pinyin": "Tā jiào shénme míngzi?", "en": "What is his name?", "it": "Come si chiama lui?" }]
+    },
+    {
+      "id": "v01-mingzi",
+      "hanzi": "名字",
+      "pinyin": "míngzi",
+      "pos": "n.",
+      "meaningEn": "name",
+      "meaningIt": "nome",
+      "category": "objects",
+      "lesson": 1,
+      "examples": [{ "zh": "你叫什么名字？", "pinyin": "Nǐ jiào shénme míngzi?", "en": "What's your name?", "it": "Qual è il tuo nome?" }]
+    },
+    {
+      "id": "v01-xing",
+      "hanzi": "姓",
+      "pinyin": "xìng",
+      "pos": "v.",
+      "meaningEn": "to be surnamed",
+      "meaningIt": "fare di cognome",
+      "category": "verbs",
+      "lesson": 1,
+      "examples": [{ "zh": "我姓林，叫林木。", "pinyin": "Wǒ xìng Lín, jiào Lín Mù.", "en": "My surname is Lin, my name is Lin Mu.", "it": "Di cognome faccio Lin, mi chiamo Lin Mu." }]
+    },
+    {
+      "id": "v01-ta-he",
+      "hanzi": "他",
+      "pinyin": "tā",
+      "pos": "pron.",
+      "meaningEn": "he, him",
+      "meaningIt": "lui",
+      "category": "pronouns",
+      "lesson": 1,
+      "examples": [{ "zh": "他叫刘大双。", "pinyin": "Tā jiào Liú Dàshuāng.", "en": "His name is Liu Dashuang.", "it": "Lui si chiama Liu Dashuang." }]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "d01-main",
+      "titleEn": "What are their names?",
+      "titleIt": "Come si chiamano?",
+      "lines": [
+        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "你好！", "pinyin": "Nǐ hǎo!", "en": "Hello!", "it": "Ciao!" },
+        { "speaker": "Lín Mù", "speakerGender": "male", "zh": "你好！", "pinyin": "Nǐ hǎo!", "en": "Hello!", "it": "Ciao!" },
+        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "我叫王方方。你叫什么名字？", "pinyin": "Wǒ jiào Wáng Fāngfāng. Nǐ jiào shénme míngzi?", "en": "My name is Wang Fangfang. What's your name?", "it": "Mi chiamo Wang Fangfang. Come ti chiami?" },
+        { "speaker": "Lín Mù", "speakerGender": "male", "zh": "我姓林，叫林木。", "pinyin": "Wǒ xìng Lín, jiào Lín Mù.", "en": "My family name is Lin, and my full name is Lin Mu.", "it": "Il mio cognome è Lin, mi chiamo Lin Mu." },
+        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "他叫什么名字？", "pinyin": "Tā jiào shénme míngzi?", "en": "What's his name?", "it": "Come si chiama lui?" },
+        { "speaker": "Lín Mù", "speakerGender": "male", "zh": "他叫刘大双。", "pinyin": "Tā jiào Liú Dàshuāng.", "en": "His name is Liu Dashuang.", "it": "Si chiama Liu Dashuang." },
+        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "他叫什么名字？", "pinyin": "Tā jiào shénme míngzi?", "en": "What's his name?", "it": "Come si chiama lui?" },
+        { "speaker": "Lín Mù", "speakerGender": "male", "zh": "他叫刘小双。", "pinyin": "Tā jiào Liú Xiǎoshuāng.", "en": "His name is Liu Xiaoshuang.", "it": "Si chiama Liu Xiaoshuang." }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g01-svo",
+      "lesson": 1,
+      "titleEn": "Basic Word Order (Subject + Verb + Object)",
+      "titleIt": "Ordine base della frase (S + V + O)",
+      "formula": "Subject + Verb + Object (我 + 叫 + 王方方)",
+      "explanationEn": "Subject + Verb + Object is the most common sentence structure in Chinese. In special questions with 什么, the interrogative stays in the exact same position as the answer.",
+      "explanationIt": "Soggetto + Verbo + Oggetto è la struttura più comune in cinese. Nelle domande con 什么 la parola interrogativa resta nella stessa posizione in cui compare la risposta.",
+      "examples": [
+        { "zh": "我叫王方方。", "pinyin": "Wǒ jiào Wáng Fāngfāng.", "en": "My name is Wang Fangfang.", "it": "Mi chiamo Wang Fangfang." },
+        { "zh": "你叫什么名字？", "pinyin": "Nǐ jiào shénme míngzi?", "en": "What's your name?", "it": "Come ti chiami?", "highlight": "什么" }
+      ]
+    },
+    {
+      "id": "g01-names",
+      "lesson": 1,
+      "titleEn": "Chinese Names: Family Name First",
+      "titleIt": "Nomi cinesi: prima il cognome",
+      "formula": "Family Name (姓) + Given Name (名)",
+      "explanationEn": "In Chinese names, the family name always precedes the given name. For example, in 王方方, 王 is the family name and 方方 is the given name. Notice Liu Dashuang (older twin) and Liu Xiaoshuang (younger twin).",
+      "explanationIt": "Nei nomi cinesi il cognome precede sempre il nome proprio. Esempio: in 王方方, 王 è il cognome e 方方 è il nome. Nota i gemelli 刘大双 (maggiore) e 刘小双 (minore).",
+      "examples": [
+        { "zh": "我姓林，叫林木。", "pinyin": "Wǒ xìng Lín, jiào Lín Mù.", "en": "My family name is Lin, my name is Lin Mu.", "it": "Faccio di cognome Lin, mi chiamo Lin Mu." }
+      ]
+    }
+  ],
+  "exercises": []
+}

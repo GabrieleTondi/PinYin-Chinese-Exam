@@ -1,0 +1,64 @@
+{
+  "id": "lesson-10",
+  "number": 10,
+  "unit": 5,
+  "titleZh": "我喜欢上网",
+  "titlePinyin": "Wǒ xǐhuan shàng wǎng",
+  "titleEn": "I like surfing the Internet",
+  "titleIt": "Mi piace navigare online",
+  "summaryIt": "Attività quotidiane: ascoltare musica, fare fitness, bere tè, guardare TV/film/opera, leggere libri/giornali e scrivere microblog.",
+  "summaryEn": "Everyday activities: music, fitness, tea, TV/movies/opera, reading books/newspapers, and microblogging.",
+  "slideRefs": [],
+  "vocab": [
+    { "id": "v10-ting", "hanzi": "听", "pinyin": "tīng", "pos": "v.", "meaningEn": "to listen", "meaningIt": "ascoltare", "category": "verbs", "lesson": 10, "examples": [{ "zh": "我喜欢听音乐。", "pinyin": "Wǒ xǐhuan tīng yīnyuè.", "en": "I like listening to music.", "it": "Mi piace ascoltare la musica." }] },
+    { "id": "v10-yinyue", "hanzi": "音乐", "pinyin": "yīnyuè", "pos": "n.", "meaningEn": "music", "meaningIt": "musica", "category": "hobbies", "lesson": 10, "image": "./photo/textbook/music.jpg", "examples": [{ "zh": "她喜欢听音乐。", "pinyin": "Tā xǐhuan tīng yīnyuè.", "en": "She likes listening to music.", "it": "Le piace ascoltare la musica." }] },
+    { "id": "v10-jianshen", "hanzi": "健身", "pinyin": "jiànshēn", "pos": "v.", "meaningEn": "to work out, do fitness", "meaningIt": "fare fitness / allenarsi", "category": "hobbies", "lesson": 10, "image": "./photo/textbook/fitness.jpg", "examples": [{ "zh": "我喜欢健身。", "pinyin": "Wǒ xǐhuan jiànshēn.", "en": "I like working out.", "it": "Mi piace fare fitness." }] },
+    { "id": "v10-he", "hanzi": "喝", "pinyin": "hē", "pos": "v.", "meaningEn": "to drink", "meaningIt": "bere", "category": "verbs", "lesson": 10, "examples": [{ "zh": "我不喜欢喝茶。", "pinyin": "Wǒ bù xǐhuan hē chá.", "en": "I don't like drinking tea.", "it": "Non mi piace bere il tè." }] },
+    { "id": "v10-cha", "hanzi": "茶", "pinyin": "chá", "pos": "n.", "meaningEn": "tea", "meaningIt": "tè", "category": "objects", "lesson": 10, "image": "./photo/textbook/no_tea.jpg", "examples": [{ "zh": "茶在桌子上。", "pinyin": "Chá zài zhuōzi shang.", "en": "The tea is on the table.", "it": "Il tè è sul tavolo." }] },
+    { "id": "v10-kan", "hanzi": "看", "pinyin": "kàn", "pos": "v.", "meaningEn": "to watch, to see, to read", "meaningIt": "guardare, vedere, leggere", "category": "verbs", "lesson": 10, "examples": [{ "zh": "他喜欢看电影。", "pinyin": "Tā xǐhuan kàn diànyǐng.", "en": "He likes watching movies.", "it": "Gli piace guardare film." }] },
+    { "id": "v10-dianshi", "hanzi": "电视", "pinyin": "diànshì", "pos": "n.", "meaningEn": "television", "meaningIt": "televisione", "category": "objects", "lesson": 10, "examples": [{ "zh": "我不喜欢看电视。", "pinyin": "Wǒ bù xǐhuan kàn diànshì.", "en": "I don't like watching TV.", "it": "Non mi piace guardare la TV." }] },
+    { "id": "v10-dianying", "hanzi": "电影", "pinyin": "diànyǐng", "pos": "n.", "meaningEn": "movie, film", "meaningIt": "film, cinema", "category": "hobbies", "lesson": 10, "image": "./photo/textbook/movie.jpg", "examples": [{ "zh": "我喜欢看电影。", "pinyin": "Wǒ xǐhuan kàn diànyǐng.", "en": "I like watching movies.", "it": "Mi piace guardare film." }] },
+    { "id": "v10-baozhi", "hanzi": "报纸", "pinyin": "bàozhǐ", "pos": "n.", "meaningEn": "newspaper", "meaningIt": "giornale", "category": "objects", "lesson": 10, "image": "./photo/textbook/newspaper_beside_pc.jpg", "examples": [{ "zh": "报纸在电脑旁边。", "pinyin": "Bàozhǐ zài diànnǎo pángbiān.", "en": "The newspaper is beside the computer.", "it": "Il giornale è accanto al computer." }] },
+    { "id": "v10-du", "hanzi": "读", "pinyin": "dú", "pos": "v.", "meaningEn": "to read", "meaningIt": "leggere", "category": "verbs", "lesson": 10, "image": "./photo/textbook/reading.jpg", "examples": [{ "zh": "他喜欢读书。", "pinyin": "Tā xǐhuan dú shū.", "en": "He likes reading books.", "it": "Gli piace leggere libri." }] },
+    { "id": "v10-shu", "hanzi": "书", "pinyin": "shū", "pos": "n.", "meaningEn": "book", "meaningIt": "libro", "category": "objects", "lesson": 10, "image": "./photo/textbook/book_on_table.jpg", "examples": [{ "zh": "她的书在桌子上。", "pinyin": "Tā de shū zài zhuōzi shang.", "en": "Her book is on the table.", "it": "Il suo libro è sul tavolo." }] },
+    { "id": "v10-xie", "hanzi": "写", "pinyin": "xiě", "pos": "v.", "meaningEn": "to write", "meaningIt": "scrivere", "category": "verbs", "lesson": 10, "examples": [{ "zh": "他喜欢写微博。", "pinyin": "Tā xǐhuan xiě wēibó.", "en": "He likes writing microblogs.", "it": "Gli piace scrivere su Weibo." }] },
+    { "id": "v10-weibo", "hanzi": "微博", "pinyin": "wēibó", "pos": "n.", "meaningEn": "microblog (Weibo)", "meaningIt": "microblog (Weibo)", "category": "hobbies", "lesson": 10, "image": "./photo/textbook/weibo.jpg", "examples": [{ "zh": "大卫喜欢写微博。", "pinyin": "Dàwèi xǐhuan xiě wēibó.", "en": "David likes writing Weibo posts.", "it": "A David piace scrivere su Weibo." }] },
+    { "id": "v10-jingju", "hanzi": "京剧", "pinyin": "jīngjù", "pos": "n.", "meaningEn": "Beijing opera", "meaningIt": "opera di Pechino", "category": "hobbies", "lesson": 10, "image": "./photo/textbook/opera.jpg", "examples": [{ "zh": "也喜欢看京剧。", "pinyin": "Yě xǐhuan kàn jīngjù.", "en": "Also likes watching Beijing opera.", "it": "Gli piace anche guardare l'opera di Pechino." }] }
+  ],
+  "dialogues": [
+    {
+      "id": "d10-script",
+      "titleEn": "Audio 10-2 — What do you like doing?",
+      "titleIt": "Audio 10-2 — Cosa ti piace fare?",
+      "lines": [
+        { "speaker": "A", "speakerGender": "female", "zh": "你喜欢做什么？", "pinyin": "Nǐ xǐhuan zuò shénme?", "en": "What do you like doing?", "it": "Cosa ti piace fare?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "我喜欢听音乐。", "pinyin": "Wǒ xǐhuan tīng yīnyuè.", "en": "I like listening to music.", "it": "Mi piace ascoltare la musica." },
+        { "speaker": "A", "speakerGender": "female", "zh": "你喜欢喝茶吗？", "pinyin": "Nǐ xǐhuan hē chá ma?", "en": "Do you like drinking tea?", "it": "Ti piace bere il tè?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "我不喜欢喝茶。", "pinyin": "Wǒ bù xǐhuan hē chá.", "en": "No, I don't like drinking tea.", "it": "No, non mi piace bere il tè." },
+        { "speaker": "A", "speakerGender": "female", "zh": "你喜欢看电视吗？", "pinyin": "Nǐ xǐhuan kàn diànshì ma?", "en": "Do you like watching TV?", "it": "Ti piace guardare la TV?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "我不喜欢看电视，我喜欢看电影。", "pinyin": "Wǒ bù xǐhuan kàn diànshì, wǒ xǐhuan kàn diànyǐng.", "en": "I don't like TV, I like movies.", "it": "Non mi piace la TV, mi piacciono i film." }
+      ]
+    }
+  ],
+  "grammar": [],
+  "exercises": [
+    {
+      "id": "ex10-match",
+      "lesson": 10,
+      "source": "textbook",
+      "kind": "matching",
+      "titleEn": "L10 · Match verbs with their objects",
+      "titleIt": "L10 · Abbina verbi e oggetti (p. 21)",
+      "instructionsEn": "Match each verb on the left with its correct object on the right.",
+      "instructionsIt": "Abbina ogni verbo a sinistra al suo complemento oggetto corretto a destra.",
+      "items": [
+        { "id": "ex10-m1", "left": "喝 (hē)", "right": "茶 (chá)", "promptEn": "drink tea", "promptIt": "bere tè" },
+        { "id": "ex10-m2", "left": "吃 (chī)", "right": "中国菜 (zhōngguócài)", "promptEn": "eat Chinese food", "promptIt": "mangiare cibo cinese" },
+        { "id": "ex10-m3", "left": "打 (dǎ)", "right": "篮球 (lánqiú)", "promptEn": "play basketball", "promptIt": "giocare a basket" },
+        { "id": "ex10-m4", "left": "听 (tīng)", "right": "音乐 (yīnyuè)", "promptEn": "listen to music", "promptIt": "ascoltare musica" },
+        { "id": "ex10-m5", "left": "上 (shàng)", "right": "网 (wǎng)", "promptEn": "surf the Internet", "promptIt": "navigare online" },
+        { "id": "ex10-m6", "left": "看 (kàn)", "right": "报纸 (bàozhǐ)", "promptEn": "read newspaper", "promptIt": "leggere il giornale" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1344 @@
+import React, { useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  BookOpen,
+  CheckCircle2,
+  Headphones,
+  Play,
+  RotateCcw,
+  Volume2,
+  XCircle,
+} from 'lucide-react';
+import type {
+  AudioSettings,
+  DisplayToggles,
+  Exercise,
+  UiLang,
+} from '../data/types';
+import { ALL_EXERCISES, getGrammarById } from '../data/lessons';
+import {
+  EXAM_SEC_1_WORD_3IMG,
+  EXAM_SEC_2_SENT_5IMG,
+  EXAM_SEC_3_DIALOGUE_MC,
+  EXAM_SEC_6_DIALOGUE_MATCH,
+  EXAM_SEC_8_PICTURE_SENTENCE,
+} from '../data/examSets';
+import { speakDialogue, stopAudio } from '../utils/audio';
+import { validatePinyinAnswer } from '../utils/pinyin';
+import { getStrings } from '../i18n/strings';
+import { PinyinInput } from './PinyinInput';
+import { InteractiveSentence } from './InteractiveSentence';
+import { AudioButton } from './AudioButton';
+import { TonePinyin } from './ToneText';
+
+interface ExercisesViewProps {
+  toggles: DisplayToggles;
+  audioSettings: AudioSettings;
+  uiLang: UiLang;
+  completedExercises: Record<string, { score: number; total: number; completedAt: number }>;
+  onComplete: (exerciseId: string, score: number, total: number) => void;
+  onLogError: (key: string, label: string) => void;
+}
+
+type RunnerMode =
+  | { kind: 'hub' }
+  | { kind: 'exam1' }
+  | { kind: 'exam2'; setIdx: number }
+  | { kind: 'exam3' }
+  | { kind: 'exam6' }
+  | { kind: 'exam8' }
+  | { kind: 'course'; exercise: Exercise };
+
+export const ExercisesView: React.FC<ExercisesViewProps> = ({
+  toggles,
+  audioSettings,
+  uiLang,
+  completedExercises,
+  onComplete,
+  onLogError,
+}) => {
+  const s = getStrings(uiLang);
+  const [runner, setRunner] = useState<RunnerMode>({ kind: 'hub' });
+  const [lessonFilter, setLessonFilter] = useState<number | 'all'>('all');
+  const [showRule, setShowRule] = useState(false);
+
+  // Common step state
+  const [idx, setIdx] = useState(0);
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false);
+  const [checked, setChecked] = useState(false);
+  const [isCorrect, setIsCorrect] = useState(false);
+  const [feedbackNote, setFeedbackNote] = useState('');
+  const [toneMismatch, setToneMismatch] = useState(false);
+
+  // Mechanics state
+  const [pinyinAns, setPinyinAns] = useState('');
+  const [selectedSlot, setSelectedSlot] = useState<number | null>(null);
+  const [selectedOption, setSelectedOption] = useState<string | null>(null);
+  const [selectedBankKey, setSelectedBankKey] = useState<string | null>(null);
+  const [pickedOrder, setPickedOrder] = useState<number[]>([]);
+  const [matchMap, setMatchMap] = useState<Record<string, string>>({});
+  const [activeMatchLeft, setActiveMatchLeft] = useState<string | null>(null);
+  const [catSelections, setCatSelections] = useState<Record<string, string>>({});
+  const [playingLine, setPlayingLine] = useState(-1);
+
+  const resetItemState = () => {
+    stopAudio();
+    setPlayingLine(-1);
+    setChecked(false);
+    setIsCorrect(false);
+    setToneMismatch(false);
+    setFeedbackNote('');
+    setPinyinAns('');
+    setSelectedSlot(null);
+    setSelectedOption(null);
+    setSelectedBankKey(null);
+    setPickedOrder([]);
+    setShowRule(false);
+  };
+
+  const launch = (mode: RunnerMode) => {
+    resetItemState();
+    setIdx(0);
+    setScore(0);
+    setDone(false);
+    setMatchMap({});
+    setActiveMatchLeft(null);
+    setCatSelections({});
+    setRunner(mode);
+  };
+
+  const finishRun = (id: string, finalScore: number, total: number) => {
+    setDone(true);
+    onComplete(id, finalScore, total);
+  };
+
+  const filteredCourseEx = useMemo(
+    () =>
+      lessonFilter === 'all'
+        ? ALL_EXERCISES
+        : ALL_EXERCISES.filter((ex) => ex.lesson === lessonFilter),
+    [lessonFilter],
+  );
+
+  // Hub view
+  if (runner.kind === 'hub') {
+    const examCards = [
+      {
+        id: 'exam-sec-1',
+        num: '一',
+        area: 'Listening',
+        titleIt: 'Ascolta la parola → scegli 1 di 3 immagini',
+        titleEn: 'Listen to word → choose 1 of 3 pictures',
+        count: EXAM_SEC_1_WORD_3IMG.length,
+        onClick: () => launch({ kind: 'exam1' }),
+      },
+      {
+        id: 'exam-sec-2-0',
+        num: '二',
+        area: 'Listening',
+        titleIt: 'Ascolta la frase → abbina 5 immagini (Set 1)',
+        titleEn: 'Match sentences to 5 pictures (Set 1)',
+        count: 5,
+        onClick: () => launch({ kind: 'exam2', setIdx: 0 }),
+      },
+      {
+        id: 'exam-sec-2-1',
+        num: '二',
+        area: 'Listening',
+        titleIt: 'Ascolta la frase → abbina 5 immagini (Set 2)',
+        titleEn: 'Match sentences to 5 pictures (Set 2)',
+        count: 5,
+        onClick: () => launch({ kind: 'exam2', setIdx: 1 }),
+      },
+      {
+        id: 'exam-sec-3',
+        num: '三',
+        area: 'Listening',
+        titleIt: 'Ascolta dialogo (M/F) e domanda → scelta multipla',
+        titleEn: 'Listen to dialogue & question → MC',
+        count: EXAM_SEC_3_DIALOGUE_MC.length,
+        onClick: () => launch({ kind: 'exam3' }),
+      },
+      {
+        id: 'wb05-fill',
+        num: '四',
+        area: 'R & W',
+        titleIt: 'Riempimento spazi da banca parole (选词填空)',
+        titleEn: 'Choose right word for blanks (Workbook L5)',
+        count: ALL_EXERCISES.find((e) => e.id === 'wb05-fill')?.items.length ?? 0,
+        onClick: () => {
+          const ex = ALL_EXERCISES.find((e) => e.id === 'wb05-fill');
+          if (ex) launch({ kind: 'course', exercise: ex });
+        },
+      },
+      {
+        id: 'wb06-pos',
+        num: '五',
+        area: 'R & W',
+        titleIt: 'Posizione della parola A / B / C (Workbook L6)',
+        titleEn: 'Choose where word in brackets belongs',
+        count: ALL_EXERCISES.find((e) => e.id === 'wb06-pos')?.items.length ?? 0,
+        onClick: () => {
+          const ex = ALL_EXERCISES.find((e) => e.id === 'wb06-pos');
+          if (ex) launch({ kind: 'course', exercise: ex });
+        },
+      },
+      {
+        id: 'exam-sec-6',
+        num: '六',
+        area: 'R & W',
+        titleIt: 'Abbina 5 domande alle 5 risposte (dialoghi)',
+        titleEn: 'Match 5 questions to 5 answers',
+        count: 5,
+        onClick: () => launch({ kind: 'exam6' }),
+      },
+      {
+        id: 'wb12-ask',
+        num: '七',
+        area: 'R & W',
+        titleIt: 'Domanda sulla parte sottolineata (Pinyin)',
+        titleEn: 'Write question for underlined part (L12)',
+        count: ALL_EXERCISES.find((e) => e.id === 'wb12-ask')?.items.length ?? 0,
+        onClick: () => {
+          const ex = ALL_EXERCISES.find((e) => e.id === 'wb12-ask');
+          if (ex) launch({ kind: 'course', exercise: ex });
+        },
+      },
+      {
+        id: 'exam-sec-8',
+        num: '八',
+        area: 'R & W',
+        titleIt: 'Scrivi una frase per l’immagine in Pinyin',
+        titleEn: 'Write a sentence from picture & words',
+        count: EXAM_SEC_8_PICTURE_SENTENCE.length,
+        onClick: () => launch({ kind: 'exam8' }),
+      },
+    ];
+
+    return (
+      <div className="space-y-8">
+        {/* Section 1: Official Exam Format */}
+        <section className="space-y-4">
+          <div className="flex flex-col gap-1">
+            <div className="inline-flex w-fit items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 font-mono-ui text-[11px] font-medium">
+              {s.examBadge}
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">
+              {s.exercises.examHeader}
+            </h1>
+            <p className="text-sm text-[var(--ink-muted)] max-w-2xl">{s.exercises.examSub}</p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {examCards.map((c) => {
+              const comp = completedExercises[c.id];
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={c.onClick}
+                  className="surface-card card-interactive flex flex-col items-start justify-between gap-3 p-4 text-left cursor-pointer"
+                >
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="font-hanzi flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ink)] text-sm font-bold text-[var(--bg)]">
+                        {c.num}
+                      </span>
+                      <span className="font-mono-ui text-[11px] uppercase text-[var(--ink-muted)]">
+                        {c.area === 'Listening' && <Headphones className="mr-1 inline h-3 w-3" />}
+                        {c.area}
+                      </span>
+                    </div>
+                    {comp && (
+                      <span className="font-mono-ui rounded-md bg-[var(--status-known-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-known)]">
+                        {comp.score}/{comp.total}
+                      </span>
+                    )}
+                  </div>
+                  <div className="space-y-0.5">
+                    <div className="text-sm font-semibold leading-snug">{c.titleEn}</div>
+                    <div className="text-xs text-[var(--ink-muted)] leading-snug">{c.titleIt}</div>
+                  </div>
+                  <div className="flex w-full items-center justify-between border-t border-[var(--border)] pt-2.5 text-xs">
+                    <span className="font-mono-ui text-[var(--ink-muted)]">{c.count} items</span>
+                    <span className="font-semibold text-[var(--accent)]">
+                      {comp ? s.exercises.retry : s.exercises.start} →
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Section 2: Textbook & Workbook exercises */}
+        <section className="space-y-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+                {s.exercises.courseHeader}
+              </h2>
+              <p className="text-sm text-[var(--ink-muted)] mt-0.5">{s.exercises.courseSub}</p>
+            </div>
+            <select
+              value={lessonFilter}
+              onChange={(e) => setLessonFilter(e.target.value === 'all' ? 'all' : Number(e.target.value))}
+              className="h-10 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3 text-sm"
+            >
+              <option value="all">{s.exercises.allLessons}</option>
+              {[2, 4, 5, 6, 8, 10, 11, 12, 14].map((n) => (
+                <option key={n} value={n}>
+                  Lesson {n}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredCourseEx.map((ex) => {
+              const comp = completedExercises[ex.id];
+              return (
+                <button
+                  key={ex.id}
+                  type="button"
+                  onClick={() => launch({ kind: 'course', exercise: ex })}
+                  className="surface-card card-interactive flex flex-col items-start justify-between gap-3 p-4 text-left cursor-pointer"
+                >
+                  <div className="flex w-full items-center justify-between">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-mono-ui rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-medium">
+                        L{ex.lesson}
+                      </span>
+                      <span className="font-mono-ui text-[10px] uppercase text-[var(--ink-muted)]">
+                        {ex.source}
+                      </span>
+                    </div>
+                    {comp && (
+                      <span className="font-mono-ui rounded-md bg-[var(--status-known-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-known)]">
+                        {comp.score}/{comp.total}
+                      </span>
+                    )}
+                  </div>
+                  <div className="space-y-0.5">
+                    <div className="text-sm font-semibold">{ex.titleEn}</div>
+                    <div className="text-xs text-[var(--ink-muted)]">{ex.titleIt}</div>
+                  </div>
+                  <div className="flex w-full items-center justify-between border-t border-[var(--border)] pt-2.5 text-xs">
+                    <span className="font-mono-ui text-[var(--ink-muted)]">
+                      {ex.items.length} items · {ex.kind.replace('_', ' ')}
+                    </span>
+                    <span className="font-semibold text-[var(--accent)]">
+                      {comp ? s.exercises.retry : s.exercises.start} →
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  // Helper header for active runner
+  const renderRunnerShell = (
+    title: string,
+    total: number,
+    currentIdx: number,
+    body: React.ReactNode,
+    exerciseIdForDone: string,
+    grammarRefId?: string,
+  ) => {
+    const grammar = grammarRefId ? getGrammarById(grammarRefId) : undefined;
+    if (done) {
+      return (
+        <div className="mx-auto max-w-xl space-y-4">
+          <div className="surface-card p-8 text-center space-y-4">
+            <CheckCircle2 className="mx-auto h-10 w-10 text-[var(--status-known)]" />
+            <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
+            <div className="font-mono-ui text-4xl font-bold text-[var(--accent)]">
+              {score} / {total}
+            </div>
+            <div className="flex flex-wrap justify-center gap-2.5 pt-2">
+              <button type="button" onClick={() => launch(runner)} className="btn-primary inline-flex items-center gap-2 px-5 text-sm">
+                <RotateCcw className="h-4 w-4" />
+                {s.exercises.retry}
+              </button>
+              <button type="button" onClick={() => launch({ kind: 'hub' })} className="btn-secondary px-5 text-sm">
+                {s.exercises.backToHub}
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    void exerciseIdForDone;
+    return (
+      <div className="mx-auto max-w-3xl space-y-4">
+        {/* Clean Ninchanese-style runner top bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => launch({ kind: 'hub' })}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            {s.exercises.backToHub}
+          </button>
+
+          <div className="flex items-center gap-3">
+            {grammar && (
+              <button
+                type="button"
+                onClick={() => setShowRule((r) => !r)}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 text-xs font-medium cursor-pointer"
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                {showRule ? s.exercises.hideRule : s.exercises.showRule}
+              </button>
+            )}
+            <span className="font-mono-ui text-xs text-[var(--ink-muted)]">
+              {s.exercises.score}: <strong className="text-[var(--ink)]">{score}</strong>
+            </span>
+          </div>
+        </div>
+
+        {/* Progress bar */}
+        <div className="flex items-center gap-3">
+          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--border)]">
+            <div
+              style={{ width: `${Math.round(((currentIdx + (checked ? 1 : 0)) / Math.max(1, total)) * 100)}%` }}
+              className="h-full bg-[var(--accent)] transition-all duration-200"
+            />
+          </div>
+          <span className="font-mono-ui text-xs text-[var(--ink-muted)]">
+            {Math.min(currentIdx + 1, total)} / {total}
+          </span>
+        </div>
+
+        {/* Contextual grammar drawer */}
+        {showRule && grammar && (
+          <div className="rounded-xl border border-[var(--accent)]/35 bg-[var(--accent-soft)] p-4 space-y-2 text-sm">
+            <div className="font-bold">{uiLang === 'it' ? grammar.titleIt : grammar.titleEn}</div>
+            {grammar.formula && (
+              <div className="font-mono-ui text-xs rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)] px-3 py-1.5 w-fit">
+                {grammar.formula}
+              </div>
+            )}
+            <p className="text-xs leading-relaxed text-[var(--ink)]">
+              {uiLang === 'it' ? grammar.explanationIt : grammar.explanationEn}
+            </p>
+          </div>
+        )}
+
+        <div className="surface-card p-5 sm:p-6 space-y-5">
+          <div className="text-xs font-mono-ui uppercase tracking-wide text-[var(--ink-muted)]">{title}</div>
+          {body}
+        </div>
+      </div>
+    );
+  };
+
+  // EXAM SECTION 1: Listening word -> 3 pictures
+  if (runner.kind === 'exam1') {
+    const items = EXAM_SEC_1_WORD_3IMG;
+    const item = items[idx];
+    const handlePick = (optIdx: number) => {
+      if (checked) return;
+      const opt = item.options[optIdx];
+      setSelectedOption(String(optIdx));
+      setChecked(true);
+      if (opt.correct) {
+        setIsCorrect(true);
+        setScore((sc) => sc + 1);
+      } else {
+        setIsCorrect(false);
+        onLogError(item.id, item.audioPinyin);
+      }
+    };
+
+    return renderRunnerShell(
+      'Section 一 · Listening (1 word → 3 pictures)',
+      items.length,
+      idx,
+      <div className="space-y-5">
+        <div className="flex flex-col items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <p className="text-sm text-[var(--ink-muted)]">Listen to the word and choose the matching picture.</p>
+          <AudioButton text={item.audioZh} settings={audioSettings} uiLang={uiLang} />
+          {checked && (
+            <div className="mt-1 text-center space-y-1">
+              <div className="text-xl font-bold">
+                <TonePinyin pinyin={item.audioPinyin} colorTones={toggles.colorTones} />
+              </div>
+              <InteractiveSentence zh={item.audioZh} pinyin={item.audioPinyin} toggles={toggles} audioSettings={audioSettings} uiLang={uiLang} size="sm" />
+            </div>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {item.options.map((opt, oIdx) => {
+            const chosen = selectedOption === String(oIdx);
+            const ring = checked
+              ? opt.correct
+                ? 'border-[var(--status-known)] ring-2 ring-[var(--status-known)]/40 bg-[var(--status-known-bg)]/40'
+                : chosen
+                ? 'border-[var(--status-forget)] bg-[var(--status-forget-bg)]/40'
+                : 'opacity-50 border-[var(--border)]'
+              : 'border-[var(--border)] hover:border-[var(--border-strong)] bg-white';
+            return (
+              <button
+                key={oIdx}
+                type="button"
+                onClick={() => handlePick(oIdx)}
+                className={`flex flex-col items-center gap-2 rounded-xl border p-2.5 transition-all cursor-pointer ${ring}`}
+              >
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-lg bg-white">
+                  <img src={opt.image} alt={opt.labelEn} className="h-full w-full object-contain p-1" />
+                </div>
+                <span className="font-mono-ui text-xs text-[var(--ink-muted)]">
+                  {String.fromCharCode(65 + oIdx)}
+                  {checked ? ` · ${opt.labelEn}` : ''}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {checked && (
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => {
+                if (idx + 1 >= items.length) finishRun('exam-sec-1', score, items.length);
+                else {
+                  setIdx((i) => i + 1);
+                  resetItemState();
+                }
+              }}
+              className="btn-primary px-6 text-sm"
+            >
+              {idx + 1 >= items.length ? s.exercises.finish : s.exercises.next} →
+            </button>
+          </div>
+        )}
+      </div>,
+      'exam-sec-1',
+    );
+  }
+
+  // EXAM SECTION 2: Listening 5 sentences -> 5 pictures
+  if (runner.kind === 'exam2') {
+    const set = EXAM_SEC_2_SENT_5IMG[runner.setIdx];
+    const exId = `exam-sec-2-${runner.setIdx}`;
+    const handleCheckAll = () => {
+      let ok = 0;
+      for (const it of set.items) {
+        if (matchMap[it.id] === it.answerKey) ok++;
+        else onLogError(it.id, it.audioPinyin);
+      }
+      setScore(ok);
+      setChecked(true);
+    };
+
+    return renderRunnerShell(
+      `Section 二 · ${set.titleEn}`,
+      set.items.length,
+      checked ? set.items.length : Object.keys(matchMap).length,
+      <div className="space-y-5">
+        {/* 5 pictures grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          {set.pictures.map((pic) => (
+            <div key={pic.key} className="rounded-xl border border-[var(--border)] bg-white p-1.5 text-center">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-lg">
+                <img src={pic.image} alt={pic.altEn} className="h-full w-full object-contain" />
+              </div>
+              <div className="mt-1 font-mono-ui text-xs font-bold text-[#141413]">{pic.key}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="space-y-2.5">
+          {set.items.map((it, i) => {
+            const val = matchMap[it.id] ?? '';
+            const ok = checked && val === it.answerKey;
+            const bad = checked && val !== it.answerKey;
+            return (
+              <div
+                key={it.id}
+                className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border p-3.5 ${
+                  ok
+                    ? 'border-[var(--status-known)] bg-[var(--status-known-bg)]/40'
+                    : bad
+                    ? 'border-[var(--status-forget)] bg-[var(--status-forget-bg)]/40'
+                    : 'border-[var(--border)] bg-[var(--surface)]'
+                }`}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="font-mono-ui text-xs font-semibold text-[var(--ink-muted)]">{i + 1}.</span>
+                  <AudioButton text={it.audioZh} settings={audioSettings} uiLang={uiLang} compact />
+                  {checked && (
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold">
+                        <TonePinyin pinyin={it.audioPinyin} colorTones={toggles.colorTones} />
+                      </div>
+                      <div className="text-xs text-[var(--ink-muted)]">{it.meaningEn} · {it.meaningIt}</div>
+                    </div>
+                  )}
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {['A', 'B', 'C', 'D', 'E'].map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      disabled={checked}
+                      onClick={() => setMatchMap((m) => ({ ...m, [it.id]: k }))}
+                      className={`h-9 w-9 rounded-lg border font-mono-ui text-xs font-semibold cursor-pointer ${
+                        val === k
+                          ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                          : 'border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--border-strong)]'
+                      }`}
+                    >
+                      {k}
+                    </button>
+                  ))}
+                  {checked && bad && (
+                    <span className="font-mono-ui text-xs font-bold text-[var(--status-known)] ml-1">→ {it.answerKey}</span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex justify-end gap-2">
+          {!checked ? (
+            <button type="button" onClick={handleCheckAll} className="btn-primary px-6 text-sm">
+              {s.exercises.check}
+            </button>
+          ) : (
+            <button type="button" onClick={() => finishRun(exId, score, set.items.length)} className="btn-primary px-6 text-sm">
+              {s.exercises.finish} →
+            </button>
+          )}
+        </div>
+      </div>,
+      exId,
+    );
+  }
+
+  // EXAM SECTION 3: Listening dialogue (M/F voices!) + question -> MC
+  if (runner.kind === 'exam3') {
+    const items = EXAM_SEC_3_DIALOGUE_MC;
+    const item = items[idx];
+
+    const playFullDialogue = () => {
+      const seq = [
+        ...item.lines.map((l) => ({ text: l.zh, gender: l.gender })),
+        { text: item.questionZh, gender: 'female' as const },
+      ];
+      speakDialogue(seq, audioSettings, (lIdx) => setPlayingLine(lIdx), () => setPlayingLine(-1));
+    };
+
+    const handlePick = (key: string, correct: boolean) => {
+      if (checked) return;
+      setSelectedOption(key);
+      setChecked(true);
+      if (correct) {
+        setIsCorrect(true);
+        setScore((sc) => sc + 1);
+      } else {
+        setIsCorrect(false);
+        onLogError(item.id, item.questionPinyin);
+      }
+    };
+
+    return renderRunnerShell(
+      'Section 三 · Listening Dialogue (M/F voices)',
+      items.length,
+      idx,
+      <div className="space-y-5">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 text-center space-y-3">
+          <p className="text-sm text-[var(--ink-muted)]">Listen to the dialogue and question, then pick the right answer.</p>
+          <button
+            type="button"
+            onClick={playFullDialogue}
+            className="btn-primary inline-flex items-center gap-2 px-5 text-sm"
+          >
+            {playingLine >= 0 ? <Volume2 className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+            {playingLine >= 0 ? s.audio.playing : 'Play dialogue + question (M/F)'}
+          </button>
+
+          {checked && (
+            <div className="mt-3 space-y-2 border-t border-[var(--border)] pt-3 text-left">
+              {item.lines.map((l, i) => (
+                <div key={i} className="text-sm">
+                  <span className="font-mono-ui text-xs font-semibold text-[var(--ink-muted)] mr-2">{l.speaker}:</span>
+                  <span className="font-semibold">
+                    <TonePinyin pinyin={l.pinyin} colorTones={toggles.colorTones} />
+                  </span>
+                  <span className="text-xs text-[var(--ink-muted)] ml-2">({l.en})</span>
+                </div>
+              ))}
+              <div className="pt-1 text-sm font-bold">
+                Q: <TonePinyin pinyin={item.questionPinyin} colorTones={toggles.colorTones} />
+                <span className="font-normal text-xs text-[var(--ink-muted)] ml-2">({item.questionEn} · {item.questionIt})</span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          {item.options.map((opt) => {
+            const chosen = selectedOption === opt.key;
+            const cls = checked
+              ? opt.correct
+                ? 'border-[var(--status-known)] bg-[var(--status-known-bg)]'
+                : chosen
+                ? 'border-[var(--status-forget)] bg-[var(--status-forget-bg)]'
+                : 'opacity-55 border-[var(--border)]'
+              : 'border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--border-strong)]';
+            return (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => handlePick(opt.key, opt.correct)}
+                className={`flex flex-col items-start gap-1 rounded-xl border p-4 text-left cursor-pointer ${cls}`}
+              >
+                <span className="font-mono-ui text-xs text-[var(--ink-muted)]">{opt.key}</span>
+                <span className="text-lg font-bold">
+                  <TonePinyin pinyin={opt.pinyin} colorTones={toggles.colorTones} />
+                </span>
+                {toggles.showHanzi && <span className="font-hanzi text-sm text-[var(--ink-muted)]">{opt.zh}</span>}
+                {checked && <span className="text-xs text-[var(--ink-muted)]">{opt.en} · {opt.it}</span>}
+              </button>
+            );
+          })}
+        </div>
+
+        {checked && (
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => {
+                if (idx + 1 >= items.length) finishRun('exam-sec-3', score, items.length);
+                else {
+                  setIdx((i) => i + 1);
+                  resetItemState();
+                }
+              }}
+              className="btn-primary px-6 text-sm"
+            >
+              {idx + 1 >= items.length ? s.exercises.finish : s.exercises.next} →
+            </button>
+          </div>
+        )}
+      </div>,
+      'exam-sec-3',
+    );
+  }
+
+  // EXAM SECTION 6: Match 5 questions with 5 answers
+  if (runner.kind === 'exam6') {
+    const set = EXAM_SEC_6_DIALOGUE_MATCH[0];
+    const checkAll = () => {
+      let ok = 0;
+      for (const q of set.questions) {
+        if (matchMap[q.key] === q.correctAnswerKey) ok++;
+        else onLogError(`sec6-${q.key}`, q.pinyin);
+      }
+      setScore(ok);
+      setChecked(true);
+    };
+
+    return renderRunnerShell(
+      set.titleEn,
+      set.questions.length,
+      checked ? set.questions.length : Object.keys(matchMap).length,
+      <div className="space-y-4">
+        <p className="text-sm text-[var(--ink-muted)]">{s.exercises.matchPairs}</p>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="space-y-2">
+            {set.questions.map((q) => {
+              const assigned = matchMap[q.key];
+              const ok = checked && assigned === q.correctAnswerKey;
+              const bad = checked && assigned !== q.correctAnswerKey;
+              return (
+                <button
+                  key={q.key}
+                  type="button"
+                  disabled={checked}
+                  onClick={() => setActiveMatchLeft(q.key)}
+                  className={`flex w-full items-start justify-between gap-2 rounded-xl border p-3 text-left cursor-pointer ${
+                    ok
+                      ? 'border-[var(--status-known)] bg-[var(--status-known-bg)]/45'
+                      : bad
+                      ? 'border-[var(--status-forget)] bg-[var(--status-forget-bg)]/45'
+                      : activeMatchLeft === q.key
+                      ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                      : 'border-[var(--border)] bg-[var(--surface)]'
+                  }`}
+                >
+                  <div>
+                    <div className="text-sm font-semibold">
+                      <span className="font-mono-ui mr-1.5">{q.key}.</span>
+                      <TonePinyin pinyin={q.pinyin} colorTones={toggles.colorTones} />
+                    </div>
+                    {toggles.showHanzi && <div className="font-hanzi text-xs text-[var(--ink-muted)] mt-0.5">{q.zh}</div>}
+                    <div className="text-[11px] text-[var(--ink-muted)]">{q.en}</div>
+                  </div>
+                  <span className="font-mono-ui shrink-0 rounded-md border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-2 py-0.5 text-xs font-semibold">
+                    {assigned || '—'}
+                    {bad ? ` → ${q.correctAnswerKey}` : ''}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="space-y-2">
+            {set.answers.map((a) => (
+              <button
+                key={a.key}
+                type="button"
+                disabled={checked || !activeMatchLeft}
+                onClick={() => {
+                  if (!activeMatchLeft) return;
+                  setMatchMap((m) => ({ ...m, [activeMatchLeft]: a.key }));
+                  setActiveMatchLeft(null);
+                }}
+                className="flex w-full flex-col items-start rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-3 text-left hover:border-[var(--border-strong)] disabled:opacity-60 cursor-pointer"
+              >
+                <div className="text-sm font-semibold">
+                  <span className="font-mono-ui mr-1.5">{a.key}.</span>
+                  <TonePinyin pinyin={a.pinyin} colorTones={toggles.colorTones} />
+                </div>
+                {toggles.showHanzi && <div className="font-hanzi text-xs text-[var(--ink-muted)] mt-0.5">{a.zh}</div>}
+                <div className="text-[11px] text-[var(--ink-muted)]">{a.en}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex justify-end">
+          {!checked ? (
+            <button type="button" onClick={checkAll} className="btn-primary px-6 text-sm">
+              {s.exercises.check}
+            </button>
+          ) : (
+            <button type="button" onClick={() => finishRun('exam-sec-6', score, set.questions.length)} className="btn-primary px-6 text-sm">
+              {s.exercises.finish} →
+            </button>
+          )}
+        </div>
+      </div>,
+      'exam-sec-6',
+    );
+  }
+
+  // EXAM SECTION 8: Picture + Required words -> Pinyin sentence
+  if (runner.kind === 'exam8') {
+    const items = EXAM_SEC_8_PICTURE_SENTENCE;
+    const item = items[idx];
+
+    const verify = () => {
+      const res = validatePinyinAnswer(pinyinAns, item.acceptedPinyin);
+      setChecked(true);
+      setIsCorrect(res.exactMatch);
+      setToneMismatch(res.toneMismatch);
+      setFeedbackNote(uiLang === 'it' ? (res.sandhiHintIt || '') : (res.sandhiHintEn || ''));
+      if (res.exactMatch) setScore((sc) => sc + 1);
+      else onLogError(item.id, item.displayAnswerPinyin);
+    };
+
+    return renderRunnerShell(
+      'Section 八 · Write a sentence from picture & words (Pinyin)',
+      items.length,
+      idx,
+      <div className="space-y-4">
+        <div className="flex flex-col sm:flex-row gap-4 items-center">
+          <div className="w-full sm:w-56 aspect-[4/3] shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-white p-2">
+            <img src={item.image} alt={item.displayAnswerEn} className="h-full w-full object-contain" />
+          </div>
+          <div className="space-y-2.5 flex-1">
+            <div className="text-sm font-medium">{item.promptEn}</div>
+            <div className="text-xs text-[var(--ink-muted)]">{item.promptIt}</div>
+            <div className="text-[11px] font-mono-ui uppercase text-[var(--ink-muted)] pt-1">{s.exercises.requiredWords}:</div>
+            <div className="flex flex-wrap gap-2">
+              {item.requiredWords.map((w, i) => (
+                <span key={i} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-sm font-semibold">
+                  <TonePinyin pinyin={w.pinyin} colorTones={toggles.colorTones} />
+                  {toggles.showHanzi && <span className="font-hanzi text-xs text-[var(--ink-muted)]">{w.zh}</span>}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <PinyinInput value={pinyinAns} onChange={setPinyinAns} onSubmit={!checked ? verify : undefined} disabled={checked} />
+
+        {checked && (
+          <div className={`rounded-xl border p-4 space-y-2 ${isCorrect ? 'border-[var(--status-known)] bg-[var(--status-known-bg)]' : 'border-[var(--status-forget)] bg-[var(--status-forget-bg)]'}`}>
+            <div className="flex items-center gap-2 text-sm font-semibold">
+              {isCorrect ? <CheckCircle2 className="h-4 w-4 text-[var(--status-known)]" /> : <XCircle className="h-4 w-4 text-[var(--status-forget)]" />}
+              {isCorrect ? s.exercises.correct : toneMismatch ? s.exercises.toneMismatch : s.exercises.wrong}
+            </div>
+            {feedbackNote && <div className="text-xs font-medium">{feedbackNote}</div>}
+            <div className="border-t border-[var(--border)] pt-2 space-y-1">
+              <div className="text-base font-bold">
+                <TonePinyin pinyin={item.displayAnswerPinyin} colorTones={toggles.colorTones} />
+              </div>
+              <InteractiveSentence zh={item.displayAnswerZh} pinyin={item.displayAnswerPinyin} toggles={toggles} audioSettings={audioSettings} uiLang={uiLang} size="sm" />
+              <div className="text-xs text-[var(--ink-muted)]">{item.displayAnswerEn} · {item.displayAnswerIt}</div>
+            </div>
+          </div>
+        )}
+
+        <div className="flex justify-end">
+          {!checked ? (
+            <button type="button" onClick={verify} disabled={!pinyinAns.trim()} className="btn-primary px-6 text-sm">
+              {s.exercises.check}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                if (idx + 1 >= items.length) finishRun('exam-sec-8', score, items.length);
+                else {
+                  setIdx((i) => i + 1);
+                  resetItemState();
+                }
+              }}
+              className="btn-primary px-6 text-sm"
+            >
+              {idx + 1 >= items.length ? s.exercises.finish : s.exercises.next} →
+            </button>
+          )}
+        </div>
+      </div>,
+      'exam-sec-8',
+    );
+  }
+
+  // COURSE / WORKBOOK EXERCISE RUNNER
+  const ex = runner.exercise;
+  const item = ex.items[idx];
+
+  // Categorize runs all items together
+  if (ex.kind === 'categorize' && ex.categories) {
+    const checkAll = () => {
+      let ok = 0;
+      for (const it of ex.items) {
+        if (catSelections[it.id] === it.correctCategory) ok++;
+        else onLogError(it.id, it.pinyin || it.zh || '');
+      }
+      setScore(ok);
+      setChecked(true);
+    };
+
+    return renderRunnerShell(
+      ex.titleEn,
+      ex.items.length,
+      checked ? ex.items.length : Object.keys(catSelections).length,
+      <div className="space-y-4">
+        <p className="text-sm text-[var(--ink-muted)]">{ex.instructionsEn} · {ex.instructionsIt}</p>
+        <div className="space-y-2">
+          {ex.items.map((it) => {
+            const val = catSelections[it.id];
+            const ok = checked && val === it.correctCategory;
+            const bad = checked && val !== it.correctCategory;
+            return (
+              <div
+                key={it.id}
+                className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border p-3 ${
+                  ok
+                    ? 'border-[var(--status-known)] bg-[var(--status-known-bg)]/45'
+                    : bad
+                    ? 'border-[var(--status-forget)] bg-[var(--status-forget-bg)]/45'
+                    : 'border-[var(--border)] bg-[var(--surface)]'
+                }`}
+              >
+                <div className="flex items-baseline gap-2">
+                  <span className="text-base font-bold">
+                    <TonePinyin pinyin={it.pinyin || ''} colorTones={toggles.colorTones} />
+                  </span>
+                  {toggles.showHanzi && <span className="font-hanzi text-sm text-[var(--ink-muted)]">{it.zh}</span>}
+                  {checked && <span className="text-xs text-[var(--ink-muted)]">({it.promptEn})</span>}
+                </div>
+                <div className="flex gap-1.5">
+                  {ex.categories!.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      disabled={checked}
+                      onClick={() => setCatSelections((prev) => ({ ...prev, [it.id]: cat.id }))}
+                      className={`h-9 rounded-lg border px-3 text-xs font-medium cursor-pointer ${
+                        val === cat.id
+                          ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                          : 'border-[var(--border)] bg-[var(--surface-elevated)]'
+                      }`}
+                    >
+                      {uiLang === 'it' ? cat.labelIt : cat.labelEn}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="flex justify-end">
+          {!checked ? (
+            <button type="button" onClick={checkAll} className="btn-primary px-6 text-sm">{s.exercises.check}</button>
+          ) : (
+            <button type="button" onClick={() => finishRun(ex.id, score, ex.items.length)} className="btn-primary px-6 text-sm">{s.exercises.finish} →</button>
+          )}
+        </div>
+      </div>,
+      ex.id,
+      ex.grammarRefId,
+    );
+  }
+
+  // Matching runs all items together
+  if (ex.kind === 'matching') {
+    const rightOptions = ex.items.map((it) => it.right || '');
+    const checkAll = () => {
+      let ok = 0;
+      for (const it of ex.items) {
+        if (matchMap[it.id] === it.right) ok++;
+        else onLogError(it.id, it.left || '');
+      }
+      setScore(ok);
+      setChecked(true);
+    };
+
+    return renderRunnerShell(
+      ex.titleEn,
+      ex.items.length,
+      checked ? ex.items.length : Object.keys(matchMap).length,
+      <div className="space-y-4">
+        <p className="text-sm text-[var(--ink-muted)]">{ex.instructionsEn}</p>
+        <div className="space-y-2">
+          {ex.items.map((it) => {
+            const val = matchMap[it.id] ?? '';
+            const ok = checked && val === it.right;
+            const bad = checked && val !== it.right;
+            return (
+              <div
+                key={it.id}
+                className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border p-3 ${
+                  ok
+                    ? 'border-[var(--status-known)] bg-[var(--status-known-bg)]/45'
+                    : bad
+                    ? 'border-[var(--status-forget)] bg-[var(--status-forget-bg)]/45'
+                    : 'border-[var(--border)] bg-[var(--surface)]'
+                }`}
+              >
+                <span className="text-base font-bold font-hanzi">{it.left}</span>
+                <select
+                  value={val}
+                  disabled={checked}
+                  onChange={(e) => setMatchMap((m) => ({ ...m, [it.id]: e.target.value }))}
+                  className="h-10 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 text-sm"
+                >
+                  <option value="">—</option>
+                  {rightOptions.map((r) => (
+                    <option key={r} value={r}>{r}</option>
+                  ))}
+                </select>
+                {bad && <span className="text-xs font-semibold text-[var(--status-known)]">→ {it.right}</span>}
+              </div>
+            );
+          })}
+        </div>
+        <div className="flex justify-end">
+          {!checked ? (
+            <button type="button" onClick={checkAll} className="btn-primary px-6 text-sm">{s.exercises.check}</button>
+          ) : (
+            <button type="button" onClick={() => finishRun(ex.id, score, ex.items.length)} className="btn-primary px-6 text-sm">{s.exercises.finish} →</button>
+          )}
+        </div>
+      </div>,
+      ex.id,
+      ex.grammarRefId,
+    );
+  }
+
+  // Step-by-step course/workbook mechanics
+  const handleCheckStep = () => {
+    if (ex.kind === 'fill_blank') {
+      const ok = selectedBankKey === item.blankAnswer;
+      setChecked(true);
+      setIsCorrect(ok);
+      if (ok) setScore((sc) => sc + 1);
+      else onLogError(item.id, item.pinyin || item.zh || '');
+      return;
+    }
+    if (ex.kind === 'word_position') {
+      const ok = selectedSlot === item.correctSlot;
+      setChecked(true);
+      setIsCorrect(ok);
+      if (ok) setScore((sc) => sc + 1);
+      else onLogError(item.id, item.displayAnswerPinyin || '');
+      return;
+    }
+    if (ex.kind === 'unscramble') {
+      const ok = JSON.stringify(pickedOrder) === JSON.stringify(item.correctOrder);
+      setChecked(true);
+      setIsCorrect(ok);
+      if (ok) setScore((sc) => sc + 1);
+      else onLogError(item.id, item.displayAnswerPinyin || '');
+      return;
+    }
+    // transform / ask_underlined / translate_pinyin
+    const res = validatePinyinAnswer(pinyinAns, item.acceptedPinyin || []);
+    setChecked(true);
+    setIsCorrect(res.exactMatch);
+    setToneMismatch(res.toneMismatch);
+    setFeedbackNote(uiLang === 'it' ? (res.sandhiHintIt || item.sandhiNoteIt || '') : (res.sandhiHintEn || item.sandhiNoteEn || ''));
+    if (res.exactMatch) setScore((sc) => sc + 1);
+    else onLogError(item.id, item.displayAnswerPinyin || item.promptEn);
+  };
+
+  const canCheck =
+    ex.kind === 'fill_blank'
+      ? !!selectedBankKey
+      : ex.kind === 'word_position'
+      ? selectedSlot !== null
+      : ex.kind === 'unscramble'
+      ? pickedOrder.length === (item.tokens?.length ?? 0)
+      : !!pinyinAns.trim();
+
+  return renderRunnerShell(
+    ex.titleEn,
+    ex.items.length,
+    idx,
+    <div className="space-y-5">
+      <div className="space-y-1">
+        <div className="text-sm font-medium">{item.promptEn}</div>
+        <div className="text-xs text-[var(--ink-muted)]">{item.promptIt}</div>
+      </div>
+
+      {/* fill_blank */}
+      {ex.kind === 'fill_blank' && (
+        <div className="space-y-4">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-1.5">
+            {toggles.showPinyin && item.pinyin && (
+              <div className="text-xl font-bold">
+                <TonePinyin pinyin={item.pinyin} colorTones={toggles.colorTones} />
+              </div>
+            )}
+            {toggles.showHanzi && item.zh && (
+              <div className="font-hanzi text-lg text-[var(--ink-muted)]">{item.zh}</div>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {ex.wordBank?.map((wb) => (
+              <button
+                key={wb.key}
+                type="button"
+                disabled={checked}
+                onClick={() => setSelectedBankKey(wb.key)}
+                className={`flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3.5 text-sm font-semibold cursor-pointer ${
+                  selectedBankKey === wb.key
+                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                    : 'border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)]'
+                }`}
+              >
+                <span className="font-mono-ui text-xs opacity-75">{wb.key}.</span>
+                <span>{wb.pinyin}</span>
+                {toggles.showHanzi && <span className="font-hanzi opacity-85">{wb.zh}</span>}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* word_position A/B/C */}
+      {ex.kind === 'word_position' && item.sentenceParts && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-[var(--ink-muted)]">{s.exercises.pickSlot}</span>
+            <span className="rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] px-3 py-1 font-bold">
+              {item.targetWordPinyin} {toggles.showHanzi && <span className="font-hanzi">{item.targetWord}</span>}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-lg">
+            {item.sentenceParts.map((part, pIdx) => (
+              <React.Fragment key={pIdx}>
+                {part && (
+                  <span className="font-medium">
+                    {toggles.showPinyin && item.sentencePartsPinyin?.[pIdx] && (
+                      <span className="mr-1 font-semibold">
+                        <TonePinyin pinyin={item.sentencePartsPinyin[pIdx]} colorTones={toggles.colorTones} />
+                      </span>
+                    )}
+                    {toggles.showHanzi && <span className="font-hanzi text-[var(--ink-muted)]">{part}</span>}
+                  </span>
+                )}
+                {pIdx < 3 && (
+                  <button
+                    type="button"
+                    disabled={checked}
+                    onClick={() => setSelectedSlot(pIdx)}
+                    className={`h-10 min-w-[44px] rounded-lg border px-2 font-mono-ui text-xs font-bold cursor-pointer ${
+                      checked && pIdx === item.correctSlot
+                        ? 'border-[var(--status-known)] bg-[var(--status-known)] text-white'
+                        : selectedSlot === pIdx
+                        ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                        : 'border-dashed border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:border-[var(--accent)]'
+                    }`}
+                  >
+                    {['A', 'B', 'C'][pIdx]}
+                  </button>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* unscramble */}
+      {ex.kind === 'unscramble' && item.tokens && (
+        <div className="space-y-4">
+          <div className="min-h-[60px] rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-3 flex flex-wrap items-center gap-2">
+            {pickedOrder.length === 0 ? (
+              <span className="text-xs text-[var(--ink-muted)]">{s.exercises.unscrambleHint}</span>
+            ) : (
+              pickedOrder.map((tIdx) => {
+                const tok = item.tokens![tIdx];
+                return (
+                  <button
+                    key={tIdx}
+                    type="button"
+                    disabled={checked}
+                    onClick={() => setPickedOrder((o) => o.filter((x) => x !== tIdx))}
+                    className="rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] px-3 py-1.5 text-sm font-semibold cursor-pointer"
+                  >
+                    <TonePinyin pinyin={tok.pinyin} colorTones={toggles.colorTones} />
+                    {toggles.showHanzi && <span className="font-hanzi ml-1 text-[var(--ink-muted)]">{tok.zh}</span>}
+                  </button>
+                );
+              })
+            )}
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {item.tokens.map((tok, tIdx) => {
+              const used = pickedOrder.includes(tIdx);
+              return (
+                <button
+                  key={tIdx}
+                  type="button"
+                  disabled={checked || used}
+                  onClick={() => setPickedOrder((o) => [...o, tIdx])}
+                  className={`min-h-[44px] rounded-xl border px-3.5 text-sm font-semibold cursor-pointer ${
+                    used
+                      ? 'opacity-30 border-[var(--border)] bg-[var(--surface)]'
+                      : 'border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)]'
+                  }`}
+                >
+                  <TonePinyin pinyin={tok.pinyin} colorTones={toggles.colorTones} />
+                  {toggles.showHanzi && <span className="font-hanzi ml-1 text-xs text-[var(--ink-muted)]">{tok.zh}</span>}
+                </button>
+              );
+            })}
+            {pickedOrder.length > 0 && !checked && (
+              <button type="button" onClick={() => setPickedOrder([])} className="btn-secondary px-3 text-xs">
+                {s.exercises.clearOrder}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* transform / ask_underlined / translate_pinyin */}
+      {(ex.kind === 'transform' || ex.kind === 'ask_underlined' || ex.kind === 'translate_pinyin') && (
+        <div className="space-y-4">
+          {item.zh && item.pinyin && (
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-1.5">
+              <InteractiveSentence
+                zh={item.zh}
+                pinyin={item.pinyin}
+                toggles={toggles}
+                audioSettings={audioSettings}
+                uiLang={uiLang}
+                underlined={item.underlined}
+                size="md"
+              />
+              {toggles.showPinyin && (
+                <div className="text-base font-medium">
+                  <TonePinyin pinyin={item.pinyin} colorTones={toggles.colorTones} />
+                </div>
+              )}
+            </div>
+          )}
+          <PinyinInput value={pinyinAns} onChange={setPinyinAns} onSubmit={!checked && canCheck ? handleCheckStep : undefined} disabled={checked} />
+        </div>
+      )}
+
+      {/* Feedback */}
+      {checked && (
+        <div className={`rounded-xl border p-4 space-y-2 ${isCorrect ? 'border-[var(--status-known)] bg-[var(--status-known-bg)]' : 'border-[var(--status-forget)] bg-[var(--status-forget-bg)]'}`}>
+          <div className="flex items-center gap-2 text-sm font-semibold">
+            {isCorrect ? <CheckCircle2 className="h-4 w-4 text-[var(--status-known)]" /> : <XCircle className="h-4 w-4 text-[var(--status-forget)]" />}
+            {isCorrect ? s.exercises.correct : toneMismatch ? s.exercises.toneMismatch : s.exercises.wrong}
+          </div>
+          {feedbackNote && <div className="text-xs font-medium">{feedbackNote}</div>}
+          {(item.displayAnswerPinyin || item.blankAnswer) && (
+            <div className="border-t border-[var(--border)] pt-2 text-sm">
+              {item.blankAnswer && (
+                <div className="font-semibold">
+                  Answer: {item.blankAnswer} · {ex.wordBank?.find((w) => w.key === item.blankAnswer)?.pinyin}{' '}
+                  <span className="font-hanzi">{ex.wordBank?.find((w) => w.key === item.blankAnswer)?.zh}</span>
+                </div>
+              )}
+              {item.displayAnswerPinyin && (
+                <div className="space-y-1">
+                  <div className="font-bold">
+                    <TonePinyin pinyin={item.displayAnswerPinyin} colorTones={toggles.colorTones} />
+                  </div>
+                  {item.displayAnswerZh && (
+                    <InteractiveSentence
+                      zh={item.displayAnswerZh}
+                      pinyin={item.displayAnswerPinyin}
+                      toggles={toggles}
+                      audioSettings={audioSettings}
+                      uiLang={uiLang}
+                      size="sm"
+                    />
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="flex justify-end">
+        {!checked ? (
+          <button type="button" onClick={handleCheckStep} disabled={!canCheck} className="btn-primary px-6 text-sm">
+            {s.exercises.check}
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              if (idx + 1 >= ex.items.length) finishRun(ex.id, score, ex.items.length);
+              else {
+                setIdx((i) => i + 1);
+                resetItemState();
+              }
+            }}
+            className="btn-primary px-6 text-sm"
+          >
+            {idx + 1 >= ex.items.length ? s.exercises.finish : s.exercises.next} →
+          </button>
+        )}
+      </div>
+    </div>,
+    ex.id,
+    ex.grammarRefId,
+  );
+};

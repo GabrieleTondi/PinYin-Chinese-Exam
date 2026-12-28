@@ -1,0 +1,210 @@
+{
+  "id": "unit-00",
+  "number": 0,
+  "unit": 0,
+  "titleZh": "语音与礼貌用语",
+  "titlePinyin": "Yǔyīn yǔ lǐmào yòngyǔ",
+  "titleEn": "Phonetics, Tones & Slide Extras",
+  "titleIt": "Fonetica, toni & espressioni delle slide",
+  "summaryIt": "Tabelle fonetiche complete delle Slide 1–8 (iniziali, finali, luoghi di articolazione, regola ü), sandhi tonale ed espressioni/oggetti extra delle slide.",
+  "summaryEn": "Complete phonetics tables from Slides 1–8 (initials, finals, articulation, ü rule), tone sandhi, and extra courtesy/object items from the slides.",
+  "slideRefs": [
+    "./photo/slides/slide_01_an_eng.jpg",
+    "./photo/slides/slide_02_i_finals.jpg",
+    "./photo/slides/slide_03_u_umlaut.jpg",
+    "./photo/slides/slide_04_zcs.jpg",
+    "./photo/slides/slide_05_articulation.jpg",
+    "./photo/slides/slide_06_finals_overview.jpg",
+    "./photo/slides/slide_07_basic_combos.jpg",
+    "./photo/slides/slide_08_zhchshr.jpg",
+    "./photo/slides/slide_18_thanks.jpg",
+    "./photo/slides/slide_29_de_objects.jpg"
+  ],
+  "vocab": [
+    {
+      "id": "v00-laoshihao",
+      "hanzi": "老师好",
+      "pinyin": "lǎoshī hǎo",
+      "pos": "expr.",
+      "meaningEn": "Hello, teacher!",
+      "meaningIt": "Salve, professore / professoressa!",
+      "category": "greetings",
+      "lesson": 0,
+      "examples": [
+        { "zh": "老师好！", "pinyin": "Lǎoshī hǎo!", "en": "Hello, teacher!", "it": "Salve, professoressa!" }
+      ]
+    },
+    {
+      "id": "v00-xiexie",
+      "hanzi": "谢谢",
+      "pinyin": "xièxie",
+      "pos": "v.",
+      "meaningEn": "thank you",
+      "meaningIt": "grazie",
+      "category": "greetings",
+      "lesson": 0,
+      "examples": [
+        { "zh": "谢谢！不客气。", "pinyin": "Xièxie! Bú kèqi.", "en": "Thank you! You're welcome.", "it": "Grazie! Prego / di niente." }
+      ]
+    },
+    {
+      "id": "v00-bukeqi",
+      "hanzi": "不客气",
+      "pinyin": "bú kèqi",
+      "pos": "expr.",
+      "meaningEn": "you're welcome; my pleasure",
+      "meaningIt": "prego; di niente",
+      "category": "greetings",
+      "lesson": 0,
+      "sandhiNoteIt": "不 (bù) diventa bú (2° tono) davanti a 客 (kè, 4° tono).",
+      "sandhiNoteEn": "不 (bù) changes to bú (2nd tone) before 客 (kè, 4th tone).",
+      "examples": [
+        { "zh": "不客气。", "pinyin": "Bú kèqi.", "en": "You are welcome.", "it": "Prego, si figuri." }
+      ]
+    },
+    {
+      "id": "v00-buyongxie",
+      "hanzi": "不用谢",
+      "pinyin": "bú yòng xiè",
+      "pos": "expr.",
+      "meaningEn": "no need to thank; my pleasure",
+      "meaningIt": "non c'è bisogno di ringraziare",
+      "category": "greetings",
+      "lesson": 0,
+      "sandhiNoteIt": "不 (bù) diventa bú (2° tono) davanti a 用 (yòng, 4° tono).",
+      "sandhiNoteEn": "不 (bù) changes to bú (2nd tone) before 用 (yòng, 4th tone).",
+      "examples": [
+        { "zh": "不用谢。", "pinyin": "Bú yòng xiè.", "en": "No need to thank me.", "it": "Non c'è di che." }
+      ]
+    },
+    {
+      "id": "v00-shouji",
+      "hanzi": "手机",
+      "pinyin": "shǒujī",
+      "pos": "n.",
+      "meaningEn": "cell phone, smartphone",
+      "meaningIt": "telefono cellulare",
+      "category": "objects",
+      "lesson": 0,
+      "examples": [
+        { "zh": "这是我的手机。", "pinyin": "Zhè shì wǒ de shǒujī.", "en": "This is my phone.", "it": "Questo è il mio cellulare." }
+      ]
+    },
+    {
+      "id": "v00-beizi",
+      "hanzi": "杯子",
+      "pinyin": "bēizi",
+      "pos": "n.",
+      "meaningEn": "cup, mug, glass",
+      "meaningIt": "tazza, bicchiere",
+      "category": "objects",
+      "lesson": 0,
+      "examples": [
+        { "zh": "这不是我的杯子。", "pinyin": "Zhè bú shì wǒ de bēizi.", "en": "This is not my cup.", "it": "Questa non è la mia tazza." }
+      ]
+    },
+    {
+      "id": "v00-daxuesheng",
+      "hanzi": "大学生",
+      "pinyin": "dàxuéshēng",
+      "pos": "n.",
+      "meaningEn": "university student",
+      "meaningIt": "studente universitario",
+      "category": "professions",
+      "lesson": 0,
+      "examples": [
+        { "zh": "你是大学生吗？", "pinyin": "Nǐ shì dàxuéshēng ma?", "en": "Are you a university student?", "it": "Sei uno studente universitario?" }
+      ]
+    },
+    {
+      "id": "v00-zhongguo",
+      "hanzi": "中国",
+      "pinyin": "Zhōngguó",
+      "pos": "p.n.",
+      "meaningEn": "China",
+      "meaningIt": "Cina",
+      "category": "nationalities",
+      "lesson": 0,
+      "examples": [
+        { "zh": "我是中国人。", "pinyin": "Wǒ shì Zhōngguórén.", "en": "I am Chinese.", "it": "Sono cinese." }
+      ]
+    },
+    {
+      "id": "v00-faguo",
+      "hanzi": "法国",
+      "pinyin": "Fǎguó",
+      "pos": "p.n.",
+      "meaningEn": "France",
+      "meaningIt": "Francia",
+      "category": "nationalities",
+      "lesson": 0,
+      "examples": [
+        { "zh": "大卫是法国人。", "pinyin": "Dàwèi shì Fǎguórén.", "en": "David is French.", "it": "David è francese." }
+      ]
+    },
+    {
+      "id": "v00-meiguo",
+      "hanzi": "美国",
+      "pinyin": "Měiguó",
+      "pos": "p.n.",
+      "meaningEn": "United States of America",
+      "meaningIt": "Stati Uniti",
+      "category": "nationalities",
+      "lesson": 0,
+      "examples": [
+        { "zh": "他是美国人。", "pinyin": "Tā shì Měiguórén.", "en": "He is American.", "it": "È americano." }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "d00-courtesy",
+      "titleEn": "Everyday Courtesy Expressions (Slides 16–20)",
+      "titleIt": "Espressioni quotidiane di cortesia (Slide 16–20)",
+      "lines": [
+        { "speaker": "A", "speakerGender": "female", "zh": "你好！", "pinyin": "Nǐ hǎo!", "en": "Hello!", "it": "Ciao!" },
+        { "speaker": "B", "speakerGender": "male", "zh": "老师好！", "pinyin": "Lǎoshī hǎo!", "en": "Hello, teacher!", "it": "Salve, professoressa!" },
+        { "speaker": "A", "speakerGender": "female", "zh": "谢谢！", "pinyin": "Xièxie!", "en": "Thank you.", "it": "Grazie." },
+        { "speaker": "B", "speakerGender": "male", "zh": "不客气。/ 不用谢。", "pinyin": "Bú kèqi. / Bú yòng xiè.", "en": "You're welcome. / No need to thank.", "it": "Prego. / Non c'è di che." },
+        { "speaker": "A", "speakerGender": "female", "zh": "对不起。", "pinyin": "Duìbuqǐ.", "en": "Sorry.", "it": "Mi dispiace." },
+        { "speaker": "B", "speakerGender": "male", "zh": "没关系。", "pinyin": "Méi guānxi.", "en": "It doesn't matter.", "it": "Non importa." },
+        { "speaker": "A", "speakerGender": "female", "zh": "再见！", "pinyin": "Zàijiàn!", "en": "Good-bye!", "it": "Arrivederci!" }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g00-sandhi",
+      "lesson": 0,
+      "titleEn": "Tone Sandhi Rules: 不, 一 & 3rd+3rd",
+      "titleIt": "Cambi di tono (Sandhi): 不, 一 e 3°+3°",
+      "formula": "bù + 4° → bú + 4° | yī + 4° → yí + 4° | 3° + 3° → 2° + 3°",
+      "explanationEn": "In spoken Chinese (and written pinyin on your course sheets!), 不 (bù) shifts to 2nd tone bú before a 4th-tone syllable (e.g. bú shì, bú kèqi, bú zài, bú lèi). 一 (yī) shifts to yí before a 4th tone (yí ge) and yì before tones 1/2/3. Two 3rd tones in a row are pronounced 2nd + 3rd (nǐ hǎo sounds like ní hǎo, though written nǐ hǎo).",
+      "explanationIt": "Nel parlato (e nei fogli d'esame!), 不 (bù) passa al 2° tono bú davanti a una sillaba di 4° tono (bú shì, bú kèqi, bú zài, bú lèi). 一 (yī) diventa yí davanti a 4° tono (yí ge) e yì davanti a 1°/2°/3°. Due terzi toni consecutivi si leggono 2°+3° (nǐ hǎo si pronuncia ní hǎo, restando scritto nǐ hǎo).",
+      "sandhiRule": true,
+      "examples": [
+        { "zh": "不是", "pinyin": "bú shì", "en": "not to be (bù + 4th → bú)", "it": "non essere (bù + 4° → bú)", "highlight": "bú" },
+        { "zh": "不客气", "pinyin": "bú kèqi", "en": "you're welcome", "it": "prego", "highlight": "bú" },
+        { "zh": "一个姐姐", "pinyin": "yí ge jiějie", "en": "one elder sister (yī + 4th → yí)", "it": "una sorella maggiore (yī + 4° → yí)", "highlight": "yí" },
+        { "zh": "你好", "pinyin": "nǐ hǎo", "en": "hello (spoken: ní hǎo)", "it": "ciao (pronuncia: ní hǎo)" }
+      ],
+      "slideRefs": ["./photo/slides/slide_24_bu_sandhi.jpg"]
+    },
+    {
+      "id": "g00-umlaut",
+      "lesson": 0,
+      "titleEn": "Spelling Rule: ü after j, q, x, y",
+      "titleIt": "Regola ortografica: ü dopo j, q, x, y",
+      "formula": "j/q/x/y + ü → ju, qu, xu, yu (no dots!)",
+      "explanationEn": "After n and l, the two dots on ü are kept (nü, nüe, lü, lüe, e.g. lǜshī, nǚshì). After j, q, x, and zero-initial y, the dots are dropped in writing even though the sound remains ü (ju, qu, xu, yu).",
+      "explanationIt": "Dopo n e l si mantengono i due punti su ü (nü, nüe, lü, lüe — es. lǜshī, nǚshì). Dopo j, q, x e y i due punti spariscono nella grafia ma il suono resta ü (ju, qu, xu, yu).",
+      "examples": [
+        { "zh": "律师", "pinyin": "lǜshī", "en": "lawyer (keep dots after l)", "it": "avvocato (punti mantenuti dopo l)" },
+        { "zh": "女士", "pinyin": "nǚshì", "en": "madam (keep dots after n)", "it": "signora (punti mantenuti dopo n)" },
+        { "zh": "京剧", "pinyin": "jīngjù", "en": "Beijing opera (j + ü → ju)", "it": "opera di Pechino (j + ü → ju)" }
+      ],
+      "slideRefs": ["./photo/slides/slide_03_u_umlaut.jpg"]
+    }
+  ],
+  "exercises": []
+}

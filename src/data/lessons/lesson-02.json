@@ -1,0 +1,68 @@
+{
+  "id": "lesson-02",
+  "number": 2,
+  "unit": 1,
+  "titleZh": "他叫姚明",
+  "titlePinyin": "Tā jiào Yáo Míng",
+  "titleEn": "His name is Yao Ming",
+  "titleIt": "Si chiama Yao Ming",
+  "summaryIt": "Ripasso di 姓 / 叫 / 什么名字 con il pronome femminile 她 (tā) e i nomi dei personaggi del corso.",
+  "summaryEn": "Review of 姓 / 叫 / 什么名字 with the feminine pronoun 她 (tā) and common Chinese names.",
+  "slideRefs": [],
+  "vocab": [
+    {
+      "id": "v02-ta-she",
+      "hanzi": "她",
+      "pinyin": "tā",
+      "pos": "pron.",
+      "meaningEn": "she, her",
+      "meaningIt": "lei",
+      "category": "pronouns",
+      "lesson": 2,
+      "examples": [{ "zh": "她叫王玉英。", "pinyin": "Tā jiào Wáng Yùyīng.", "en": "Her name is Wang Yuying.", "it": "Lei si chiama Wang Yuying." }]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "d02-script",
+      "titleEn": "Audio 02-4 — What's his/her name?",
+      "titleIt": "Audio 02-4 — Come si chiama?",
+      "lines": [
+        { "speaker": "A", "speakerGender": "female", "zh": "他叫什么名字？", "pinyin": "Tā jiào shénme míngzi?", "en": "What's his name?", "it": "Come si chiama?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "他姓林，叫林木。", "pinyin": "Tā xìng Lín, jiào Lín Mù.", "en": "His surname is Lin, his name is Lin Mu.", "it": "Di cognome fa Lin, si chiama Lin Mu." },
+        { "speaker": "A", "speakerGender": "female", "zh": "他叫什么名字？", "pinyin": "Tā jiào shénme míngzi?", "en": "What's his name?", "it": "Come si chiama?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "他姓李，叫李小龙。", "pinyin": "Tā xìng Lǐ, jiào Lǐ Xiǎolóng.", "en": "His surname is Li, his name is Bruce Lee.", "it": "Di cognome fa Li, si chiama Li Xiaolong (Bruce Lee)." },
+        { "speaker": "A", "speakerGender": "female", "zh": "他叫什么名字？", "pinyin": "Tā jiào shénme míngzi?", "en": "What's his name?", "it": "Come si chiama?" },
+        { "speaker": "B", "speakerGender": "male", "zh": "他姓姚，叫姚明。", "pinyin": "Tā xìng Yáo, jiào Yáo Míng.", "en": "His surname is Yao, his name is Yao Ming.", "it": "Di cognome fa Yao, si chiama Yao Ming." }
+      ]
+    }
+  ],
+  "grammar": [],
+  "exercises": [
+    {
+      "id": "ex02-fill",
+      "lesson": 2,
+      "source": "textbook",
+      "kind": "fill_blank",
+      "titleEn": "L2 · Choose the correct word",
+      "titleIt": "L2 · Scegli la parola corretta",
+      "instructionsEn": "Choose the right word from the bank for each blank (p. 5).",
+      "instructionsIt": "Scegli la parola corretta dalla banca per completare ogni spazio (p. 5).",
+      "grammarRefId": "g01-svo",
+      "wordBank": [
+        { "key": "a", "zh": "叫", "pinyin": "jiào", "meaningEn": "be called" },
+        { "key": "b", "zh": "姓", "pinyin": "xìng", "meaningEn": "be surnamed" },
+        { "key": "c", "zh": "什么", "pinyin": "shénme", "meaningEn": "what" },
+        { "key": "d", "zh": "名字", "pinyin": "míngzi", "meaningEn": "name" }
+      ],
+      "items": [
+        { "id": "ex02-f1", "zh": "你叫 ____ 名字？", "pinyin": "Nǐ jiào ____ míngzi?", "promptEn": "What is your name?", "promptIt": "Come ti chiami?", "blankAnswer": "c" },
+        { "id": "ex02-f2", "zh": "他姓林，他 ____ 林木。", "pinyin": "Tā xìng Lín, tā ____ Lín Mù.", "promptEn": "His surname is Lin, he is called Lin Mu.", "promptIt": "Fa di cognome Lin, si chiama Lin Mu.", "blankAnswer": "a" },
+        { "id": "ex02-f3", "zh": "她叫 ____？", "pinyin": "Tā jiào ____?", "promptEn": "What is she called?", "promptIt": "Come si chiama lei?", "blankAnswer": "c" },
+        { "id": "ex02-f4", "zh": "她 ____ 王，她叫王方方。", "pinyin": "Tā ____ Wáng, tā jiào Wáng Fāngfāng.", "promptEn": "Her surname is Wang, her name is Wang Fangfang.", "promptIt": "Fa di cognome Wang, si chiama Wang Fangfang.", "blankAnswer": "b" },
+        { "id": "ex02-f5", "zh": "我姓刘，____ 刘大双。", "pinyin": "Wǒ xìng Liú, ____ Liú Dàshuāng.", "promptEn": "My surname is Liu, I'm called Liu Dashuang.", "promptIt": "Faccio di cognome Liu, mi chiamo Liu Dashuang.", "blankAnswer": "a" },
+        { "id": "ex02-f6", "zh": "他 ____ 姚，他叫姚明。", "pinyin": "Tā ____ Yáo, tā jiào Yáo Míng.", "promptEn": "His surname is Yao, his name is Yao Ming.", "promptIt": "Fa di cognome Yao, si chiama Yao Ming.", "blankAnswer": "b" }
+      ]
+    }
+  ]
+}

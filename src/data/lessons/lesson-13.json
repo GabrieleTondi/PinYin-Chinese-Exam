@@ -1,0 +1,62 @@
+{
+  "id": "lesson-13",
+  "number": 13,
+  "unit": 7,
+  "titleZh": "我的钥匙在哪儿",
+  "titlePinyin": "Wǒ de yàoshi zài nǎr",
+  "titleEn": "Where is my key",
+  "titleIt": "Dov'è la mia chiave?",
+  "summaryIt": "Verbo di localizzazione 在 / 不在, interrogativo 哪儿, mobili (桌子, 沙发, 电话) e localizzatori (上, 下边, 旁边, 里).",
+  "summaryEn": "Location verb 在 / 不在, interrogative 哪儿, furniture (table, sofa, phone), and locality words (on, under, beside, inside).",
+  "slideRefs": [],
+  "vocab": [
+    { "id": "v13-zhangfu", "hanzi": "丈夫", "pinyin": "zhàngfu", "pos": "n.", "meaningEn": "husband", "meaningIt": "marito", "category": "family", "lesson": 13, "examples": [{ "zh": "丈夫的钥匙在哪儿？", "pinyin": "Zhàngfu de yàoshi zài nǎr?", "en": "Where is the husband's key?", "it": "Dov'è la chiave del marito?" }] },
+    { "id": "v13-yaoshi", "hanzi": "钥匙", "pinyin": "yàoshi", "pos": "n.", "meaningEn": "key", "meaningIt": "chiave", "category": "objects", "lesson": 13, "image": "./photo/textbook/key_in_hand.jpg", "examples": [{ "zh": "我的钥匙在哪儿？", "pinyin": "Wǒ de yàoshi zài nǎr?", "en": "Where is my key?", "it": "Dov'è la mia chiave?" }] },
+    { "id": "v13-zai", "hanzi": "在", "pinyin": "zài", "pos": "v.", "meaningEn": "to be in/on/at", "meaningIt": "trovarsi in / essere su", "category": "home_location", "lesson": 13, "examples": [{ "zh": "钥匙在桌子上。", "pinyin": "Yàoshi zài zhuōzi shang.", "en": "The key is on the table.", "it": "La chiave è sul tavolo." }] },
+    { "id": "v13-nar", "hanzi": "哪儿", "pinyin": "nǎr", "pos": "pron.", "meaningEn": "where", "meaningIt": "dove", "category": "home_location", "lesson": 13, "examples": [{ "zh": "钥匙在哪儿？", "pinyin": "Yàoshi zài nǎr?", "en": "Where is the key?", "it": "Dov'è la chiave?" }] },
+    { "id": "v13-qizi", "hanzi": "妻子", "pinyin": "qīzi", "pos": "n.", "meaningEn": "wife", "meaningIt": "moglie", "category": "family", "lesson": 13, "examples": [{ "zh": "妻子的衣服在衣柜里。", "pinyin": "Qīzi de yīfu zài yīguì li.", "en": "The wife's clothes are in the wardrobe.", "it": "I vestiti della moglie sono nell'armadio." }] },
+    { "id": "v13-zhuozi", "hanzi": "桌子", "pinyin": "zhuōzi", "pos": "n.", "meaningEn": "table, desk", "meaningIt": "tavolo, scrivania", "category": "home_location", "lesson": 13, "image": "./photo/textbook/book_on_table.jpg", "examples": [{ "zh": "书在桌子上。", "pinyin": "Shū zài zhuōzi shang.", "en": "The book is on the table.", "it": "Il libro è sul tavolo." }] },
+    { "id": "v13-shang", "hanzi": "上", "pinyin": "shang", "pos": "n.", "meaningEn": "on (the surface of sth.)", "meaningIt": "sopra (su una superficie)", "category": "home_location", "lesson": 13, "image": "./photo/textbook/tea_on_table.jpg", "examples": [{ "zh": "茶在桌子上。", "pinyin": "Chá zài zhuōzi shang.", "en": "The tea is on the table.", "it": "Il tè è sul tavolo." }] },
+    { "id": "v13-shafa", "hanzi": "沙发", "pinyin": "shāfā", "pos": "n.", "meaningEn": "sofa", "meaningIt": "divano", "category": "home_location", "lesson": 13, "image": "./photo/textbook/table_front_sofa.jpg", "examples": [{ "zh": "钥匙不在沙发上。", "pinyin": "Yàoshi bú zài shāfā shang.", "en": "The key isn't on the sofa.", "it": "La chiave non è sul divano." }] },
+    { "id": "v13-xiabian", "hanzi": "下边", "pinyin": "xiàbian", "pos": "n.", "meaningEn": "under, below", "meaningIt": "sotto", "category": "home_location", "lesson": 13, "image": "./photo/textbook/ball_under_chair.jpg", "examples": [{ "zh": "篮球在椅子下边。", "pinyin": "Lánqiú zài yǐzi xiàbian.", "en": "The basketball is under the chair.", "it": "La palla da basket è sotto la sedia." }] },
+    { "id": "v13-dianhua", "hanzi": "电话", "pinyin": "diànhuà", "pos": "n.", "meaningEn": "telephone", "meaningIt": "telefono fisso", "category": "home_location", "lesson": 13, "image": "./photo/textbook/phone_right_pc.jpg", "examples": [{ "zh": "电话在电脑右边。", "pinyin": "Diànhuà zài diànnǎo yòubian.", "en": "The phone is right of the PC.", "it": "Il telefono è a destra del computer." }] },
+    { "id": "v13-pangbian", "hanzi": "旁边", "pinyin": "pángbiān", "pos": "n.", "meaningEn": "beside, next to", "meaningIt": "accanto, vicino a", "category": "home_location", "lesson": 13, "image": "./photo/textbook/newspaper_beside_pc.jpg", "examples": [{ "zh": "报纸在电脑旁边。", "pinyin": "Bàozhǐ zài diànnǎo pángbiān.", "en": "The newspaper is beside the PC.", "it": "Il giornale è accanto al computer." }] },
+    { "id": "v13-shou", "hanzi": "手", "pinyin": "shǒu", "pos": "n.", "meaningEn": "hand", "meaningIt": "mano", "category": "objects", "lesson": 13, "image": "./photo/textbook/key_in_hand.jpg", "examples": [{ "zh": "钥匙在他手里。", "pinyin": "Yàoshi zài tā shǒu li.", "en": "The key is in his hand.", "it": "La chiave è nella sua mano." }] },
+    { "id": "v13-li", "hanzi": "里", "pinyin": "li", "pos": "n.", "meaningEn": "inside, in", "meaningIt": "dentro, in", "category": "home_location", "lesson": 13, "image": "./photo/textbook/clothes_in_wardrobe.jpg", "examples": [{ "zh": "衣服在衣柜里。", "pinyin": "Yīfu zài yīguì li.", "en": "The clothes are inside the wardrobe.", "it": "I vestiti sono nell'armadio." }] }
+  ],
+  "dialogues": [
+    {
+      "id": "d13-main",
+      "titleEn": "Where is the husband's key?",
+      "titleIt": "Dov'è la chiave del marito?",
+      "lines": [
+        { "speaker": "Zhàngfu", "speakerGender": "male", "zh": "我的钥匙在哪儿？", "pinyin": "Wǒ de yàoshi zài nǎr?", "en": "Where is my key?", "it": "Dov'è la mia chiave?" },
+        { "speaker": "Qīzi", "speakerGender": "female", "zh": "钥匙在桌子上。", "pinyin": "Yàoshi zài zhuōzi shang.", "en": "Your key is on the table.", "it": "La chiave è sul tavolo." },
+        { "speaker": "Zhàngfu", "speakerGender": "male", "zh": "钥匙不在桌子上。", "pinyin": "Yàoshi bú zài zhuōzi shang.", "en": "No, it isn't on the table.", "it": "Non è sul tavolo." },
+        { "speaker": "Qīzi", "speakerGender": "female", "zh": "钥匙在不在沙发上？", "pinyin": "Yàoshi zài bu zài shāfā shang?", "en": "Is it on the sofa?", "it": "È sul divano?" },
+        { "speaker": "Zhàngfu", "speakerGender": "male", "zh": "不在沙发上。", "pinyin": "Bú zài shāfā shang.", "en": "No, it isn't.", "it": "Non è sul divano." },
+        { "speaker": "Qīzi", "speakerGender": "female", "zh": "在不在沙发下边？", "pinyin": "Zài bu zài shāfā xiàbian?", "en": "Is it under the sofa?", "it": "È sotto il divano?" },
+        { "speaker": "Zhàngfu", "speakerGender": "male", "zh": "也不在沙发下边。", "pinyin": "Yě bú zài shāfā xiàbian.", "en": "No, it isn't, either.", "it": "Neanche sotto il divano." },
+        { "speaker": "Qīzi", "speakerGender": "female", "zh": "你手里是什么？", "pinyin": "Nǐ shǒu li shì shénme?", "en": "What's in your hand?", "it": "Cos'hai in mano?" }
+      ]
+    }
+  ],
+  "grammar": [
+    {
+      "id": "g13-zai",
+      "lesson": 13,
+      "titleEn": "Location Verb 在 / 不在 + Locality Words",
+      "titleIt": "Verbo di posizione 在 / 不在 + localizzatori",
+      "formula": "NP + 在 / 不在 + Object + (上 / 下边 / 里 / 旁边 / 前边 / 后边 / 左边 / 右边)",
+      "explanationEn": "When a common noun (like 桌子 or 沙发) serves as a location, it MUST be followed by a locality word (上, 下边, 里, 旁边, etc.). Negate 在 with 不在 (pronounced bú zài due to tone sandhi!).",
+      "explanationIt": "Quando un nome comune (es. 桌子, 沙发) indica luogo, DEVE essere seguito da un localizzatore (上, 下边, 里, 旁边…). Il negativo è 不在 (sandhi: bú zài!).",
+      "sandhiRule": true,
+      "examples": [
+        { "zh": "钥匙在桌子上。", "pinyin": "Yàoshi zài zhuōzi shang.", "en": "The key is on the table.", "it": "La chiave è sul tavolo.", "highlight": "在" },
+        { "zh": "钥匙不在桌子上。", "pinyin": "Yàoshi bú zài zhuōzi shang.", "en": "The key is not on the table.", "it": "La chiave non è sul tavolo.", "highlight": "不在" },
+        { "zh": "钥匙在不在沙发上？", "pinyin": "Yàoshi zài bu zài shāfā shang?", "en": "Is the key on the sofa?", "it": "La chiave è sul divano?", "highlight": "在不在" }
+      ]
+    }
+  ],
+  "exercises": []
+}
