@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Pencil, Plus, RotateCcw, Trash2, Undo2 } from 'lucide-react';
+import { CheckCircle2, Pencil, Plus, RotateCcw, Trash2, TrendingDown, Undo2 } from 'lucide-react';
 import type {
   AudioSettings,
   CustomCategory,
   DisplayToggles,
+  FlashcardDeckMode,
+  FlashcardPrefs,
   SrsRating,
   SrsRecord,
   UiLang,
@@ -12,7 +14,15 @@ import type {
 } from '../data/types';
 import { BUILTIN_CATEGORIES } from '../data/categories';
 import { LESSONS } from '../data/lessons';
-import { isDifficult, isDue, previewIntervalLabel } from '../utils/srs';
+import {
+  buildEbbinghausQueue,
+  classifyEbbinghaus,
+  formatNextReviewEta,
+  isDifficult,
+  isDue,
+  isMasteredInMemory,
+  previewIntervalLabel,
+} from '../utils/srs';
 import { alignHanziToTones } from '../utils/pinyin';
 import { speakChinese } from '../utils/audio';
 import {
@@ -32,6 +42,8 @@ import { CustomCardModal } from './CustomCardModal';
 interface FlashcardsViewProps {
   allVocab: VocabItem[];
   srs: Record<string, SrsRecord>;
+  prefs: FlashcardPrefs;
+  onPrefsChange: (patch: Partial<FlashcardPrefs>) => void;
   customCategories: CustomCategory[];
   strokeOverrides: Record<string, number>;
   toggles: DisplayToggles;
@@ -45,9 +57,6 @@ interface FlashcardsViewProps {
   onModalVisibilityChange?: (open: boolean) => void;
 }
 
-type DeckMode = 'special' | 'lesson' | 'category';
-type SpecialDeck = 'due' | 'difficult' | 'custom';
-
 interface UndoEntry {
   id: string;
   label: string;
@@ -60,6 +69,8 @@ interface UndoEntry {
 export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
   allVocab,
   srs,
+  prefs,
+  onPrefsChange,
   customCategories,
   strokeOverrides,
   toggles,
@@ -73,11 +84,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
   onModalVisibilityChange,
 }) => {
   const s = getStrings(uiLang);
-  const [deckMode, setDeckMode] = useState<DeckMode>('category');
-  const [specialDeck, setSpecialDeck] = useState<SpecialDeck>('due');
-  const [selectedLesson, setSelectedLesson] = useState<number>(1);
-  const [selectedCategory, setSelectedCategory] = useState<string>('professions');
-  const [promptDir, setPromptDir] = useState<'zh_to_en' | 'en_to_zh'>('zh_to_en');
+  const { deckMode, specialDeck, selectedLesson, selectedCategory, promptDir, skipMastered } = prefs;
 
   const [queue, setQueue] = useState<string[]>([]);
   const [cursor, setCursor] = useState(0);
@@ -86,6 +93,8 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
   const [editingCard, setEditingCard] = useState<VocabItem | undefined>(undefined);
   const [undoEntry, setUndoEntry] = useState<UndoEntry | null>(null);
   const undoTimerRef = useRef<number | null>(null);
+  const srsRef = useRef(srs);
+  srsRef.current = srs;
 
   // Direct manipulation 1:1 horizontal swipe state (Apple Fluid Interfaces)
   const dragWrapRef = useRef<HTMLDivElement>(null);
@@ -133,21 +142,36 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
     };
   }, []);
 
-  const deckItems = useMemo(() => {
+  const scopeItems = useMemo(() => {
+    if (deckMode === 'ebbinghaus') return allVocab;
     if (deckMode === 'lesson') return allVocab.filter((v) => v.lesson === selectedLesson);
     if (deckMode === 'category') return allVocab.filter((v) => v.category === selectedCategory);
-    if (specialDeck === 'due') return allVocab.filter((v) => isDue(srs[v.id]));
+    if (specialDeck === 'due') return allVocab;
     if (specialDeck === 'difficult') return allVocab.filter((v) => isDifficult(srs[v.id]));
     return allVocab.filter((v) => v.isCustom);
   }, [allVocab, deckMode, selectedLesson, selectedCategory, specialDeck, srs]);
 
-  useEffect(() => {
-    setQueue(deckItems.map((i) => i.id));
+  const effectiveSkipMastered = deckMode === 'special' && specialDeck === 'due' ? true : skipMastered;
+
+  const queueMeta = useMemo(
+    () => buildEbbinghausQueue(scopeItems, srs, { skipMastered: effectiveSkipMastered }),
+    [scopeItems, srs, effectiveSkipMastered],
+  );
+
+  const rebuildQueue = () => {
+    const built = buildEbbinghausQueue(scopeItems, srsRef.current, { skipMastered: effectiveSkipMastered });
+    setQueue(built.queueIds);
     setCursor(0);
     setFlipped(false);
     xSpringRef.current?.setImmediate(0);
+  };
+
+  // Rebuild queue only when deck selection, filter, skipMastered, or custom card count changes
+  // (NOT on every individual card rating, so cursor advances smoothly and Undo stays valid).
+  useEffect(() => {
+    rebuildQueue();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deckMode, selectedLesson, selectedCategory, specialDeck]);
+  }, [deckMode, selectedLesson, selectedCategory, specialDeck, effectiveSkipMastered, allVocab.length]);
 
   const currentItem = useMemo(() => {
     const id = queue[cursor];
@@ -317,6 +341,14 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
   const diffCount = allVocab.filter((v) => isDifficult(srs[v.id])).length;
   const customCount = allVocab.filter((v) => v.isCustom).length;
 
+  const currentEbbinghaus = useMemo(() => {
+    if (!currentItem) return null;
+    const rec = srs[currentItem.id];
+    const info = classifyEbbinghaus(rec);
+    const pct = info.retention !== null ? Math.round(info.retention * 100) : null;
+    return { rec, info, pct };
+  }, [currentItem, srs]);
+
   const ratingLabels: Record<SrsRating, string> = {
     forget: s.srs.forget,
     hard: s.srs.hard,
@@ -336,7 +368,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setPromptDir((d) => (d === 'zh_to_en' ? 'en_to_zh' : 'zh_to_en'))}
+            onClick={() => onPrefsChange({ promptDir: promptDir === 'zh_to_en' ? 'en_to_zh' : 'zh_to_en' })}
             className="btn-secondary px-3 text-xs whitespace-nowrap"
           >
             {promptDir === 'zh_to_en' ? s.flashcards.promptChinese : s.flashcards.promptMeaning}
@@ -354,25 +386,57 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
 
       {/* Deck selector card */}
       <div className="surface-card p-3.5 sm:p-4 space-y-3">
-        <div className="flex flex-wrap gap-1.5">
-          {([
-            ['category', s.flashcards.deckByCategory],
-            ['lesson', s.flashcards.deckByLesson],
-            ['special', s.flashcards.deckSpecial],
-          ] as const).map(([mode, label]) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => setDeckMode(mode)}
-              className={`pressable h-9 rounded-lg border px-3 text-xs font-semibold cursor-pointer ${
-                deckMode === mode
-                  ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]'
-                  : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {([
+              ['ebbinghaus', `${s.flashcards.deckEbbinghaus} (${dueCount})`],
+              ['category', s.flashcards.deckByCategory],
+              ['lesson', s.flashcards.deckByLesson],
+              ['special', s.flashcards.deckSpecial],
+            ] as [FlashcardDeckMode, string][]).map(([mode, label]) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => onPrefsChange({ deckMode: mode })}
+                className={`pressable h-9 rounded-lg border px-3 text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 ${
+                  deckMode === mode
+                    ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                }`}
+              >
+                {mode === 'ebbinghaus' && <TrendingDown className="h-3.5 w-3.5" />}
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {/* Toggle skip already-done (solid in Ebbinghaus memory) */}
+          <label className="inline-flex items-center gap-2 text-xs text-[var(--ink-muted)] select-none cursor-pointer">
+            <input
+              type="checkbox"
+              checked={effectiveSkipMastered}
+              disabled={deckMode === 'special' && specialDeck === 'due'}
+              onChange={(e) => onPrefsChange({ skipMastered: e.target.checked })}
+              className="h-3.5 w-3.5 accent-[var(--accent)] cursor-pointer disabled:opacity-50"
+            />
+            <span className="font-medium">{s.flashcards.skipDone}</span>
+          </label>
+        </div>
+
+        {/* Compact Ebbinghaus memory status pills */}
+        <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--status-learning)]/30 bg-[var(--status-learning-bg)] px-2.5 py-1 text-[var(--status-learning)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-current" />
+            {s.flashcards.ebbinghausUrgent}: <strong className="font-mono-ui tabular-nums">{queueMeta.urgentCount}</strong>
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[var(--ink-muted)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-current" />
+            {s.flashcards.ebbinghausNew}: <strong className="font-mono-ui tabular-nums text-[var(--ink)]">{queueMeta.newCount}</strong>
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--status-known)]/30 bg-[var(--status-known-bg)] px-2.5 py-1 text-[var(--status-known)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-current" />
+            {s.flashcards.ebbinghausSolid}: <strong className="font-mono-ui tabular-nums">{queueMeta.solidCount}</strong>
+          </span>
         </div>
 
         {deckMode === 'special' && (
@@ -385,7 +449,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
               <button
                 key={d.id}
                 type="button"
-                onClick={() => setSpecialDeck(d.id)}
+                onClick={() => onPrefsChange({ specialDeck: d.id })}
                 className={`pressable h-9 rounded-lg border px-3 text-xs font-medium cursor-pointer ${
                   specialDeck === d.id
                     ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--ink)] font-semibold'
@@ -400,39 +464,54 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
 
         {deckMode === 'lesson' && (
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            {LESSONS.map((l) => (
-              <button
-                key={l.id}
-                type="button"
-                onClick={() => setSelectedLesson(l.number)}
-                className={`pressable h-9 shrink-0 rounded-lg border px-3 font-mono-ui text-xs font-medium cursor-pointer ${
-                  selectedLesson === l.number
-                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)]'
-                }`}
-              >
-                {l.number === 0 ? 'Slide' : `L${l.number}`}
-              </button>
-            ))}
+            {LESSONS.map((l) => {
+              const itemsInLesson = allVocab.filter((v) => v.lesson === l.number);
+              const doneInLesson = itemsInLesson.filter((v) => isMasteredInMemory(srs[v.id])).length;
+              const allDone = itemsInLesson.length > 0 && doneInLesson === itemsInLesson.length;
+              return (
+                <button
+                  key={l.id}
+                  type="button"
+                  onClick={() => onPrefsChange({ selectedLesson: l.number })}
+                  className={`pressable h-9 shrink-0 rounded-lg border px-2.5 font-mono-ui text-xs font-medium cursor-pointer inline-flex items-center gap-1.5 ${
+                    selectedLesson === l.number
+                      ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                      : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)]'
+                  }`}
+                >
+                  {allDone && <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-known)]" />}
+                  <span>{l.number === 0 ? 'Slide' : `L${l.number}`}</span>
+                  <span className="tabular-nums opacity-75 text-[10px]">
+                    {doneInLesson}/{itemsInLesson.length}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         )}
 
         {deckMode === 'category' && (
           <div className="flex flex-wrap gap-1.5">
             {allCategories.map((c) => {
-              const count = allVocab.filter((v) => v.category === c.id).length;
+              const itemsInCat = allVocab.filter((v) => v.category === c.id);
+              const doneInCat = itemsInCat.filter((v) => isMasteredInMemory(srs[v.id])).length;
+              const allDone = itemsInCat.length > 0 && doneInCat === itemsInCat.length;
               return (
                 <button
                   key={c.id}
                   type="button"
-                  onClick={() => setSelectedCategory(c.id)}
-                  className={`pressable h-9 rounded-lg border px-3 text-xs font-medium cursor-pointer ${
+                  onClick={() => onPrefsChange({ selectedCategory: c.id })}
+                  className={`pressable h-9 rounded-lg border px-3 text-xs font-medium cursor-pointer inline-flex items-center gap-1.5 ${
                     selectedCategory === c.id
                       ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
                       : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
                   }`}
                 >
-                  {c.label} <span className="font-mono-ui tabular-nums opacity-75">({count})</span>
+                  {allDone && <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-known)]" />}
+                  <span>{c.label}</span>
+                  <span className="font-mono-ui tabular-nums opacity-75">
+                    ({doneInCat}/{itemsInCat.length})
+                  </span>
                 </button>
               );
             })}
@@ -442,35 +521,83 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
 
       {/* Study Stage */}
       {queue.length === 0 ? (
-        <div className="surface-card p-10 text-center space-y-3">
-          <p className="text-sm text-[var(--ink-muted)]">{s.flashcards.emptyDeck}</p>
-          {deckMode === 'special' && specialDeck === 'custom' && (
-            <button
-              type="button"
-              onClick={() => setModal(true)}
-              className="btn-primary inline-flex items-center gap-1.5 px-4 text-sm"
-            >
-              <Plus className="h-4 w-4" />
-              {s.flashcards.newCard}
-            </button>
-          )}
-        </div>
+        queueMeta.solidCount > 0 ? (
+          <div className="surface-card mx-auto max-w-xl p-8 sm:p-10 text-center space-y-4">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--status-known-bg)] text-[var(--status-known)]">
+              <CheckCircle2 className="h-6 w-6" />
+            </div>
+            <div className="space-y-1.5">
+              <h2 className="type-title text-2xl font-bold">{s.flashcards.allCaughtUpTitle}</h2>
+              <p className="text-sm text-[var(--ink-muted)]">
+                <strong className="font-mono-ui tabular-nums text-[var(--ink)]">
+                  {queueMeta.solidCount} / {scopeItems.length}
+                </strong>{' '}
+                {s.flashcards.ebbinghausSolid.toLowerCase()}.
+                {queueMeta.nextDueAt && (
+                  <>
+                    {' '}
+                    {s.flashcards.nextReviewLabel}:{' '}
+                    <strong className="text-[var(--ink)]">
+                      {formatNextReviewEta(queueMeta.nextDueAt, Date.now(), uiLang)}
+                    </strong>
+                    .
+                  </>
+                )}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  if (deckMode === 'special' && specialDeck === 'due') {
+                    onPrefsChange({ deckMode: 'ebbinghaus', skipMastered: false });
+                  } else {
+                    onPrefsChange({ skipMastered: false });
+                  }
+                }}
+                className="btn-secondary inline-flex items-center gap-1.5 px-4 text-sm"
+              >
+                <RotateCcw className="h-4 w-4" />
+                {s.flashcards.reviewAhead}
+              </button>
+              {deckMode !== 'ebbinghaus' && (
+                <button
+                  type="button"
+                  onClick={() => onPrefsChange({ deckMode: 'ebbinghaus', skipMastered: true })}
+                  className="btn-primary inline-flex items-center gap-1.5 px-4 text-sm"
+                >
+                  <TrendingDown className="h-4 w-4" />
+                  {s.flashcards.goToEbbinghaus}
+                </button>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="surface-card p-10 text-center space-y-3">
+            <p className="text-sm text-[var(--ink-muted)]">{s.flashcards.emptyDeck}</p>
+            {deckMode === 'special' && specialDeck === 'custom' && (
+              <button
+                type="button"
+                onClick={() => setModal(true)}
+                className="btn-primary inline-flex items-center gap-1.5 px-4 text-sm"
+              >
+                <Plus className="h-4 w-4" />
+                {s.flashcards.newCard}
+              </button>
+            )}
+          </div>
+        )
       ) : isDone ? (
         <div className="surface-card mx-auto max-w-xl p-10 text-center space-y-4">
           <h2 className="type-title text-2xl font-bold">{s.flashcards.sessionDoneTitle}</h2>
           <p className="text-sm text-[var(--ink-muted)]">{s.flashcards.sessionDoneDesc}</p>
           <button
             type="button"
-            onClick={() => {
-              setQueue(deckItems.map((i) => i.id));
-              setCursor(0);
-              setFlipped(false);
-              xSpringRef.current?.setImmediate(0);
-            }}
+            onClick={rebuildQueue}
             className="btn-primary inline-flex items-center gap-2 px-5 text-sm"
           >
             <RotateCcw className="h-4 w-4" />
-            {s.flashcards.restartDeck}
+            {uiLang === 'it' ? 'Aggiorna coda Ebbinghaus' : 'Refresh Ebbinghaus queue'}
           </button>
         </div>
       ) : currentItem ? (
@@ -533,11 +660,46 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                 >
                   {/* FRONT */}
                   <div className="flip-face surface-card flex min-h-[300px] flex-col justify-between p-6 sm:p-8 cursor-grab active:cursor-grabbing">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-ui rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-xs text-[var(--ink-muted)]">
-                        {currentItem.lesson === 0 ? 'Slide' : `L${currentItem.lesson}`}
-                        {currentItem.isCustom ? ' · ★' : ''}
-                      </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-mono-ui rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-xs text-[var(--ink-muted)]">
+                          {currentItem.lesson === 0 ? 'Slide' : `L${currentItem.lesson}`}
+                          {currentItem.isCustom ? ' · ★' : ''}
+                        </span>
+                        {currentEbbinghaus && (() => {
+                          const { rec, info, pct } = currentEbbinghaus;
+                          if (info.bucket === 'new') {
+                            return (
+                              <span className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
+                                {uiLang === 'it' ? 'Nuova' : 'New'}
+                              </span>
+                            );
+                          }
+                          if (info.bucket === 'urgent') {
+                            if (rec?.lastRating === 'forget') {
+                              return (
+                                <span className="rounded-md border border-[var(--status-forget)]/35 bg-[var(--status-forget-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-forget)]">
+                                  {uiLang === 'it' ? 'Dimenticata · Riprendi' : 'Forgotten · Retry'}
+                                </span>
+                              );
+                            }
+                            return (
+                              <span className="rounded-md border border-[var(--status-learning)]/35 bg-[var(--status-learning-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-learning)] font-mono-ui tabular-nums">
+                                {uiLang === 'it'
+                                  ? `Memoria ${pct ?? 0}% · Ripassa ora`
+                                  : `Memory ${pct ?? 0}% · Review now`}
+                              </span>
+                            );
+                          }
+                          return (
+                            <span className="rounded-md border border-[var(--status-known)]/35 bg-[var(--status-known-bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--status-known)] font-mono-ui tabular-nums">
+                              {uiLang === 'it'
+                                ? `Memoria ${pct ?? 100}% · ${formatNextReviewEta(rec!.dueAt, Date.now(), uiLang)}`
+                                : `Memory ${pct ?? 100}% · ${formatNextReviewEta(rec!.dueAt, Date.now(), uiLang)}`}
+                            </span>
+                          );
+                        })()}
+                      </div>
                       <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
                         <AudioButton text={currentItem.hanzi || currentItem.pinyin} settings={audioSettings} uiLang={uiLang} compact />
                         {currentItem.isCustom && (

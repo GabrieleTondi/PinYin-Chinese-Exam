@@ -184,6 +184,13 @@ export default function App(): React.ReactElement {
             <FlashcardsView
               allVocab={combinedVocab}
               srs={state.srs}
+              prefs={state.flashcardPrefs}
+              onPrefsChange={(patch) =>
+                setState((prev) => ({
+                  ...prev,
+                  flashcardPrefs: { ...prev.flashcardPrefs, ...patch },
+                }))
+              }
               customCategories={state.customCategories}
               strokeOverrides={state.strokeOverrides}
               toggles={state.toggles}

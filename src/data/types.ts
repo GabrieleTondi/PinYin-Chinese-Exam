@@ -286,6 +286,17 @@ export interface SlideRefInfo {
   lesson: number;
 }
 
+export type FlashcardDeckMode = 'ebbinghaus' | 'category' | 'lesson' | 'special';
+
+export interface FlashcardPrefs {
+  deckMode: FlashcardDeckMode;
+  specialDeck: 'due' | 'difficult' | 'custom';
+  selectedLesson: number;
+  selectedCategory: string;
+  promptDir: 'zh_to_en' | 'en_to_zh';
+  skipMastered: boolean;
+}
+
 export interface AppState {
   version: number;
   srs: Record<string, SrsRecord>;
@@ -296,6 +307,7 @@ export interface AppState {
   strokeOverrides: Record<string, number>;
   toggles: DisplayToggles;
   audio: AudioSettings;
+  flashcardPrefs: FlashcardPrefs;
   theme: ThemeMode;
   uiLang: UiLang;
   /** Tracks total error hits on items inside exercises */
