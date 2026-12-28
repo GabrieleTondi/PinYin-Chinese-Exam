@@ -145,7 +145,11 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
   const scopeItems = useMemo(() => {
     if (deckMode === 'ebbinghaus') return allVocab;
     if (deckMode === 'lesson') return allVocab.filter((v) => v.lesson === selectedLesson);
-    if (deckMode === 'category') return allVocab.filter((v) => v.category === selectedCategory);
+    if (deckMode === 'category') {
+      return selectedCategory === 'all'
+        ? allVocab
+        : allVocab.filter((v) => v.category === selectedCategory);
+    }
     if (specialDeck === 'due') return allVocab;
     if (specialDeck === 'difficult') return allVocab.filter((v) => isDifficult(srs[v.id]));
     return allVocab.filter((v) => v.isCustom);
@@ -330,6 +334,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
   }, [currentItem, flipped, modalOpen, audioSettings, undoEntry]);
 
   const allCategories = [
+    { id: 'all', label: s.flashcards.allCards },
     ...BUILTIN_CATEGORIES.map((c) => ({ id: c.id, label: uiLang === 'it' ? c.labelIt : c.labelEn })),
     ...customCategories.map((c) => ({ id: c.id, label: uiLang === 'it' ? c.labelIt : c.labelEn })),
   ];
@@ -493,7 +498,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
         {deckMode === 'category' && (
           <div className="flex flex-wrap gap-1.5">
             {allCategories.map((c) => {
-              const itemsInCat = allVocab.filter((v) => v.category === c.id);
+              const itemsInCat = c.id === 'all' ? allVocab : allVocab.filter((v) => v.category === c.id);
               const doneInCat = itemsInCat.filter((v) => isMasteredInMemory(srs[v.id])).length;
               const allDone = itemsInCat.length > 0 && doneInCat === itemsInCat.length;
               return (
