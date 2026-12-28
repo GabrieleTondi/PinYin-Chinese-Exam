@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Volume2, X } from 'lucide-react';
 import type { AudioSettings, DisplayToggles, UiLang } from '../data/types';
 import { lookupChar } from '../data/charDict';
@@ -38,6 +39,7 @@ export const InteractiveSentence: React.FC<InteractiveSentenceProps> = ({
 }) => {
   const s = getStrings(uiLang);
   const containerRef = useRef<HTMLDivElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
   const [pop, setPop] = useState<PopoverState | null>(null);
   const aligned = alignHanziToTones(zh, pinyin);
 
@@ -48,7 +50,12 @@ export const InteractiveSentence: React.FC<InteractiveSentenceProps> = ({
   useEffect(() => {
     if (!pop) return;
     const onDocClick = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(target) &&
+        (!popoverRef.current || !popoverRef.current.contains(target))
+      ) {
         setPop(null);
       }
     };
@@ -67,16 +74,20 @@ export const InteractiveSentence: React.FC<InteractiveSentenceProps> = ({
     e.stopPropagation();
     const btnRect = e.currentTarget.getBoundingClientRect();
     const popW = 240;
+    const popH = 210;
     const half = popW / 2;
     const center = btnRect.left + btnRect.width / 2;
     const clampedLeft = Math.max(half + 12, Math.min(window.innerWidth - half - 12, center));
-    const above = btnRect.top > 200;
+    const above = btnRect.top >= popH + 16 || btnRect.top > window.innerHeight - btnRect.bottom;
+    const top = above
+      ? Math.max(popH + 12, btnRect.top - 10)
+      : Math.max(12, Math.min(window.innerHeight - popH - 12, btnRect.bottom + 10));
     setPop({
       char: item.char,
       syllable: item.syllable,
       tone: item.tone,
       left: clampedLeft,
-      top: above ? btnRect.top - 10 : btnRect.bottom + 10,
+      top,
       above,
     });
   };
@@ -112,6 +123,7 @@ export const InteractiveSentence: React.FC<InteractiveSentenceProps> = ({
             <button
               key={idx}
               type="button"
+              onPointerDown={(e) => e.stopPropagation()}
               onClick={(e) => handleCharClick(e, item)}
               className={`inline-flex items-center justify-center rounded-md px-0.5 transition-colors cursor-pointer hover:bg-[var(--accent-soft)] ${
                 toggles.colorTones ? `tone-${item.tone}` : ''
@@ -126,71 +138,77 @@ export const InteractiveSentence: React.FC<InteractiveSentenceProps> = ({
         })}
       </div>
 
-      {pop && (
-        <div
-          role="dialog"
-          aria-label={pop.char}
-          style={
-            {
-              left: `${pop.left}px`,
-              top: `${pop.top}px`,
-              '--pop-tx': '-50%',
-              '--pop-ty': pop.above ? '-100%' : '0',
-              transformOrigin: pop.above ? 'bottom center' : 'top center',
-            } as React.CSSProperties
-          }
-          className="glass-popover materialize-in fixed z-50 w-[240px] rounded-2xl p-3.5 text-left"
-        >
-          <div className="flex items-start justify-between gap-2">
-            <div className="flex items-baseline gap-2">
-              <span className={`font-hanzi text-3xl font-bold leading-none tone-${effectiveTone}`}>
-                {pop.char}
-              </span>
-              <div>
-                <div className={`text-base font-semibold leading-tight tone-${effectiveTone}`}>
-                  {displayPinyin}
-                </div>
-                <span className="font-mono-ui text-[11px] uppercase tracking-wide text-[var(--ink-muted)]">
-                  {getToneLabel(effectiveTone, uiLang)}
-                  {charEntry?.pos ? ` · ${charEntry.pos}` : ''}
+      {pop && (() => {
+        const popoverEl = (
+          <div
+            ref={popoverRef}
+            role="dialog"
+            aria-label={pop.char}
+            onClick={(e) => e.stopPropagation()}
+            onPointerDown={(e) => e.stopPropagation()}
+            style={
+              {
+                left: `${pop.left}px`,
+                top: `${pop.top}px`,
+                '--pop-tx': '-50%',
+                '--pop-ty': pop.above ? '-100%' : '0',
+                transformOrigin: pop.above ? 'bottom center' : 'top center',
+              } as React.CSSProperties
+            }
+            className="glass-popover materialize-in fixed z-[60] w-[240px] rounded-2xl p-3.5 text-left"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-baseline gap-2">
+                <span className={`font-hanzi text-3xl font-bold leading-none tone-${effectiveTone}`}>
+                  {pop.char}
                 </span>
+                <div>
+                  <div className={`text-base font-semibold leading-tight tone-${effectiveTone}`}>
+                    {displayPinyin}
+                  </div>
+                  <span className="font-mono-ui text-[11px] uppercase tracking-wide text-[var(--ink-muted)]">
+                    {getToneLabel(effectiveTone, uiLang)}
+                    {charEntry?.pos ? ` · ${charEntry.pos}` : ''}
+                  </span>
+                </div>
               </div>
+              <button
+                type="button"
+                aria-label={s.popover.close}
+                onClick={() => setPop(null)}
+                className="rounded-md p-1 text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)] cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
             </div>
+
+            <div className="mt-2 border-t border-[var(--border)] pt-2 text-sm">
+              {charEntry ? (
+                <>
+                  <div className="font-medium text-[var(--ink)]">
+                    {uiLang === 'it' ? charEntry.meaningIt : charEntry.meaningEn}
+                  </div>
+                  <div className="text-xs text-[var(--ink-muted)] mt-0.5">
+                    {uiLang === 'it' ? charEntry.meaningEn : charEntry.meaningIt}
+                  </div>
+                </>
+              ) : (
+                <div className="text-xs text-[var(--ink-muted)]">—</div>
+              )}
+            </div>
+
             <button
               type="button"
-              aria-label={s.popover.close}
-              onClick={() => setPop(null)}
-              className="rounded-md p-1 text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)] cursor-pointer"
+              onClick={() => speakChinese({ text: pop.char, settings: audioSettings })}
+              className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] py-1.5 text-xs font-medium hover:border-[var(--border-strong)] cursor-pointer"
             >
-              <X className="h-3.5 w-3.5" />
+              <Volume2 className="h-3.5 w-3.5" />
+              {s.popover.listenChar}
             </button>
           </div>
-
-          <div className="mt-2 border-t border-[var(--border)] pt-2 text-sm">
-            {charEntry ? (
-              <>
-                <div className="font-medium text-[var(--ink)]">
-                  {uiLang === 'it' ? charEntry.meaningIt : charEntry.meaningEn}
-                </div>
-                <div className="text-xs text-[var(--ink-muted)] mt-0.5">
-                  {uiLang === 'it' ? charEntry.meaningEn : charEntry.meaningIt}
-                </div>
-              </>
-            ) : (
-              <div className="text-xs text-[var(--ink-muted)]">—</div>
-            )}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => speakChinese({ text: pop.char, settings: audioSettings })}
-            className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] py-1.5 text-xs font-medium hover:border-[var(--border-strong)] cursor-pointer"
-          >
-            <Volume2 className="h-3.5 w-3.5" />
-            {s.popover.listenChar}
-          </button>
-        </div>
-      )}
+        );
+        return typeof document !== 'undefined' ? createPortal(popoverEl, document.body) : popoverEl;
+      })()}
     </div>
   );
 };
