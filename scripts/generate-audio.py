@@ -154,9 +154,9 @@ def collect_texts():
 
     # Remove Tier A items from Tier B so they are only scheduled once with all 4 voices
     tier_b -= tier_a
-    # Drop empty or non-Chinese strings
-    tier_a = {t for t in tier_a if t and re.search(r"[\u4e00-\u9fff]", t)}
-    tier_b = {t for t in tier_b if t and re.search(r"[\u4e00-\u9fff]", t)}
+    # Drop empty, blank-placeholder, or non-Chinese strings
+    tier_a = {t for t in tier_a if t and "____" not in t and re.search(r"[\u4e00-\u9fff]", t)}
+    tier_b = {t for t in tier_b if t and "____" not in t and re.search(r"[\u4e00-\u9fff]", t)}
     return sorted(tier_a), sorted(tier_b)
 
 

@@ -20,7 +20,10 @@ import {
   EXAM_SEC_1_WORD_3IMG,
   EXAM_SEC_2_SENT_5IMG,
   EXAM_SEC_3_DIALOGUE_MC,
+  EXAM_SEC_4_FILL_SETS,
+  EXAM_SEC_5_WORD_POS,
   EXAM_SEC_6_DIALOGUE_MATCH,
+  EXAM_SEC_7_ASK_UNDERLINED,
   EXAM_SEC_8_PICTURE_SENTENCE,
 } from '../data/examSets';
 import { speakDialogue, stopAudio } from '../utils/audio';
@@ -45,7 +48,8 @@ type RunnerMode =
   | { kind: 'exam1' }
   | { kind: 'exam2'; setIdx: number }
   | { kind: 'exam3' }
-  | { kind: 'exam6' }
+  | { kind: 'exam4'; setIdx: number }
+  | { kind: 'exam6'; setIdx: number }
   | { kind: 'exam8' }
   | { kind: 'course'; exercise: Exercise };
 
@@ -121,8 +125,21 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     [lessonFilter],
   );
 
+  // Helper to count completed sets for multi-set exam sections
+  const countCompletedSets = (prefix: string, totalSets: number) => {
+    let n = 0;
+    for (let i = 0; i < totalSets; i++) {
+      if (completedExercises[`${prefix}-${i}`]) n++;
+    }
+    return n;
+  };
+
   // Hub view
   if (runner.kind === 'hub') {
+    const sec2Total = EXAM_SEC_2_SENT_5IMG.reduce((sum, s) => sum + s.items.length, 0);
+    const sec4Total = EXAM_SEC_4_FILL_SETS.reduce((sum, s) => sum + s.items.length, 0);
+    const sec6Total = EXAM_SEC_6_DIALOGUE_MATCH.reduce((sum, s) => sum + s.questions.length, 0);
+
     const examCards = [
       {
         id: 'exam-sec-1',
@@ -130,26 +147,24 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
         area: 'Listening',
         titleIt: 'Ascolta la parola → scegli 1 di 3 immagini',
         titleEn: 'Listen to word → choose 1 of 3 pictures',
-        count: EXAM_SEC_1_WORD_3IMG.length,
+        meta: `${EXAM_SEC_1_WORD_3IMG.length} items`,
+        badge: completedExercises['exam-sec-1']
+          ? `${completedExercises['exam-sec-1'].score}/${completedExercises['exam-sec-1'].total}`
+          : null,
         onClick: () => launch({ kind: 'exam1' }),
       },
       {
-        id: 'exam-sec-2-0',
+        id: 'exam-sec-2',
         num: '二',
         area: 'Listening',
-        titleIt: 'Ascolta la frase → abbina 5 immagini (Set 1)',
-        titleEn: 'Match sentences to 5 pictures (Set 1)',
-        count: 5,
+        titleIt: 'Ascolta 5 frasi → abbina 5 immagini',
+        titleEn: 'Match 5 sentences to 5 pictures',
+        meta: `${sec2Total} items · ${EXAM_SEC_2_SENT_5IMG.length} set`,
+        badge: (() => {
+          const doneSets = countCompletedSets('exam-sec-2', EXAM_SEC_2_SENT_5IMG.length);
+          return doneSets > 0 ? `${doneSets}/${EXAM_SEC_2_SENT_5IMG.length} set` : null;
+        })(),
         onClick: () => launch({ kind: 'exam2', setIdx: 0 }),
-      },
-      {
-        id: 'exam-sec-2-1',
-        num: '二',
-        area: 'Listening',
-        titleIt: 'Ascolta la frase → abbina 5 immagini (Set 2)',
-        titleEn: 'Match sentences to 5 pictures (Set 2)',
-        count: 5,
-        onClick: () => launch({ kind: 'exam2', setIdx: 1 }),
       },
       {
         id: 'exam-sec-3',
@@ -157,32 +172,36 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
         area: 'Listening',
         titleIt: 'Ascolta dialogo (M/F) e domanda → scelta multipla',
         titleEn: 'Listen to dialogue & question → MC',
-        count: EXAM_SEC_3_DIALOGUE_MC.length,
+        meta: `${EXAM_SEC_3_DIALOGUE_MC.length} items`,
+        badge: completedExercises['exam-sec-3']
+          ? `${completedExercises['exam-sec-3'].score}/${completedExercises['exam-sec-3'].total}`
+          : null,
         onClick: () => launch({ kind: 'exam3' }),
       },
       {
-        id: 'wb05-fill',
+        id: 'exam-sec-4',
         num: '四',
         area: 'R & W',
         titleIt: 'Riempimento spazi da banca parole (选词填空)',
-        titleEn: 'Choose right word for blanks (Workbook L5)',
-        count: ALL_EXERCISES.find((e) => e.id === 'wb05-fill')?.items.length ?? 0,
-        onClick: () => {
-          const ex = ALL_EXERCISES.find((e) => e.id === 'wb05-fill');
-          if (ex) launch({ kind: 'course', exercise: ex });
-        },
+        titleEn: 'Choose right word for blanks (L1–14)',
+        meta: `${sec4Total} items · ${EXAM_SEC_4_FILL_SETS.length} set`,
+        badge: (() => {
+          const doneSets = countCompletedSets('exam-sec-4', EXAM_SEC_4_FILL_SETS.length);
+          return doneSets > 0 ? `${doneSets}/${EXAM_SEC_4_FILL_SETS.length} set` : null;
+        })(),
+        onClick: () => launch({ kind: 'exam4', setIdx: 0 }),
       },
       {
-        id: 'wb06-pos',
+        id: 'exam-sec-5',
         num: '五',
         area: 'R & W',
-        titleIt: 'Posizione della parola A / B / C (Workbook L6)',
+        titleIt: 'Posizione della parola A / B / C (L1–14)',
         titleEn: 'Choose where word in brackets belongs',
-        count: ALL_EXERCISES.find((e) => e.id === 'wb06-pos')?.items.length ?? 0,
-        onClick: () => {
-          const ex = ALL_EXERCISES.find((e) => e.id === 'wb06-pos');
-          if (ex) launch({ kind: 'course', exercise: ex });
-        },
+        meta: `${EXAM_SEC_5_WORD_POS.items.length} items`,
+        badge: completedExercises['exam-sec-5']
+          ? `${completedExercises['exam-sec-5'].score}/${completedExercises['exam-sec-5'].total}`
+          : null,
+        onClick: () => launch({ kind: 'course', exercise: EXAM_SEC_5_WORD_POS }),
       },
       {
         id: 'exam-sec-6',
@@ -190,20 +209,24 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
         area: 'R & W',
         titleIt: 'Abbina 5 domande alle 5 risposte (dialoghi)',
         titleEn: 'Match 5 questions to 5 answers',
-        count: 5,
-        onClick: () => launch({ kind: 'exam6' }),
+        meta: `${sec6Total} items · ${EXAM_SEC_6_DIALOGUE_MATCH.length} set`,
+        badge: (() => {
+          const doneSets = countCompletedSets('exam-sec-6', EXAM_SEC_6_DIALOGUE_MATCH.length);
+          return doneSets > 0 ? `${doneSets}/${EXAM_SEC_6_DIALOGUE_MATCH.length} set` : null;
+        })(),
+        onClick: () => launch({ kind: 'exam6', setIdx: 0 }),
       },
       {
-        id: 'wb12-ask',
+        id: 'exam-sec-7',
         num: '七',
         area: 'R & W',
         titleIt: 'Domanda sulla parte sottolineata (Pinyin)',
-        titleEn: 'Write question for underlined part (L12)',
-        count: ALL_EXERCISES.find((e) => e.id === 'wb12-ask')?.items.length ?? 0,
-        onClick: () => {
-          const ex = ALL_EXERCISES.find((e) => e.id === 'wb12-ask');
-          if (ex) launch({ kind: 'course', exercise: ex });
-        },
+        titleEn: 'Write question for underlined part (L1–14)',
+        meta: `${EXAM_SEC_7_ASK_UNDERLINED.items.length} items`,
+        badge: completedExercises['exam-sec-7']
+          ? `${completedExercises['exam-sec-7'].score}/${completedExercises['exam-sec-7'].total}`
+          : null,
+        onClick: () => launch({ kind: 'course', exercise: EXAM_SEC_7_ASK_UNDERLINED }),
       },
       {
         id: 'exam-sec-8',
@@ -211,7 +234,10 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
         area: 'R & W',
         titleIt: 'Scrivi una frase per l’immagine in Pinyin',
         titleEn: 'Write a sentence from picture & words',
-        count: EXAM_SEC_8_PICTURE_SENTENCE.length,
+        meta: `${EXAM_SEC_8_PICTURE_SENTENCE.length} items`,
+        badge: completedExercises['exam-sec-8']
+          ? `${completedExercises['exam-sec-8'].score}/${completedExercises['exam-sec-8'].total}`
+          : null,
         onClick: () => launch({ kind: 'exam8' }),
       },
     ];
@@ -230,45 +256,42 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
             <p className="text-sm text-[var(--ink-muted)] max-w-2xl">{s.exercises.examSub}</p>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {examCards.map((c) => {
-              const comp = completedExercises[c.id];
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={c.onClick}
-                  className="surface-card card-interactive flex flex-col items-start justify-between gap-3 p-4 text-left cursor-pointer"
-                >
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="font-hanzi flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ink)] text-sm font-bold text-[var(--bg)]">
-                        {c.num}
-                      </span>
-                      <span className="font-mono-ui text-[11px] uppercase text-[var(--ink-muted)]">
-                        {c.area === 'Listening' && <Headphones className="mr-1 inline h-3 w-3" />}
-                        {c.area}
-                      </span>
-                    </div>
-                    {comp && (
-                      <span className="font-mono-ui rounded-md bg-[var(--status-known-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-known)]">
-                        {comp.score}/{comp.total}
-                      </span>
-                    )}
-                  </div>
-                  <div className="space-y-0.5">
-                    <div className="text-sm font-semibold leading-snug">{c.titleEn}</div>
-                    <div className="text-xs text-[var(--ink-muted)] leading-snug">{c.titleIt}</div>
-                  </div>
-                  <div className="flex w-full items-center justify-between border-t border-[var(--border)] pt-2.5 text-xs">
-                    <span className="font-mono-ui text-[var(--ink-muted)]">{c.count} items</span>
-                    <span className="font-semibold text-[var(--accent)]">
-                      {comp ? s.exercises.retry : s.exercises.start} →
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {examCards.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={c.onClick}
+                className="surface-card card-interactive flex flex-col items-start justify-between gap-3 p-4 text-left cursor-pointer"
+              >
+                <div className="flex w-full items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-hanzi flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ink)] text-sm font-bold text-[var(--bg)]">
+                      {c.num}
+                    </span>
+                    <span className="font-mono-ui text-[11px] uppercase text-[var(--ink-muted)]">
+                      {c.area === 'Listening' && <Headphones className="mr-1 inline h-3 w-3" />}
+                      {c.area}
                     </span>
                   </div>
-                </button>
-              );
-            })}
+                  {c.badge && (
+                    <span className="font-mono-ui rounded-md bg-[var(--status-known-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-known)]">
+                      {c.badge}
+                    </span>
+                  )}
+                </div>
+                <div className="space-y-0.5">
+                  <div className="text-sm font-semibold leading-snug">{c.titleEn}</div>
+                  <div className="text-xs text-[var(--ink-muted)] leading-snug">{c.titleIt}</div>
+                </div>
+                <div className="flex w-full items-center justify-between border-t border-[var(--border)] pt-2.5 text-xs">
+                  <span className="font-mono-ui tabular-nums text-[var(--ink-muted)]">{c.meta}</span>
+                  <span className="font-semibold text-[var(--accent)]">
+                    {c.badge ? s.exercises.retry : s.exercises.start} →
+                  </span>
+                </div>
+              </button>
+            ))}
           </div>
         </section>
 
@@ -527,7 +550,41 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     );
   }
 
-  // EXAM SECTION 2: Listening 5 sentences -> 5 pictures
+  // Helper compact Set switcher bar for multi-set sections (exam2, exam4, exam6)
+  const renderSetBar = (
+    totalSets: number,
+    activeSet: number,
+    idPrefix: string,
+    onSelect: (idx: number) => void,
+  ) => (
+    <div className="flex flex-wrap items-center gap-1.5 pb-1">
+      {Array.from({ length: totalSets }).map((_, i) => {
+        const comp = completedExercises[`${idPrefix}-${i}`];
+        const isActive = i === activeSet;
+        return (
+          <button
+            key={i}
+            type="button"
+            onClick={() => onSelect(i)}
+            className={`pressable h-8 rounded-lg border px-2.5 font-mono-ui text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer ${
+              isActive
+                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)] font-semibold'
+                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
+            }`}
+          >
+            <span>Set {i + 1}</span>
+            {comp && (
+              <span className={`text-[10px] ${isActive ? 'opacity-90' : 'text-[var(--status-known)]'}`}>
+                {comp.score}/{comp.total}
+              </span>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  // EXAM SECTION 2: Listening 5 sentences -> 5 pictures (5 sets)
   if (runner.kind === 'exam2') {
     const set = EXAM_SEC_2_SENT_5IMG[runner.setIdx];
     const exId = `exam-sec-2-${runner.setIdx}`;
@@ -546,6 +603,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
       set.items.length,
       checked ? set.items.length : Object.keys(matchMap).length,
       <div className="space-y-5">
+        {renderSetBar(EXAM_SEC_2_SENT_5IMG.length, runner.setIdx, 'exam-sec-2', (i) =>
+          launch({ kind: 'exam2', setIdx: i }),
+        )}
         {/* 5 pictures grid */}
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
           {set.pictures.map((pic) => (
@@ -738,24 +798,28 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     );
   }
 
-  // EXAM SECTION 6: Match 5 questions with 5 answers
+  // EXAM SECTION 6: Match 5 questions with 5 answers (4 sets)
   if (runner.kind === 'exam6') {
-    const set = EXAM_SEC_6_DIALOGUE_MATCH[0];
+    const set = EXAM_SEC_6_DIALOGUE_MATCH[runner.setIdx];
+    const exId = `exam-sec-6-${runner.setIdx}`;
     const checkAll = () => {
       let ok = 0;
       for (const q of set.questions) {
         if (matchMap[q.key] === q.correctAnswerKey) ok++;
-        else onLogError(`sec6-${q.key}`, q.pinyin);
+        else onLogError(`${exId}-${q.key}`, q.pinyin);
       }
       setScore(ok);
       setChecked(true);
     };
 
     return renderRunnerShell(
-      set.titleEn,
+      `Section 六 · ${set.titleEn}`,
       set.questions.length,
       checked ? set.questions.length : Object.keys(matchMap).length,
       <div className="space-y-4">
+        {renderSetBar(EXAM_SEC_6_DIALOGUE_MATCH.length, runner.setIdx, 'exam-sec-6', (i) =>
+          launch({ kind: 'exam6', setIdx: i }),
+        )}
         <p className="text-sm text-[var(--ink-muted)]">{s.exercises.matchPairs}</p>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="space-y-2">
@@ -826,13 +890,13 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
               {s.exercises.check}
             </button>
           ) : (
-            <button type="button" onClick={() => finishRun('exam-sec-6', score, set.questions.length)} className="btn-primary px-6 text-sm">
+            <button type="button" onClick={() => finishRun(exId, score, set.questions.length)} className="btn-primary px-6 text-sm">
               {s.exercises.finish} →
             </button>
           )}
         </div>
       </div>,
-      'exam-sec-6',
+      exId,
     );
   }
 
@@ -920,8 +984,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     );
   }
 
-  // COURSE / WORKBOOK EXERCISE RUNNER
-  const ex = runner.exercise;
+  // COURSE / WORKBOOK / EXAM SECTION 4 EXERCISE RUNNER
+  const isExam4 = runner.kind === 'exam4';
+  const ex = isExam4 ? EXAM_SEC_4_FILL_SETS[runner.setIdx] : runner.exercise;
   const item = ex.items[idx];
 
   // Categorize runs all items together
@@ -1114,6 +1179,10 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     ex.items.length,
     idx,
     <div className="space-y-5">
+      {isExam4 &&
+        renderSetBar(EXAM_SEC_4_FILL_SETS.length, runner.setIdx, 'exam-sec-4', (i) =>
+          launch({ kind: 'exam4', setIdx: i }),
+        )}
       <div className="space-y-1">
         <div className="text-sm font-medium">{item.promptEn}</div>
         <div className="text-xs text-[var(--ink-muted)]">{item.promptIt}</div>
