@@ -246,6 +246,59 @@ export interface ThreeWordListeningItem {
   distractorWords: { zh: string; pinyin: string; meaningEn: string; meaningIt: string }[]; // 3..5
 }
 
+// 听力.pdf Part 1–4 Listening Practice Types
+export interface ListeningTrueFalseItem {
+  id: string;
+  lesson: number;
+  image: string;
+  imageAltEn: string;
+  imageAltIt: string;
+  audioZh: string;
+  audioPinyin: string;
+  meaningEn: string;
+  meaningIt: string;
+  isMatch: boolean;
+}
+
+export interface ListeningNumberToneItem {
+  id: string;
+  lesson: number;
+  kind: 'number' | 'tone';
+  audioZh: string;
+  audioPinyin: string;
+  hintEn: string;
+  hintIt: string;
+  options: { key: 'A' | 'B' | 'C'; display: string; sub?: string; correct: boolean }[];
+}
+
+export interface ListeningDialogue5ImgSet {
+  id: string;
+  titleEn: string;
+  titleIt: string;
+  pictures: { key: string; image: string; altEn: string; altIt: string }[];
+  items: {
+    id: string;
+    lesson: number;
+    lines: { speaker: '女' | '男'; gender: 'female' | 'male'; zh: string; pinyin: string; en: string; it: string }[];
+    answerKey: string;
+  }[];
+}
+
+export interface ListeningSentenceQItem {
+  id: string;
+  lesson: number;
+  speakerGender: 'female' | 'male';
+  sentenceZh: string;
+  sentencePinyin: string;
+  sentenceEn: string;
+  sentenceIt: string;
+  questionZh: string;
+  questionPinyin: string;
+  questionEn: string;
+  questionIt: string;
+  options: { key: 'A' | 'B' | 'C'; zh: string; pinyin: string; en: string; it: string; correct: boolean }[];
+}
+
 export interface CharEntry {
   pinyin: string;
   tone: 1 | 2 | 3 | 4 | 5;

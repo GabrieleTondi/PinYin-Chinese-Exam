@@ -5,6 +5,10 @@ import type {
   ExamItemPictureSentence,
   ExamListeningSent5Set,
   Exercise,
+  ListeningDialogue5ImgSet,
+  ListeningNumberToneItem,
+  ListeningSentenceQItem,
+  ListeningTrueFalseItem,
   ThreeWordListeningItem,
 } from './types';
 
@@ -1513,6 +1517,557 @@ export const THREE_WORD_LISTENING_ITEMS: ThreeWordListeningItem[] = [
       { zh: '右边', pinyin: 'yòubian', meaningEn: 'right', meaningIt: 'destra' },
       { zh: '旁边', pinyin: 'pángbiān', meaningEn: 'beside', meaningIt: 'accanto' },
       { zh: '下边', pinyin: 'xiàbian', meaningEn: 'under', meaningIt: 'sotto' },
+    ],
+  },
+];
+
+// =========================================================================
+// 听力.pdf (Professor's Listening Practice Packet — Parts 1 to 4, +70 items)
+// =========================================================================
+
+// Part 1: Picture + Audio -> True (√) / False (×) (20 items: 10 True, 10 False)
+export const LISTENING_PDF_PART1_TF: ListeningTrueFalseItem[] = [
+  { id: 'lp1-01', lesson: 7, image: './photo/textbook/driver.jpg', imageAltEn: 'driver', imageAltIt: 'autista', audioZh: '司机', audioPinyin: 'sījī', meaningEn: 'driver', meaningIt: 'autista', isMatch: true },
+  { id: 'lp1-02', lesson: 7, image: './photo/textbook/chef.jpg', imageAltEn: 'chef', imageAltIt: 'cuoco', audioZh: '医生', audioPinyin: 'yīshēng', meaningEn: 'doctor', meaningIt: 'medico', isMatch: false },
+  { id: 'lp1-03', lesson: 7, image: './photo/textbook/doctor.jpg', imageAltEn: 'doctor', imageAltIt: 'medico', audioZh: '她是医生。', audioPinyin: 'Tā shì yīshēng.', meaningEn: 'She is a doctor.', meaningIt: 'Lei è un medico.', isMatch: true },
+  { id: 'lp1-04', lesson: 8, image: './photo/textbook/lawyer.jpg', imageAltEn: 'lawyer', imageAltIt: 'avvocato', audioZh: '记者', audioPinyin: 'jìzhě', meaningEn: 'reporter', meaningIt: 'giornalista', isMatch: false },
+  { id: 'lp1-05', lesson: 8, image: './photo/textbook/waiter.jpg', imageAltEn: 'waiter', imageAltIt: 'cameriere', audioZh: '服务员', audioPinyin: 'fúwùyuán', meaningEn: 'waiter', meaningIt: 'cameriere', isMatch: true },
+  { id: 'lp1-06', lesson: 8, image: './photo/textbook/student.jpg', imageAltEn: 'student', imageAltIt: 'studente', audioZh: '运动员', audioPinyin: 'yùndòngyuán', meaningEn: 'athlete', meaningIt: 'atleta', isMatch: false },
+  { id: 'lp1-07', lesson: 9, image: './photo/textbook/basketball.jpg', imageAltEn: 'basketball', imageAltIt: 'basket', audioZh: '打篮球', audioPinyin: 'dǎ lánqiú', meaningEn: 'play basketball', meaningIt: 'giocare a basket', isMatch: true },
+  { id: 'lp1-08', lesson: 9, image: './photo/textbook/singing.jpg', imageAltEn: 'singing', imageAltIt: 'cantare', audioZh: '看电影', audioPinyin: 'kàn diànyǐng', meaningEn: 'watch a movie', meaningIt: 'guardare un film', isMatch: false },
+  { id: 'lp1-09', lesson: 9, image: './photo/textbook/taijiquan.jpg', imageAltEn: 'taijiquan', imageAltIt: 'taijiquan', audioZh: '打太极拳', audioPinyin: 'dǎ tàijíquán', meaningEn: 'do taijiquan', meaningIt: 'fare taijiquan', isMatch: true },
+  { id: 'lp1-10', lesson: 9, image: './photo/textbook/sleeping.jpg', imageAltEn: 'sleeping', imageAltIt: 'dormire', audioZh: '唱歌', audioPinyin: 'chàng gē', meaningEn: 'singing', meaningIt: 'cantare', isMatch: false },
+  { id: 'lp1-11', lesson: 10, image: './photo/textbook/music.jpg', imageAltEn: 'music', imageAltIt: 'musica', audioZh: '听音乐', audioPinyin: 'tīng yīnyuè', meaningEn: 'listen to music', meaningIt: 'ascoltare musica', isMatch: true },
+  { id: 'lp1-12', lesson: 10, image: './photo/textbook/opera.jpg', imageAltEn: 'Beijing opera', imageAltIt: 'opera di Pechino', audioZh: '写微博', audioPinyin: 'xiě wēibó', meaningEn: 'write on Weibo', meaningIt: 'scrivere su Weibo', isMatch: false },
+  { id: 'lp1-13', lesson: 10, image: './photo/textbook/reading.jpg', imageAltEn: 'reading', imageAltIt: 'leggere', audioZh: '读书', audioPinyin: 'dú shū', meaningEn: 'reading books', meaningIt: 'leggere libri', isMatch: true },
+  { id: 'lp1-14', lesson: 10, image: './photo/textbook/fitness.jpg', imageAltEn: 'fitness', imageAltIt: 'fitness', audioZh: '上网', audioPinyin: 'shàng wǎng', meaningEn: 'surf the Internet', meaningIt: 'navigare online', isMatch: false },
+  { id: 'lp1-15', lesson: 12, image: './photo/textbook/family_5.jpg', imageAltEn: 'family of 5', imageAltIt: 'famiglia di 5', audioZh: '他家有五口人。', audioPinyin: 'Tā jiā yǒu wǔ kǒu rén.', meaningEn: 'There are 5 people in his family.', meaningIt: 'Ci sono 5 persone nella sua famiglia.', isMatch: true },
+  { id: 'lp1-16', lesson: 12, image: './photo/textbook/family_3.jpg', imageAltEn: 'family of 3', imageAltIt: 'famiglia di 3', audioZh: '他家有五口人。', audioPinyin: 'Tā jiā yǒu wǔ kǒu rén.', meaningEn: 'There are 5 people in his family.', meaningIt: 'Ci sono 5 persone nella sua famiglia.', isMatch: false },
+  { id: 'lp1-17', lesson: 14, image: './photo/textbook/ball_under_chair.jpg', imageAltEn: 'ball under chair', imageAltIt: 'pallone sotto la sedia', audioZh: '篮球在椅子下边。', audioPinyin: 'Lánqiú zài yǐzi xiàbian.', meaningEn: 'The basketball is under the chair.', meaningIt: 'Il pallone è sotto la sedia.', isMatch: true },
+  { id: 'lp1-18', lesson: 14, image: './photo/textbook/bookcase_behind_sofa.jpg', imageAltEn: 'bookcase behind sofa', imageAltIt: 'libreria dietro al divano', audioZh: '书柜在沙发前边。', audioPinyin: 'Shūguì zài shāfā qiánbian.', meaningEn: 'The bookcase is in front of the sofa.', meaningIt: 'La libreria è davanti al divano.', isMatch: false },
+  { id: 'lp1-19', lesson: 13, image: './photo/textbook/key_in_hand.jpg', imageAltEn: 'key in hand', imageAltIt: 'chiave in mano', audioZh: '钥匙在他手里。', audioPinyin: 'Yàoshi zài tā shǒu li.', meaningEn: 'The key is in his hand.', meaningIt: 'La chiave è nella sua mano.', isMatch: true },
+  { id: 'lp1-20', lesson: 14, image: './photo/textbook/phone_right_pc.jpg', imageAltEn: 'phone right of PC', imageAltIt: 'telefono a destra del PC', audioZh: '电话在电脑左边。', audioPinyin: 'Diànhuà zài diànnǎo zuǒbian.', meaningEn: 'The telephone is to the left of the PC.', meaningIt: 'Il telefono è a sinistra del computer.', isMatch: false },
+];
+
+// Part 2: Listen -> Choose 1 of 3 Numbers or Tone Syllables (20 items: includes exact PDF Q6 & Q9)
+export const LISTENING_PDF_PART2_NUM_TONE: ListeningNumberToneItem[] = [
+  // 10 Number discrimination items (Q6 from 听力.pdf is lp2-01)
+  {
+    id: 'lp2-01', lesson: 12, kind: 'number', audioZh: '四十四', audioPinyin: 'sìshísì',
+    hintEn: '听力.pdf Q6 · Listen to the number carefully (4 / 10 / 40).',
+    hintIt: '听力.pdf Q6 · Ascolta attentamente il numero (4 / 10 / 40).',
+    options: [
+      { key: 'A', display: '44', correct: true },
+      { key: 'B', display: '14', correct: false },
+      { key: 'C', display: '40', correct: false },
+    ],
+  },
+  {
+    id: 'lp2-02', lesson: 12, kind: 'number', audioZh: '十三', audioPinyin: 'shísān',
+    hintEn: '13 vs 30 vs 33.', hintIt: '13 vs 30 vs 33.',
+    options: [
+      { key: 'A', display: '30', correct: false },
+      { key: 'B', display: '13', correct: true },
+      { key: 'C', display: '33', correct: false },
+    ],
+  },
+  {
+    id: 'lp2-03', lesson: 12, kind: 'number', audioZh: '七', audioPinyin: 'qī',
+    hintEn: 'Single-digit number (7 / 8 / 9).', hintIt: 'Numero a una cifra (7 / 8 / 9).',
+    options: [
+      { key: 'A', display: '7', correct: true },
+      { key: 'B', display: '8', correct: false },
+      { key: 'C', display: '9', correct: false },
+    ],
+  },
+  {
+    id: 'lp2-04', lesson: 12, kind: 'number', audioZh: '二十', audioPinyin: 'èrshí',
+    hintEn: '2 vs 12 vs 20.', hintIt: '2 vs 12 vs 20.',
+    options: [
+      { key: 'A', display: '2', correct: false },
+      { key: 'B', display: '12', correct: false },
+      { key: 'C', display: '20', correct: true },
+    ],
+  },
+  {
+    id: 'lp2-05', lesson: 12, kind: 'number', audioZh: '五十', audioPinyin: 'wǔshí',
+    hintEn: '15 vs 50 vs 55.', hintIt: '15 vs 50 vs 55.',
+    options: [
+      { key: 'A', display: '15', correct: false },
+      { key: 'B', display: '50', correct: true },
+      { key: 'C', display: '55', correct: false },
+    ],
+  },
+  {
+    id: 'lp2-06', lesson: 12, kind: 'number', audioZh: '十六', audioPinyin: 'shíliù',
+    hintEn: '16 vs 60 vs 66.', hintIt: '16 vs 60 vs 66.',
+    options: [
+      { key: 'A', display: '16', correct: true },
+      { key: 'B', display: '60', correct: false },
+      { key: 'C', display: '66', correct: false },
+    ],
+  },
+  {
+    id: 'lp2-07', lesson: 12, kind: 'number', audioZh: '七十七', audioPinyin: 'qīshíqī',
+    hintEn: '17 vs 70 vs 77.', hintIt: '17 vs 70 vs 77.',
+    options: [
+      { key: 'A', display: '17', correct: false },
+      { key: 'B', display: '70', correct: false },
+      { key: 'C', display: '77', correct: true },
+    ],
+  },
+  {
+    id: 'lp2-08', lesson: 12, kind: 'number', audioZh: '十八', audioPinyin: 'shíbā',
+    hintEn: '18 vs 80 vs 88.', hintIt: '18 vs 80 vs 88.',
+    options: [
+      { key: 'A', display: '80', correct: false },
+      { key: 'B', display: '18', correct: true },
+      { key: 'C', display: '88', correct: false },
+    ],
+  },
+  {
+    id: 'lp2-09', lesson: 12, kind: 'number', audioZh: '九十', audioPinyin: 'jiǔshí',
+    hintEn: '19 vs 90 vs 99.', hintIt: '19 vs 90 vs 99.',
+    options: [
+      { key: 'A', display: '90', correct: true },
+      { key: 'B', display: '19', correct: false },
+      { key: 'C', display: '99', correct: false },
+    ],
+  },
+  {
+    id: 'lp2-10', lesson: 12, kind: 'number', audioZh: '十四', audioPinyin: 'shísì',
+    hintEn: '4 vs 10 vs 14.', hintIt: '4 vs 10 vs 14.',
+    options: [
+      { key: 'A', display: '4', correct: false },
+      { key: 'B', display: '10', correct: false },
+      { key: 'C', display: '14', correct: true },
+    ],
+  },
+  // 10 Pure tone syllable discrimination items (Q9 from 听力.pdf is lp2-11)
+  {
+    id: 'lp2-11', lesson: 0, kind: 'tone', audioZh: '治', audioPinyin: 'zhì',
+    hintEn: '听力.pdf Q9 · Distinguish the tone of the syllable zhi.',
+    hintIt: '听力.pdf Q9 · Distingui il tono esatto della sillaba zhi.',
+    options: [
+      { key: 'A', display: 'zhì', sub: '4° tono', correct: true },
+      { key: 'B', display: 'zhí', sub: '2° tono', correct: false },
+      { key: 'C', display: 'zhī', sub: '1° tono', correct: false },
+    ],
+  },
+  {
+    id: 'lp2-12', lesson: 0, kind: 'tone', audioZh: '师', audioPinyin: 'shī',
+    hintEn: 'Distinguish the tone of shi.', hintIt: 'Distingui il tono di shi.',
+    options: [
+      { key: 'A', display: 'shí', sub: '2° tono', correct: false },
+      { key: 'B', display: 'shī', sub: '1° tono', correct: true },
+      { key: 'C', display: 'shì', sub: '4° tono', correct: false },
+    ],
+  },
+  {
+    id: 'lp2-13', lesson: 0, kind: 'tone', audioZh: '麻', audioPinyin: 'má',
+    hintEn: 'Distinguish the tone of ma.', hintIt: 'Distingui il tono di ma.',
+    options: [
+      { key: 'A', display: 'mā', sub: '1° tono', correct: false },
+      { key: 'B', display: 'mǎ', sub: '3° tono', correct: false },
+      { key: 'C', display: 'má', sub: '2° tono', correct: true },
+    ],
+  },
+  {
+    id: 'lp2-14', lesson: 0, kind: 'tone', audioZh: '拔', audioPinyin: 'bá',
+    hintEn: 'Distinguish the tone of ba.', hintIt: 'Distingui il tono di ba.',
+    options: [
+      { key: 'A', display: 'bá', sub: '2° tono', correct: true },
+      { key: 'B', display: 'bā', sub: '1° tono', correct: false },
+      { key: 'C', display: 'bà', sub: '4° tono', correct: false },
+    ],
+  },
+  {
+    id: 'lp2-15', lesson: 0, kind: 'tone', audioZh: '骑', audioPinyin: 'qí',
+    hintEn: 'Distinguish the tone of qi.', hintIt: 'Distingui il tono di qi.',
+    options: [
+      { key: 'A', display: 'qī', sub: '1° tono', correct: false },
+      { key: 'B', display: 'qí', sub: '2° tono', correct: true },
+      { key: 'C', display: 'qì', sub: '4° tono', correct: false },
+    ],
+  },
+  {
+    id: 'lp2-16', lesson: 0, kind: 'tone', audioZh: '几', audioPinyin: 'jǐ',
+    hintEn: 'Distinguish the tone of ji.', hintIt: 'Distingui il tono di ji.',
+    options: [
+      { key: 'A', display: 'jī', sub: '1° tono', correct: false },
+      { key: 'B', display: 'jì', sub: '4° tono', correct: false },
+      { key: 'C', display: 'jǐ', sub: '3° tono', correct: true },
+    ],
+  },
+  {
+    id: 'lp2-17', lesson: 0, kind: 'tone', audioZh: '搭', audioPinyin: 'dā',
+    hintEn: 'Distinguish the tone of da.', hintIt: 'Distingui il tono di da.',
+    options: [
+      { key: 'A', display: 'dā', sub: '1° tono', correct: true },
+      { key: 'B', display: 'dǎ', sub: '3° tono', correct: false },
+      { key: 'C', display: 'dà', sub: '4° tono', correct: false },
+    ],
+  },
+  {
+    id: 'lp2-18', lesson: 0, kind: 'tone', audioZh: '劳', audioPinyin: 'láo',
+    hintEn: 'Distinguish the tone of lao.', hintIt: 'Distingui il tono di lao.',
+    options: [
+      { key: 'A', display: 'lǎo', sub: '3° tono', correct: false },
+      { key: 'B', display: 'láo', sub: '2° tono', correct: true },
+      { key: 'C', display: 'lào', sub: '4° tono', correct: false },
+    ],
+  },
+  {
+    id: 'lp2-19', lesson: 0, kind: 'tone', audioZh: '习', audioPinyin: 'xí',
+    hintEn: 'Distinguish the tone of xi.', hintIt: 'Distingui il tono di xi.',
+    options: [
+      { key: 'A', display: 'xī', sub: '1° tono', correct: false },
+      { key: 'B', display: 'xì', sub: '4° tono', correct: false },
+      { key: 'C', display: 'xí', sub: '2° tono', correct: true },
+    ],
+  },
+  {
+    id: 'lp2-20', lesson: 0, kind: 'tone', audioZh: '意', audioPinyin: 'yì',
+    hintEn: 'Distinguish the tone of yi.', hintIt: 'Distingui il tono di yi.',
+    options: [
+      { key: 'A', display: 'yì', sub: '4° tono', correct: true },
+      { key: 'B', display: 'yī', sub: '1° tono', correct: false },
+      { key: 'C', display: 'yí', sub: '2° tono', correct: false },
+    ],
+  },
+];
+
+// Part 3: Listen to 5 Short Dialogues (女/男) -> Match 5 Pictures A–E (3 sets × 5 = 15 items)
+export const LISTENING_PDF_PART3_DIAL_5IMG: ListeningDialogue5ImgSet[] = [
+  {
+    id: 'lp3-set1',
+    titleEn: 'Set 1 · Professions (L7–8)',
+    titleIt: 'Gruppo 1 · Professioni (L7–8)',
+    pictures: [
+      { key: 'A', image: './photo/textbook/driver.jpg', altEn: 'Driver', altIt: 'Autista' },
+      { key: 'B', image: './photo/textbook/doctor.jpg', altEn: 'Doctor', altIt: 'Medico' },
+      { key: 'C', image: './photo/textbook/chef.jpg', altEn: 'Chef', altIt: 'Cuoco' },
+      { key: 'D', image: './photo/textbook/lawyer.jpg', altEn: 'Lawyer', altIt: 'Avvocato' },
+      { key: 'E', image: './photo/textbook/waiter.jpg', altEn: 'Waiter', altIt: 'Cameriere' },
+    ],
+    items: [
+      {
+        id: 'lp3-1', lesson: 8, answerKey: 'C',
+        lines: [
+          { speaker: '女', gender: 'female', zh: '他做什么工作？', pinyin: 'Tā zuò shénme gōngzuò?', en: 'What does he do?', it: 'Che lavoro fa?' },
+          { speaker: '男', gender: 'male', zh: '他是厨师，他非常累。', pinyin: 'Tā shì chúshī, tā fēicháng lèi.', en: 'He is a chef, very tired.', it: 'È un cuoco, è stanchissimo.' },
+        ],
+      },
+      {
+        id: 'lp3-2', lesson: 7, answerKey: 'A',
+        lines: [
+          { speaker: '男', gender: 'male', zh: '林先生是医生吗？', pinyin: 'Lín xiānsheng shì yīshēng ma?', en: 'Is Mr. Lin a doctor?', it: 'Il sig. Lin è un medico?' },
+          { speaker: '女', gender: 'female', zh: '不是，他是司机。', pinyin: 'Bú shì, tā shì sījī.', en: 'No, he is a driver.', it: 'No, è un autista.' },
+        ],
+      },
+      {
+        id: 'lp3-3', lesson: 8, answerKey: 'E',
+        lines: [
+          { speaker: '女', gender: 'female', zh: '他是服务员吗？', pinyin: 'Tā shì fúwùyuán ma?', en: 'Is he a waiter?', it: 'È un cameriere?' },
+          { speaker: '男', gender: 'male', zh: '是，他很忙也很快乐。', pinyin: 'Shì, tā hěn máng yě hěn kuàilè.', en: 'Yes, busy and happy.', it: 'Sì, occupato ma felice.' },
+        ],
+      },
+      {
+        id: 'lp3-4', lesson: 7, answerKey: 'B',
+        lines: [
+          { speaker: '男', gender: 'male', zh: '你姐姐做什么工作？', pinyin: 'Nǐ jiějie zuò shénme gōngzuò?', en: 'What does your elder sister do?', it: 'Che lavoro fa tua sorella maggiore?' },
+          { speaker: '女', gender: 'female', zh: '她是医生，她非常忙。', pinyin: 'Tā shì yīshēng, tā fēicháng máng.', en: 'She is a doctor, extremely busy.', it: 'È un medico, impegnatissima.' },
+        ],
+      },
+      {
+        id: 'lp3-5', lesson: 8, answerKey: 'D',
+        lines: [
+          { speaker: '女', gender: 'female', zh: '王先生是不是律师？', pinyin: 'Wáng xiānsheng shì bu shì lǜshī?', en: 'Is Mr. Wang a lawyer?', it: 'Il sig. Wang è avvocato?' },
+          { speaker: '男', gender: 'male', zh: '是，他是律师，他很辛苦。', pinyin: 'Shì, tā shì lǜshī, tā hěn xīnkǔ.', en: 'Yes, he works very hard.', it: 'Sì, fa un lavoro faticoso.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'lp3-set2',
+    titleEn: 'Set 2 · Hobbies & Free Time (L9–10)',
+    titleIt: 'Gruppo 2 · Hobby e Tempo libero (L9–10)',
+    pictures: [
+      { key: 'A', image: './photo/textbook/basketball.jpg', altEn: 'Basketball', altIt: 'Basket' },
+      { key: 'B', image: './photo/textbook/singing.jpg', altEn: 'Singing', altIt: 'Cantare' },
+      { key: 'C', image: './photo/textbook/music.jpg', altEn: 'Music', altIt: 'Musica' },
+      { key: 'D', image: './photo/textbook/movie.jpg', altEn: 'Movie', altIt: 'Film' },
+      { key: 'E', image: './photo/textbook/reading.jpg', altEn: 'Reading', altIt: 'Leggere' },
+    ],
+    items: [
+      {
+        id: 'lp3-6', lesson: 10, answerKey: 'C',
+        lines: [
+          { speaker: '女', gender: 'female', zh: '你喜欢听音乐吗？', pinyin: 'Nǐ xǐhuan tīng yīnyuè ma?', en: 'Do you like listening to music?', it: 'Ti piace ascoltare musica?' },
+          { speaker: '男', gender: 'male', zh: '我非常喜欢听音乐。', pinyin: 'Wǒ fēicháng xǐhuan tīng yīnyuè.', en: 'I really love listening to music.', it: 'Mi piace moltissimo la musica.' },
+        ],
+      },
+      {
+        id: 'lp3-7', lesson: 9, answerKey: 'A',
+        lines: [
+          { speaker: '男', gender: 'male', zh: '大卫喜欢做什么？', pinyin: 'Dàwèi xǐhuan zuò shénme?', en: 'What does David like doing?', it: 'Cosa piace fare a David?' },
+          { speaker: '女', gender: 'female', zh: '他喜欢打篮球。', pinyin: 'Tā xǐhuan dǎ lánqiú.', en: 'He likes playing basketball.', it: 'Gli piace giocare a basket.' },
+        ],
+      },
+      {
+        id: 'lp3-8', lesson: 10, answerKey: 'E',
+        lines: [
+          { speaker: '女', gender: 'female', zh: '刘小姐喜欢看电视吗？', pinyin: 'Liú xiǎojie xǐhuan kàn diànshì ma?', en: 'Does Miss Liu like TV?', it: 'Alla sig.na Liu piace la TV?' },
+          { speaker: '男', gender: 'male', zh: '不喜欢，她喜欢读书。', pinyin: 'Bù xǐhuan, tā xǐhuan dú shū.', en: 'No, she likes reading books.', it: 'No, le piace leggere libri.' },
+        ],
+      },
+      {
+        id: 'lp3-9', lesson: 9, answerKey: 'B',
+        lines: [
+          { speaker: '男', gender: 'male', zh: '王方方喜欢唱歌吗？', pinyin: 'Wáng Fāngfāng xǐhuan chàng gē ma?', en: 'Does Wang Fangfang like singing?', it: 'A Wang Fangfang piace cantare?' },
+          { speaker: '女', gender: 'female', zh: '喜欢，她最喜欢唱歌。', pinyin: 'Xǐhuan, tā zuì xǐhuan chàng gē.', en: 'Yes, singing is her favorite.', it: 'Sì, è ciò che preferisce.' },
+        ],
+      },
+      {
+        id: 'lp3-10', lesson: 10, answerKey: 'D',
+        lines: [
+          { speaker: '女', gender: 'female', zh: '他们都喜欢看电影吗？', pinyin: 'Tāmen dōu xǐhuan kàn diànyǐng ma?', en: 'Do they all like watching movies?', it: 'A tutti piace guardare film?' },
+          { speaker: '男', gender: 'male', zh: '对，他们都喜欢看电影。', pinyin: 'Duì, tāmen dōu xǐhuan kàn diànyǐng.', en: 'Yes, they all do.', it: 'Esatto, a tutti loro piace.' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'lp3-set3',
+    titleEn: 'Set 3 · Family & Locations (L12–14)',
+    titleIt: 'Gruppo 3 · Famiglia e Posizioni (L12–14)',
+    pictures: [
+      { key: 'A', image: './photo/textbook/family_5.jpg', altEn: 'Family of 5', altIt: 'Famiglia di 5' },
+      { key: 'B', image: './photo/textbook/two_sisters.jpg', altEn: 'Two younger sisters', altIt: 'Due sorelle minori' },
+      { key: 'C', image: './photo/textbook/key_in_hand.jpg', altEn: 'Key in hand', altIt: 'Chiave in mano' },
+      { key: 'D', image: './photo/textbook/newspaper_beside_pc.jpg', altEn: 'Newspaper beside PC', altIt: 'Giornale accanto al PC' },
+      { key: 'E', image: './photo/textbook/clothes_in_wardrobe.jpg', altEn: 'Clothes in wardrobe', altIt: 'Vestiti nell’armadio' },
+    ],
+    items: [
+      {
+        id: 'lp3-11', lesson: 14, answerKey: 'D',
+        lines: [
+          { speaker: '女', gender: 'female', zh: '请问，报纸在哪儿？', pinyin: 'Qǐngwèn, bàozhǐ zài nǎr?', en: 'Where is the newspaper?', it: "Dov'è il giornale?" },
+          { speaker: '男', gender: 'male', zh: '报纸在电脑旁边。', pinyin: 'Bàozhǐ zài diànnǎo pángbiān.', en: 'Beside the computer.', it: 'Accanto al computer.' },
+        ],
+      },
+      {
+        id: 'lp3-12', lesson: 12, answerKey: 'A',
+        lines: [
+          { speaker: '男', gender: 'male', zh: '马华家有几口人？', pinyin: 'Mǎ Huá jiā yǒu jǐ kǒu rén?', en: "How many people in Ma Hua's family?", it: 'Quante persone in casa di Ma Hua?' },
+          { speaker: '女', gender: 'female', zh: '他家有五口人。', pinyin: 'Tā jiā yǒu wǔ kǒu rén.', en: 'Five people.', it: 'Cinque persone.' },
+        ],
+      },
+      {
+        id: 'lp3-13', lesson: 14, answerKey: 'E',
+        lines: [
+          { speaker: '女', gender: 'female', zh: '妈妈的衣服在桌子上吗？', pinyin: 'Māma de yīfu zài zhuōzi shang ma?', en: "Are mom's clothes on the table?", it: 'I vestiti della mamma sono sul tavolo?' },
+          { speaker: '男', gender: 'male', zh: '不在，在衣柜里。', pinyin: 'Bú zài, zài yīguì li.', en: 'No, inside the wardrobe.', it: "No, sono nell'armadio." },
+        ],
+      },
+      {
+        id: 'lp3-14', lesson: 12, answerKey: 'B',
+        lines: [
+          { speaker: '男', gender: 'male', zh: '你有几个妹妹？', pinyin: 'Nǐ yǒu jǐ ge mèimei?', en: 'How many younger sisters do you have?', it: 'Quante sorelle minori hai?' },
+          { speaker: '女', gender: 'female', zh: '我有两个妹妹。', pinyin: 'Wǒ yǒu liǎng ge mèimei.', en: 'Two younger sisters.', it: 'Due sorelle minori.' },
+        ],
+      },
+      {
+        id: 'lp3-15', lesson: 13, answerKey: 'C',
+        lines: [
+          { speaker: '女', gender: 'female', zh: '我的钥匙在哪儿？', pinyin: 'Wǒ de yàoshi zài nǎr?', en: 'Where is my key?', it: "Dov'è la mia chiave?" },
+          { speaker: '男', gender: 'male', zh: '钥匙在你手里。', pinyin: 'Yàoshi zài nǐ shǒu li.', en: 'In your hand.', it: 'Nella tua mano.' },
+        ],
+      },
+    ],
+  },
+];
+
+// Part 4: Listen to 1 sentence + 1 question -> Choose A / B / C (15 items; includes 听力.pdf Q16–Q20 & 不知道 traps)
+export const LISTENING_PDF_PART4_SENT_Q: ListeningSentenceQItem[] = [
+  {
+    id: 'lp4-01', lesson: 1, speakerGender: 'female',
+    sentenceZh: '你好！我叫李月，不是李山。', sentencePinyin: 'Nǐ hǎo! Wǒ jiào Lǐ Yuè, bú shì Lǐ Shān.',
+    sentenceEn: 'Hello! My name is Li Yue, not Li Shan.', sentenceIt: 'Ciao! Mi chiamo Li Yue, non Li Shan.',
+    questionZh: '她叫什么名字？', questionPinyin: 'Tā jiào shénme míngzi?',
+    questionEn: '听力.pdf Q16 · What is her name?', questionIt: '听力.pdf Q16 · Come si chiama?',
+    options: [
+      { key: 'A', zh: '李月', pinyin: 'Lǐ Yuè', en: 'Li Yue', it: 'Li Yue', correct: true },
+      { key: 'B', zh: '王心', pinyin: 'Wáng Xīn', en: 'Wang Xin', it: 'Wang Xin', correct: false },
+      { key: 'C', zh: '李山', pinyin: 'Lǐ Shān', en: 'Li Shan', it: 'Li Shan', correct: false },
+    ],
+  },
+  {
+    id: 'lp4-02', lesson: 6, speakerGender: 'male',
+    sentenceZh: '我叫大卫，我喜欢学习，我是法国人。', sentencePinyin: 'Wǒ jiào Dàwèi, wǒ xǐhuan xuéxí, wǒ shì Fǎguórén.',
+    sentenceEn: 'My name is David, I like studying, I am French.', sentenceIt: 'Mi chiamo David, mi piace studiare, sono francese.',
+    questionZh: '他是老师吗？', questionPinyin: 'Tā shì lǎoshī ma?',
+    questionEn: '听力.pdf Q17 · Is he a teacher?', questionIt: '听力.pdf Q17 · È un insegnante?',
+    options: [
+      { key: 'A', zh: '是', pinyin: 'shì', en: 'Yes', it: 'Sì', correct: false },
+      { key: 'B', zh: '不是', pinyin: 'bú shì', en: 'No', it: 'No', correct: false },
+      { key: 'C', zh: '不知道', pinyin: 'bù zhīdào', en: "Don't know", it: 'Non si sa / non è detto', correct: true },
+    ],
+  },
+  {
+    id: 'lp4-03', lesson: 4, speakerGender: 'female',
+    sentenceZh: '她不是日本人，也不是韩国人，她是法国人。', sentencePinyin: 'Tā bú shì Rìběnrén, yě bú shì Hánguórén, tā shì Fǎguórén.',
+    sentenceEn: 'She is neither Japanese nor Korean; she is French.', sentenceIt: 'Non è giapponese né coreana; è francese.',
+    questionZh: '她是哪国人？', questionPinyin: 'Tā shì nǎ guó rén?',
+    questionEn: '听力.pdf Q18 · What is her nationality?', questionIt: '听力.pdf Q18 · Di che nazionalità è?',
+    options: [
+      { key: 'A', zh: '日本人', pinyin: 'Rìběnrén', en: 'Japanese', it: 'giapponese', correct: false },
+      { key: 'B', zh: '法国人', pinyin: 'Fǎguórén', en: 'French', it: 'francese', correct: true },
+      { key: 'C', zh: '韩国人', pinyin: 'Hánguórén', en: 'Korean', it: 'coreana', correct: false },
+    ],
+  },
+  {
+    id: 'lp4-04', lesson: 12, speakerGender: 'male',
+    sentenceZh: '我爸爸有八个朋友。', sentencePinyin: 'Wǒ bàba yǒu bā ge péngyou.',
+    sentenceEn: 'My dad has eight friends.', sentenceIt: 'Mio papà ha otto amici.',
+    questionZh: '他爸爸有几个朋友？', questionPinyin: 'Tā bàba yǒu jǐ ge péngyou?',
+    questionEn: '听力.pdf Q19 · How many friends does his dad have?', questionIt: '听力.pdf Q19 · Quanti amici ha suo papà?',
+    options: [
+      { key: 'A', zh: '七', pinyin: 'qī', en: 'seven', it: 'sette', correct: false },
+      { key: 'B', zh: '八', pinyin: 'bā', en: 'eight', it: 'otto', correct: true },
+      { key: 'C', zh: '九', pinyin: 'jiǔ', en: 'nine', it: 'nove', correct: false },
+    ],
+  },
+  {
+    id: 'lp4-05', lesson: 11, speakerGender: 'female',
+    sentenceZh: '那是我的同学，他非常喜欢学习。', sentencePinyin: 'Nà shì wǒ de tóngxué, tā fēicháng xǐhuan xuéxí.',
+    sentenceEn: 'That is my classmate; he really likes studying.', sentenceIt: 'Quello è il mio compagno di classe; gli piace molto studiare.',
+    questionZh: '那个人是谁？', questionPinyin: 'Nà ge rén shì shéi?',
+    questionEn: '听力.pdf Q20 · Who is that person?', questionIt: '听力.pdf Q20 · Chi è quella persona?',
+    options: [
+      { key: 'A', zh: '朋友', pinyin: 'péngyou', en: 'friend', it: 'amico', correct: false },
+      { key: 'B', zh: '同学', pinyin: 'tóngxué', en: 'classmate', it: 'compagno di classe', correct: true },
+      { key: 'C', zh: '老师', pinyin: 'lǎoshī', en: 'teacher', it: 'insegnante', correct: false },
+    ],
+  },
+  {
+    id: 'lp4-06', lesson: 7, speakerGender: 'male',
+    sentenceZh: '我妈妈是医生，她非常忙。', sentencePinyin: 'Wǒ māma shì yīshēng, tā fēicháng máng.',
+    sentenceEn: 'My mom is a doctor; she is extremely busy.', sentenceIt: 'Mia mamma è medico; è molto impegnata.',
+    questionZh: '她妈妈喜欢唱歌吗？', questionPinyin: 'Tā māma xǐhuan chàng gē ma?',
+    questionEn: 'Does mom like singing?', questionIt: 'Alla mamma piace cantare?',
+    options: [
+      { key: 'A', zh: '喜欢', pinyin: 'xǐhuan', en: 'Likes it', it: 'Sì, le piace', correct: false },
+      { key: 'B', zh: '不喜欢', pinyin: 'bù xǐhuan', en: "Doesn't like it", it: 'No, non le piace', correct: false },
+      { key: 'C', zh: '不知道', pinyin: 'bù zhīdào', en: "Don't know", it: 'Non si sa / non è detto', correct: true },
+    ],
+  },
+  {
+    id: 'lp4-07', lesson: 8, speakerGender: 'female',
+    sentenceZh: '林木是律师，他很辛苦。', sentencePinyin: 'Lín Mù shì lǜshī, tā hěn xīnkǔ.',
+    sentenceEn: 'Lin Mu is a lawyer; his job is hard.', sentenceIt: 'Lin Mu è avvocato; il suo lavoro è faticoso.',
+    questionZh: '林木做什么工作？', questionPinyin: 'Lín Mù zuò shénme gōngzuò?',
+    questionEn: 'What does Lin Mu do?', questionIt: 'Che lavoro fa Lin Mu?',
+    options: [
+      { key: 'A', zh: '司机', pinyin: 'sījī', en: 'driver', it: 'autista', correct: false },
+      { key: 'B', zh: '律师', pinyin: 'lǜshī', en: 'lawyer', it: 'avvocato', correct: true },
+      { key: 'C', zh: '厨师', pinyin: 'chúshī', en: 'chef', it: 'cuoco', correct: false },
+    ],
+  },
+  {
+    id: 'lp4-08', lesson: 9, speakerGender: 'male',
+    sentenceZh: '王方方和丁山都喜欢打篮球。', sentencePinyin: 'Wáng Fāngfāng hé Dīng Shān dōu xǐhuan dǎ lánqiú.',
+    sentenceEn: 'Both Wang Fangfang and Ding Shan like playing basketball.', sentenceIt: 'Sia a Wang Fangfang che a Ding Shan piace giocare a basket.',
+    questionZh: '丁山喜欢打篮球吗？', questionPinyin: 'Dīng Shān xǐhuan dǎ lánqiú ma?',
+    questionEn: 'Does Ding Shan like basketball?', questionIt: 'A Ding Shan piace il basket?',
+    options: [
+      { key: 'A', zh: '是', pinyin: 'shì', en: 'Yes', it: 'Sì', correct: true },
+      { key: 'B', zh: '不是', pinyin: 'bú shì', en: 'No', it: 'No', correct: false },
+      { key: 'C', zh: '不知道', pinyin: 'bù zhīdào', en: "Don't know", it: 'Non si sa', correct: false },
+    ],
+  },
+  {
+    id: 'lp4-09', lesson: 10, speakerGender: 'female',
+    sentenceZh: '他喜欢听音乐，不喜欢看报纸。', sentencePinyin: 'Tā xǐhuan tīng yīnyuè, bù xǐhuan kàn bàozhǐ.',
+    sentenceEn: 'He likes listening to music and dislikes reading newspapers.', sentenceIt: 'Gli piace ascoltare musica e non gli piace leggere il giornale.',
+    questionZh: '他喜欢看京剧吗？', questionPinyin: 'Tā xǐhuan kàn jīngjù ma?',
+    questionEn: 'Does he like watching Beijing opera?', questionIt: "Gli piace guardare l'opera di Pechino?",
+    options: [
+      { key: 'A', zh: '喜欢', pinyin: 'xǐhuan', en: 'Yes', it: 'Sì', correct: false },
+      { key: 'B', zh: '不喜欢', pinyin: 'bù xǐhuan', en: 'No', it: 'No', correct: false },
+      { key: 'C', zh: '不知道', pinyin: 'bù zhīdào', en: "Don't know", it: 'Non si sa / non è detto', correct: true },
+    ],
+  },
+  {
+    id: 'lp4-10', lesson: 11, speakerGender: 'male',
+    sentenceZh: '我没有哥哥，我有一个姐姐和一个妹妹。', sentencePinyin: 'Wǒ méiyǒu gēge, wǒ yǒu yí ge jiějie hé yí ge mèimei.',
+    sentenceEn: "I don't have an elder brother; I have one elder and one younger sister.", sentenceIt: 'Non ho fratelli maggiori; ho una sorella maggiore e una minore.',
+    questionZh: '他有没有弟弟？', questionPinyin: 'Tā yǒu méiyǒu dìdi?',
+    questionEn: 'Does he have a younger brother?', questionIt: 'Ha un fratello minore?',
+    options: [
+      { key: 'A', zh: '有', pinyin: 'yǒu', en: 'Yes', it: 'Sì', correct: false },
+      { key: 'B', zh: '没有', pinyin: 'méiyǒu', en: 'No', it: 'No', correct: false },
+      { key: 'C', zh: '不知道', pinyin: 'bù zhīdào', en: "Don't know", it: 'Non si sa / non è detto', correct: true },
+    ],
+  },
+  {
+    id: 'lp4-11', lesson: 12, speakerGender: 'female',
+    sentenceZh: '他家有五口人：爸爸、妈妈、哥哥、妹妹和他。', sentencePinyin: 'Tā jiā yǒu wǔ kǒu rén: bàba, māma, gēge, mèimei hé tā.',
+    sentenceEn: 'His family has five people: dad, mom, elder brother, younger sister, and him.', sentenceIt: 'La sua famiglia ha 5 persone: papà, mamma, fratello maggiore, sorella minore e lui.',
+    questionZh: '他家有几口人？', questionPinyin: 'Tā jiā yǒu jǐ kǒu rén?',
+    questionEn: 'How many people in his family?', questionIt: 'Quante persone nella sua famiglia?',
+    options: [
+      { key: 'A', zh: '三口', pinyin: 'sān kǒu', en: 'three', it: 'tre', correct: false },
+      { key: 'B', zh: '四口', pinyin: 'sì kǒu', en: 'four', it: 'quattro', correct: false },
+      { key: 'C', zh: '五口', pinyin: 'wǔ kǒu', en: 'five', it: 'cinque', correct: true },
+    ],
+  },
+  {
+    id: 'lp4-12', lesson: 13, speakerGender: 'male',
+    sentenceZh: '我的钥匙不在桌子上，在沙发下边。', sentencePinyin: 'Wǒ de yàoshi bú zài zhuōzi shang, zài shāfā xiàbian.',
+    sentenceEn: 'My key is not on the table; it is under the sofa.', sentenceIt: 'La mia chiave non è sul tavolo; è sotto il divano.',
+    questionZh: '钥匙在哪儿？', questionPinyin: 'Yàoshi zài nǎr?',
+    questionEn: 'Where is the key?', questionIt: "Dov'è la chiave?",
+    options: [
+      { key: 'A', zh: '桌子上', pinyin: 'zhuōzi shang', en: 'on the table', it: 'sul tavolo', correct: false },
+      { key: 'B', zh: '沙发下边', pinyin: 'shāfā xiàbian', en: 'under the sofa', it: 'sotto il divano', correct: true },
+      { key: 'C', zh: '手里', pinyin: 'shǒu li', en: 'in hand', it: 'in mano', correct: false },
+    ],
+  },
+  {
+    id: 'lp4-13', lesson: 14, speakerGender: 'female',
+    sentenceZh: '书柜在沙发后边，餐桌在沙发前边。', sentencePinyin: 'Shūguì zài shāfā hòubian, cānzhuō zài shāfā qiánbian.',
+    sentenceEn: 'The bookcase is behind the sofa; the dining table is in front.', sentenceIt: 'La libreria è dietro al divano; il tavolo da pranzo è davanti.',
+    questionZh: '餐桌在哪儿？', questionPinyin: 'Cānzhuō zài nǎr?',
+    questionEn: 'Where is the dining table?', questionIt: "Dov'è il tavolo da pranzo?",
+    options: [
+      { key: 'A', zh: '沙发前边', pinyin: 'shāfā qiánbian', en: 'in front of sofa', it: 'davanti al divano', correct: true },
+      { key: 'B', zh: '沙发后边', pinyin: 'shāfā hòubian', en: 'behind sofa', it: 'dietro al divano', correct: false },
+      { key: 'C', zh: '电脑右边', pinyin: 'diànnǎo yòubian', en: 'right of PC', it: 'a destra del PC', correct: false },
+    ],
+  },
+  {
+    id: 'lp4-14', lesson: 5, speakerGender: 'male',
+    sentenceZh: '这是张女士的快递，不是王经理的。', sentencePinyin: 'Zhè shì Zhāng nǚshì de kuàidì, bú shì Wáng jīnglǐ de.',
+    sentenceEn: "This is Ms. Zhang's express mail, not Manager Wang's.", sentenceIt: 'Questo è il pacco della sig.ra Zhang, non del direttore Wang.',
+    questionZh: '这是谁的快递？', questionPinyin: 'Zhè shì shéi de kuàidì?',
+    questionEn: 'Whose parcel is this?', questionIt: 'Di chi è questo pacco?',
+    options: [
+      { key: 'A', zh: '王经理', pinyin: 'Wáng jīnglǐ', en: 'Manager Wang', it: 'direttore Wang', correct: false },
+      { key: 'B', zh: '张女士', pinyin: 'Zhāng nǚshì', en: 'Ms. Zhang', it: 'sig.ra Zhang', correct: true },
+      { key: 'C', zh: '不知道', pinyin: 'bù zhīdào', en: "Don't know", it: 'Non si sa', correct: false },
+    ],
+  },
+  {
+    id: 'lp4-15', lesson: 10, speakerGender: 'female',
+    sentenceZh: '爸爸喜欢喝茶，他不喜欢上网。', sentencePinyin: 'Bàba xǐhuan hē chá, tā bù xǐhuan shàng wǎng.',
+    sentenceEn: 'Dad likes drinking tea; he does not like going online.', sentenceIt: 'A papà piace bere il tè; non gli piace navigare online.',
+    questionZh: '妈妈喜欢喝茶吗？', questionPinyin: 'Māma xǐhuan hē chá ma?',
+    questionEn: 'Does mom like drinking tea?', questionIt: 'A mamma piace bere il tè?',
+    options: [
+      { key: 'A', zh: '喜欢', pinyin: 'xǐhuan', en: 'Yes', it: 'Sì', correct: false },
+      { key: 'B', zh: '不喜欢', pinyin: 'bù xǐhuan', en: 'No', it: 'No', correct: false },
+      { key: 'C', zh: '不知道', pinyin: 'bù zhīdào', en: "Don't know", it: 'Non si sa / non è detto', correct: true },
     ],
   },
 ];

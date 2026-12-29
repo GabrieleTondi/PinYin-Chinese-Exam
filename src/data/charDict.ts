@@ -240,6 +240,28 @@ export const CHAR_DICT: Record<string, CharEntry> = {
   柜: { pinyin: 'guì', tone: 4, meaningEn: 'cabinet, wardrobe', meaningIt: 'armadio, mobile', pos: 'n.' },
   脑: { pinyin: 'nǎo', tone: 3, meaningEn: 'brain (in 电脑 PC)', meaningIt: 'cervello (in 电脑 PC)', pos: 'n.' },
   椅: { pinyin: 'yǐ', tone: 3, meaningEn: 'chair (in 椅子)', meaningIt: 'sedia (in 椅子)', pos: 'n.' },
+
+  // Extra characters from 听力.pdf (listening mock test) & tone drills
+  习: { pinyin: 'xí', tone: 2, meaningEn: 'practice, study (学习)', meaningIt: 'praticare, studiare (学习)', pos: 'v.' },
+  知: { pinyin: 'zhī', tone: 1, meaningEn: 'know (知道)', meaningIt: 'sapere (知道)', pos: 'v.' },
+  道: { pinyin: 'dào', tone: 4, meaningEn: 'way; know (知道)', meaningIt: 'via; sapere (知道)', pos: 'n./v.' },
+  月: { pinyin: 'yuè', tone: 4, meaningEn: 'moon, month', meaningIt: 'luna, mese', pos: 'n.' },
+  心: { pinyin: 'xīn', tone: 1, meaningEn: 'heart, mind', meaningIt: 'cuore, mente', pos: 'n.' },
+  日: { pinyin: 'rì', tone: 4, meaningEn: 'sun, day; Japan (日本)', meaningIt: 'sole, giorno; Giappone', pos: 'n.' },
+  本: { pinyin: 'běn', tone: 3, meaningEn: 'origin; Japan (日本)', meaningIt: 'origine; Giappone', pos: 'n.' },
+  韩: { pinyin: 'Hán', tone: 2, meaningEn: 'Korea (韩国)', meaningIt: 'Corea (韩国)', pos: 'p.n.' },
+  同: { pinyin: 'tóng', tone: 2, meaningEn: 'same; classmate (同学)', meaningIt: 'stesso; compagno (同学)', pos: 'adj.' },
+  治: { pinyin: 'zhì', tone: 4, meaningEn: 'govern, cure', meaningIt: 'curare, governare', pos: 'v.' },
+  直: { pinyin: 'zhí', tone: 2, meaningEn: 'straight', meaningIt: 'dritto', pos: 'adj.' },
+  麻: { pinyin: 'má', tone: 2, meaningEn: 'hemp, numb', meaningIt: 'canapa, intorpidito', pos: 'n.' },
+  拔: { pinyin: 'bá', tone: 2, meaningEn: 'pull out', meaningIt: 'estrarre, tirare', pos: 'v.' },
+  骑: { pinyin: 'qí', tone: 2, meaningEn: 'ride', meaningIt: 'cavalcare, andare in bici', pos: 'v.' },
+  搭: { pinyin: 'dā', tone: 1, meaningEn: 'put up, take (ride)', meaningIt: 'montare, prendere', pos: 'v.' },
+  劳: { pinyin: 'láo', tone: 2, meaningEn: 'labor, toil', meaningIt: 'lavoro, fatica', pos: 'n.' },
+  酪: { pinyin: 'lào', tone: 4, meaningEn: 'cheese, yogurt', meaningIt: 'formaggio, yogurt', pos: 'n.' },
+  移: { pinyin: 'yí', tone: 2, meaningEn: 'move, shift', meaningIt: 'spostare, muovere', pos: 'v.' },
+  意: { pinyin: 'yì', tone: 4, meaningEn: 'meaning, idea', meaningIt: 'significato, idea', pos: 'n.' },
+  力: { pinyin: 'lì', tone: 4, meaningEn: 'power, ability (听力 listening)', meaningIt: 'forza, abilità (听力 ascolto)', pos: 'n.' },
 };
 
 export function lookupChar(ch: string): CharEntry | null {

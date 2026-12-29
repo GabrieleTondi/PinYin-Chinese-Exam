@@ -25,6 +25,10 @@ import {
   EXAM_SEC_6_DIALOGUE_MATCH,
   EXAM_SEC_7_ASK_UNDERLINED,
   EXAM_SEC_8_PICTURE_SENTENCE,
+  LISTENING_PDF_PART1_TF,
+  LISTENING_PDF_PART2_NUM_TONE,
+  LISTENING_PDF_PART3_DIAL_5IMG,
+  LISTENING_PDF_PART4_SENT_Q,
 } from '../data/examSets';
 import { speakDialogue, stopAudio } from '../utils/audio';
 import { validatePinyinAnswer } from '../utils/pinyin';
@@ -51,6 +55,10 @@ type RunnerMode =
   | { kind: 'exam4'; setIdx: number }
   | { kind: 'exam6'; setIdx: number }
   | { kind: 'exam8' }
+  | { kind: 'listen1' }
+  | { kind: 'listen2' }
+  | { kind: 'listen3'; setIdx: number }
+  | { kind: 'listen4' }
   | { kind: 'course'; exercise: Exercise };
 
 export const ExercisesView: React.FC<ExercisesViewProps> = ({
@@ -272,6 +280,106 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                     <span className="font-mono-ui text-[11px] uppercase text-[var(--ink-muted)]">
                       {c.area === 'Listening' && <Headphones className="mr-1 inline h-3 w-3" />}
                       {c.area}
+                    </span>
+                  </div>
+                  {c.badge && (
+                    <span className="font-mono-ui rounded-md bg-[var(--status-known-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-known)]">
+                      {c.badge}
+                    </span>
+                  )}
+                </div>
+                <div className="space-y-0.5">
+                  <div className="text-sm font-semibold leading-snug">{c.titleEn}</div>
+                  <div className="text-xs text-[var(--ink-muted)] leading-snug">{c.titleIt}</div>
+                </div>
+                <div className="flex w-full items-center justify-between border-t border-[var(--border)] pt-2.5 text-xs">
+                  <span className="font-mono-ui tabular-nums text-[var(--ink-muted)]">{c.meta}</span>
+                  <span className="font-semibold text-[var(--accent)]">
+                    {c.badge ? s.exercises.retry : s.exercises.start} →
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Section 1B: Professor's Listening Packet (听力.pdf Part 1–4) */}
+        <section className="space-y-4">
+          <div className="flex flex-col gap-1">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+              {uiLang === 'it'
+                ? 'Esercitazione Listening (听力.pdf · Part 1–4)'
+                : 'Listening Practice Packet (听力.pdf · Part 1–4)'}
+            </h2>
+            <p className="text-sm text-[var(--ink-muted)] max-w-2xl">
+              {uiLang === 'it'
+                ? 'Tutte le 4 tipologie del PDF della professoressa: Vero/Falso su immagine, numeri e toni (es. 44/14/40, zhì/zhí/zhī), abbinamento 5 dialoghi e frasi con opzione 不知道.'
+                : 'All 4 formats from the professor’s listening PDF: picture True/False, numbers & tone triplets, 5-dialogue matching, and sentence Q&A including 不知道.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {([
+              {
+                id: 'listen-pdf-1',
+                num: '听1',
+                titleEn: 'Part 1 · Picture + Audio → √ / ×',
+                titleIt: 'Part 1 · Immagine + Audio → Vero o Falso',
+                meta: `${LISTENING_PDF_PART1_TF.length} items`,
+                badge: completedExercises['listen-pdf-1']
+                  ? `${completedExercises['listen-pdf-1'].score}/${completedExercises['listen-pdf-1'].total}`
+                  : null,
+                onClick: () => launch({ kind: 'listen1' }),
+              },
+              {
+                id: 'listen-pdf-2',
+                num: '听2',
+                titleEn: 'Part 2 · Numbers & Tone Triplets',
+                titleIt: 'Part 2 · Numeri (44/14/40) e Toni (zhì/zhí/zhī)',
+                meta: `${LISTENING_PDF_PART2_NUM_TONE.length} items`,
+                badge: completedExercises['listen-pdf-2']
+                  ? `${completedExercises['listen-pdf-2'].score}/${completedExercises['listen-pdf-2'].total}`
+                  : null,
+                onClick: () => launch({ kind: 'listen2' }),
+              },
+              {
+                id: 'listen-pdf-3',
+                num: '听3',
+                titleEn: 'Part 3 · 5 Dialogues (M/F) → 5 Pictures',
+                titleIt: 'Part 3 · 5 dialoghi (女/男) → 5 immagini',
+                meta: `${LISTENING_PDF_PART3_DIAL_5IMG.reduce((acc, sItem) => acc + sItem.items.length, 0)} items · ${LISTENING_PDF_PART3_DIAL_5IMG.length} set`,
+                badge: (() => {
+                  const doneSets = countCompletedSets('listen-pdf-3', LISTENING_PDF_PART3_DIAL_5IMG.length);
+                  return doneSets > 0 ? `${doneSets}/${LISTENING_PDF_PART3_DIAL_5IMG.length} set` : null;
+                })(),
+                onClick: () => launch({ kind: 'listen3', setIdx: 0 }),
+              },
+              {
+                id: 'listen-pdf-4',
+                num: '听4',
+                titleEn: 'Part 4 · Sentence + Q → A / B / C (不知道)',
+                titleIt: 'Part 4 · Frase + domanda (incl. 不知道)',
+                meta: `${LISTENING_PDF_PART4_SENT_Q.length} items`,
+                badge: completedExercises['listen-pdf-4']
+                  ? `${completedExercises['listen-pdf-4'].score}/${completedExercises['listen-pdf-4'].total}`
+                  : null,
+                onClick: () => launch({ kind: 'listen4' }),
+              },
+            ]).map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={c.onClick}
+                className="surface-card card-interactive flex flex-col items-start justify-between gap-3 p-4 text-left cursor-pointer"
+              >
+                <div className="flex w-full items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-hanzi flex h-8 min-w-[2.25rem] items-center justify-center rounded-lg bg-[var(--accent)] px-1.5 text-xs font-bold text-[var(--accent-ink)]">
+                      {c.num}
+                    </span>
+                    <span className="font-mono-ui text-[11px] uppercase text-[var(--ink-muted)]">
+                      <Headphones className="mr-1 inline h-3 w-3" />
+                      Listening
                     </span>
                   </div>
                   {c.badge && (
@@ -981,6 +1089,443 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
         </div>
       </div>,
       'exam-sec-8',
+    );
+  }
+
+  // LISTENING PDF PART 1: Picture + Audio -> True (√) / False (×)
+  if (runner.kind === 'listen1') {
+    const items = LISTENING_PDF_PART1_TF;
+    const item = items[idx];
+    const handleTf = (choice: boolean) => {
+      if (checked) return;
+      setSelectedOption(choice ? 'T' : 'F');
+      setChecked(true);
+      const ok = choice === item.isMatch;
+      setIsCorrect(ok);
+      if (ok) setScore((sc) => sc + 1);
+      else onLogError(item.id, item.audioPinyin);
+    };
+
+    return renderRunnerShell(
+      '听力.pdf Part 1 · Picture + Audio (√ / ×)',
+      items.length,
+      idx,
+      <div className="space-y-5">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div className="w-56 aspect-[4/3] shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-white p-2">
+            <img src={item.image} alt={item.imageAltEn} className="h-full w-full object-contain" />
+          </div>
+          <div className="flex flex-col items-center sm:items-start gap-3 text-center sm:text-left">
+            <p className="text-sm text-[var(--ink-muted)] max-w-xs">
+              {uiLang === 'it'
+                ? 'Ascolta e indica se la parola o frase corrisponde all’immagine.'
+                : 'Listen and decide whether the word/sentence matches the picture.'}
+            </p>
+            <AudioButton text={item.audioZh} settings={audioSettings} uiLang={uiLang} />
+            {checked && (
+              <div className="space-y-1 pt-1">
+                <div className="text-lg font-bold">
+                  <TonePinyin pinyin={item.audioPinyin} colorTones={toggles.colorTones} />
+                </div>
+                <InteractiveSentence zh={item.audioZh} pinyin={item.audioPinyin} toggles={toggles} audioSettings={audioSettings} uiLang={uiLang} size="sm" />
+                <div className="text-xs text-[var(--ink-muted)]">{item.meaningEn} · {item.meaningIt}</div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            disabled={checked}
+            onClick={() => handleTf(true)}
+            className={`pressable flex min-h-[68px] flex-col items-center justify-center rounded-xl border px-4 py-3 text-center font-semibold cursor-pointer ${
+              checked
+                ? item.isMatch
+                  ? 'border-[var(--status-known)] bg-[var(--status-known-bg)] text-[var(--status-known)] ring-2 ring-[var(--status-known)]/35'
+                  : selectedOption === 'T'
+                  ? 'border-[var(--status-forget)] bg-[var(--status-forget-bg)] text-[var(--status-forget)]'
+                  : 'border-[var(--border)] opacity-50'
+                : 'border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:border-[var(--status-known)] hover:bg-[var(--status-known-bg)]/35'
+            }`}
+          >
+            <span className="text-2xl leading-none">√</span>
+            <span className="text-xs mt-1">{uiLang === 'it' ? 'Vero (corrisponde)' : 'True (matches)'}</span>
+          </button>
+          <button
+            type="button"
+            disabled={checked}
+            onClick={() => handleTf(false)}
+            className={`pressable flex min-h-[68px] flex-col items-center justify-center rounded-xl border px-4 py-3 text-center font-semibold cursor-pointer ${
+              checked
+                ? !item.isMatch
+                  ? 'border-[var(--status-known)] bg-[var(--status-known-bg)] text-[var(--status-known)] ring-2 ring-[var(--status-known)]/35'
+                  : selectedOption === 'F'
+                  ? 'border-[var(--status-forget)] bg-[var(--status-forget-bg)] text-[var(--status-forget)]'
+                  : 'border-[var(--border)] opacity-50'
+                : 'border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:border-[var(--status-forget)] hover:bg-[var(--status-forget-bg)]/35'
+            }`}
+          >
+            <span className="text-2xl leading-none">×</span>
+            <span className="text-xs mt-1">{uiLang === 'it' ? 'Falso (non corrisponde)' : 'False (does not match)'}</span>
+          </button>
+        </div>
+
+        {checked && (
+          <div className="flex items-center justify-between gap-3">
+            <span className={`text-sm font-semibold ${isCorrect ? 'text-[var(--status-known)]' : 'text-[var(--status-forget)]'}`}>
+              {isCorrect ? s.exercises.correct : s.exercises.wrong}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                if (idx + 1 >= items.length) finishRun('listen-pdf-1', score, items.length);
+                else {
+                  setIdx((i) => i + 1);
+                  resetItemState();
+                }
+              }}
+              className="btn-primary px-6 text-sm"
+            >
+              {idx + 1 >= items.length ? s.exercises.finish : s.exercises.next} →
+            </button>
+          </div>
+        )}
+      </div>,
+      'listen-pdf-1',
+    );
+  }
+
+  // LISTENING PDF PART 2: Numbers (44/14/40) & Pure Tone Triplets (zhì/zhí/zhī)
+  if (runner.kind === 'listen2') {
+    const items = LISTENING_PDF_PART2_NUM_TONE;
+    const item = items[idx];
+    const handlePick = (key: string, correct: boolean) => {
+      if (checked) return;
+      setSelectedOption(key);
+      setChecked(true);
+      setIsCorrect(correct);
+      if (correct) setScore((sc) => sc + 1);
+      else onLogError(item.id, item.audioPinyin);
+    };
+
+    return renderRunnerShell(
+      `听力.pdf Part 2 · ${item.kind === 'number' ? 'Numbers' : 'Tone Triplets'}`,
+      items.length,
+      idx,
+      <div className="space-y-5">
+        <div className="flex flex-col items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 text-center">
+          <span className="font-mono-ui rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-0.5 text-[11px] uppercase text-[var(--ink-muted)]">
+            {item.kind === 'number' ? (uiLang === 'it' ? 'Numeri' : 'Numbers') : (uiLang === 'it' ? 'Toni' : 'Tones')}
+          </span>
+          <p className="text-sm text-[var(--ink-muted)]">{uiLang === 'it' ? item.hintIt : item.hintEn}</p>
+          <AudioButton text={item.audioZh} settings={audioSettings} uiLang={uiLang} />
+          {checked && (
+            <div className="space-y-1 pt-1">
+              <div className="text-xl font-bold">
+                <TonePinyin pinyin={item.audioPinyin} colorTones={toggles.colorTones} />
+              </div>
+              {toggles.showHanzi && <span className="font-hanzi text-base text-[var(--ink-muted)]">{item.audioZh}</span>}
+            </div>
+          )}
+        </div>
+
+        <div className="grid grid-cols-3 gap-3">
+          {item.options.map((opt) => {
+            const chosen = selectedOption === opt.key;
+            const ring = checked
+              ? opt.correct
+                ? 'border-[var(--status-known)] bg-[var(--status-known-bg)] ring-2 ring-[var(--status-known)]/35'
+                : chosen
+                ? 'border-[var(--status-forget)] bg-[var(--status-forget-bg)]'
+                : 'border-[var(--border)] opacity-50'
+              : 'border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:border-[var(--accent)]';
+            return (
+              <button
+                key={opt.key}
+                type="button"
+                disabled={checked}
+                onClick={() => handlePick(opt.key, opt.correct)}
+                className={`pressable flex min-h-[104px] flex-col items-center justify-center gap-1 rounded-xl border p-4 cursor-pointer ${ring}`}
+              >
+                <span className="font-mono-ui text-xs text-[var(--ink-muted)]">{opt.key}</span>
+                <span className={`${item.kind === 'number' ? 'font-mono-ui tabular-nums text-4xl' : 'text-3xl'} font-bold`}>
+                  {item.kind === 'tone' ? (
+                    <TonePinyin pinyin={opt.display} colorTones={toggles.colorTones && checked} />
+                  ) : (
+                    opt.display
+                  )}
+                </span>
+                {checked && opt.sub && <span className="text-[11px] text-[var(--ink-muted)]">{opt.sub}</span>}
+              </button>
+            );
+          })}
+        </div>
+
+        {checked && (
+          <div className="flex items-center justify-between gap-3">
+            <span className={`text-sm font-semibold ${isCorrect ? 'text-[var(--status-known)]' : 'text-[var(--status-forget)]'}`}>
+              {isCorrect ? s.exercises.correct : s.exercises.wrong}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                if (idx + 1 >= items.length) finishRun('listen-pdf-2', score, items.length);
+                else {
+                  setIdx((i) => i + 1);
+                  resetItemState();
+                }
+              }}
+              className="btn-primary px-6 text-sm"
+            >
+              {idx + 1 >= items.length ? s.exercises.finish : s.exercises.next} →
+            </button>
+          </div>
+        )}
+      </div>,
+      'listen-pdf-2',
+    );
+  }
+
+  // LISTENING PDF PART 3: 5 Short Dialogues (女/男) -> 5 Pictures A–E (3 sets)
+  if (runner.kind === 'listen3') {
+    const set = LISTENING_PDF_PART3_DIAL_5IMG[runner.setIdx];
+    const exId = `listen-pdf-3-${runner.setIdx}`;
+    const handleCheckAll = () => {
+      let ok = 0;
+      for (const it of set.items) {
+        if (matchMap[it.id] === it.answerKey) ok++;
+        else onLogError(it.id, it.lines.map((l) => l.pinyin).join(' / '));
+      }
+      setScore(ok);
+      setChecked(true);
+    };
+
+    return renderRunnerShell(
+      `听力.pdf Part 3 · ${set.titleEn}`,
+      set.items.length,
+      checked ? set.items.length : Object.keys(matchMap).length,
+      <div className="space-y-5">
+        {renderSetBar(LISTENING_PDF_PART3_DIAL_5IMG.length, runner.setIdx, 'listen-pdf-3', (i) =>
+          launch({ kind: 'listen3', setIdx: i }),
+        )}
+
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          {set.pictures.map((pic) => (
+            <div key={pic.key} className="rounded-xl border border-[var(--border)] bg-white p-1.5 text-center">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-lg">
+                <img src={pic.image} alt={pic.altEn} className="h-full w-full object-contain" />
+              </div>
+              <div className="mt-1 font-mono-ui text-xs font-bold text-[#141413]">{pic.key}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="space-y-2.5">
+          {set.items.map((it, i) => {
+            const val = matchMap[it.id] ?? '';
+            const ok = checked && val === it.answerKey;
+            const bad = checked && val !== it.answerKey;
+            const isPlayingThis = playingLine === i;
+            return (
+              <div
+                key={it.id}
+                className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border p-3.5 ${
+                  ok
+                    ? 'border-[var(--status-known)] bg-[var(--status-known-bg)]/40'
+                    : bad
+                    ? 'border-[var(--status-forget)] bg-[var(--status-forget-bg)]/40'
+                    : 'border-[var(--border)] bg-[var(--surface)]'
+                }`}
+              >
+                <div className="flex items-start gap-3 min-w-0">
+                  <span className="font-mono-ui text-xs font-semibold text-[var(--ink-muted)] mt-2">{i + 1}.</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPlayingLine(i);
+                      speakDialogue(
+                        it.lines.map((l) => ({ text: l.zh, gender: l.gender })),
+                        audioSettings,
+                        () => {},
+                        () => setPlayingLine(-1),
+                      );
+                    }}
+                    className="btn-secondary inline-flex h-9 shrink-0 items-center gap-1.5 px-3 text-xs"
+                  >
+                    {isPlayingThis ? <Volume2 className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                    {isPlayingThis ? s.audio.playing : (uiLang === 'it' ? 'Dialogo (女/男)' : 'Dialogue (M/F)')}
+                  </button>
+                  {checked && (
+                    <div className="min-w-0 space-y-0.5 text-xs">
+                      {it.lines.map((l, lIdx) => (
+                        <div key={lIdx}>
+                          <span className="font-hanzi font-semibold mr-1">{l.speaker}:</span>
+                          <TonePinyin pinyin={l.pinyin} colorTones={toggles.colorTones} />
+                          <span className="text-[var(--ink-muted)] ml-1.5">({uiLang === 'it' ? l.it : l.en})</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {['A', 'B', 'C', 'D', 'E'].map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      disabled={checked}
+                      onClick={() => setMatchMap((m) => ({ ...m, [it.id]: k }))}
+                      className={`h-9 w-9 rounded-lg border font-mono-ui text-xs font-semibold cursor-pointer ${
+                        val === k
+                          ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                          : 'border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--border-strong)]'
+                      }`}
+                    >
+                      {k}
+                    </button>
+                  ))}
+                  {checked && bad && (
+                    <span className="font-mono-ui text-xs font-bold text-[var(--status-known)] ml-1">→ {it.answerKey}</span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex justify-end gap-2">
+          {!checked ? (
+            <button type="button" onClick={handleCheckAll} className="btn-primary px-6 text-sm">
+              {s.exercises.check}
+            </button>
+          ) : (
+            <button type="button" onClick={() => finishRun(exId, score, set.items.length)} className="btn-primary px-6 text-sm">
+              {s.exercises.finish} →
+            </button>
+          )}
+        </div>
+      </div>,
+      exId,
+    );
+  }
+
+  // LISTENING PDF PART 4: Single sentence + Question -> A / B / C (incl. 不知道)
+  if (runner.kind === 'listen4') {
+    const items = LISTENING_PDF_PART4_SENT_Q;
+    const item = items[idx];
+    const playSentAndQ = () => {
+      const qGender = item.speakerGender === 'female' ? 'male' : 'female';
+      speakDialogue(
+        [
+          { text: item.sentenceZh, gender: item.speakerGender },
+          { text: item.questionZh, gender: qGender },
+        ],
+        audioSettings,
+        (lIdx) => setPlayingLine(lIdx),
+        () => setPlayingLine(-1),
+      );
+    };
+    const handlePick = (key: string, correct: boolean) => {
+      if (checked) return;
+      setSelectedOption(key);
+      setChecked(true);
+      setIsCorrect(correct);
+      if (correct) setScore((sc) => sc + 1);
+      else onLogError(item.id, item.questionPinyin);
+    };
+
+    return renderRunnerShell(
+      '听力.pdf Part 4 · Listen to Sentence & Question',
+      items.length,
+      idx,
+      <div className="space-y-5">
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 text-center space-y-3">
+          <p className="text-sm text-[var(--ink-muted)]">
+            {uiLang === 'it'
+              ? 'Ascolta la frase e la domanda. Attenzione: se l’informazione non è detta, scegli 不知道!'
+              : 'Listen to the sentence and question. If not stated, pick 不知道 (don’t know)!'}
+          </p>
+          <button
+            type="button"
+            onClick={playSentAndQ}
+            className="btn-primary inline-flex items-center gap-2 px-5 text-sm"
+          >
+            {playingLine >= 0 ? <Volume2 className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+            {playingLine >= 0 ? s.audio.playing : (uiLang === 'it' ? 'Ascolta frase + domanda' : 'Play sentence + question')}
+          </button>
+
+          {checked && (
+            <div className="mt-3 space-y-2 border-t border-[var(--border)] pt-3 text-left">
+              <div className="text-sm">
+                <span className="font-mono-ui text-xs text-[var(--ink-muted)] mr-2">S:</span>
+                <span className="font-semibold">
+                  <TonePinyin pinyin={item.sentencePinyin} colorTones={toggles.colorTones} />
+                </span>
+                <span className="text-xs text-[var(--ink-muted)] ml-2">({uiLang === 'it' ? item.sentenceIt : item.sentenceEn})</span>
+              </div>
+              <div className="text-sm font-bold">
+                <span className="font-mono-ui text-xs text-[var(--ink-muted)] mr-2">Q:</span>
+                <TonePinyin pinyin={item.questionPinyin} colorTones={toggles.colorTones} />
+                <span className="font-normal text-xs text-[var(--ink-muted)] ml-2">({uiLang === 'it' ? item.questionIt : item.questionEn})</span>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          {item.options.map((opt) => {
+            const chosen = selectedOption === opt.key;
+            const cls = checked
+              ? opt.correct
+                ? 'border-[var(--status-known)] bg-[var(--status-known-bg)]'
+                : chosen
+                ? 'border-[var(--status-forget)] bg-[var(--status-forget-bg)]'
+                : 'opacity-55 border-[var(--border)]'
+              : 'border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--border-strong)]';
+            return (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => handlePick(opt.key, opt.correct)}
+                className={`flex flex-col items-start gap-1 rounded-xl border p-4 text-left cursor-pointer ${cls}`}
+              >
+                <span className="font-mono-ui text-xs text-[var(--ink-muted)]">{opt.key}</span>
+                <span className="text-lg font-bold">
+                  <TonePinyin pinyin={opt.pinyin} colorTones={toggles.colorTones} />
+                </span>
+                {toggles.showHanzi && <span className="font-hanzi text-sm text-[var(--ink-muted)]">{opt.zh}</span>}
+                {(checked || opt.zh === '不知道') && (
+                  <span className="text-xs text-[var(--ink-muted)]">
+                    {opt.zh === '不知道' ? "(don't know / non si sa)" : `${opt.en} · ${opt.it}`}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {checked && (
+          <div className="flex items-center justify-between gap-3">
+            <span className={`text-sm font-semibold ${isCorrect ? 'text-[var(--status-known)]' : 'text-[var(--status-forget)]'}`}>
+              {isCorrect ? s.exercises.correct : s.exercises.wrong}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                if (idx + 1 >= items.length) finishRun('listen-pdf-4', score, items.length);
+                else {
+                  setIdx((i) => i + 1);
+                  resetItemState();
+                }
+              }}
+              className="btn-primary px-6 text-sm"
+            >
+              {idx + 1 >= items.length ? s.exercises.finish : s.exercises.next} →
+            </button>
+          </div>
+        )}
+      </div>,
+      'listen-pdf-4',
     );
   }
 

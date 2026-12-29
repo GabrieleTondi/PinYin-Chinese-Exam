@@ -65,7 +65,7 @@ I progressi SRS/Ebbinghaus, l'ultimo mazzo selezionato, le flashcard personalizz
 ## Struttura del progetto
 
 - `src/data/lessons/unit-00-phonetics.json` e `lesson-01.json` … `lesson-14.json`: un file JSON modulare per ogni lezione.
-- `src/data/examSets.ts`: **186 item d'esame** (171 sulle 8 sezioni ufficiali `一`–`八` con multi-set + 15 drill *3 parole nella frase*).
+- `src/data/examSets.ts`: **256 item** (171 sulle 8 sezioni ufficiali `一`–`八` con multi-set + **70 item** da `esercizi/听力.pdf` Part 1–4 + 15 drill *3 parole nella frase*).
 - `docs/exam-items-blueprint.md`: blueprint completo in Markdown con tutti i testi, pinyin, toni, distrattori e soluzioni dei 186 item.
 - `public/photo/textbook/`: 42 illustrazioni ritagliate dalle Lezioni 7–14 di *New Concept Chinese 1*.
 - `public/photo/slides/`: 27 slide uniche di riferimento della professoressa.
@@ -86,4 +86,5 @@ I progressi SRS/Ebbinghaus, l'ultimo mazzo selezionato, le flashcard personalizz
   - Categoria **`Tutte le card`** per ripassare l'intero programma oltre a campi semantici, lezioni e mazzi rapidi.
   - Gesture **swipe 1:1**, **Annulla `[Z]`**, scorciatoie (`Spazio`, `1–4`, `R`) e creazione di card/categorie personalizzate (`ni3 → nǐ`, `lv4 → lǜ`).
 - **Tutte le 8 sezioni ufficiali d'esame (`一`–`八`)** espandibili multi-set (`24 + 25 + 20 + 22 + 20 + 20 + 20 + 20` item) più esercizi di libro e workbook.
+- **Esercitazione Listening (`听力.pdf` · Part 1–4)**: +70 item dedicati con Vero/Falso su immagine (`听1`), numeri (`44/14/40`) e toni puri (`zhì/zhí/zhī`) (`听2`), abbinamento 5 dialoghi `女/男` (`听3`, 3 set) e frasi con domanda e opzione trappola `不知道` (`听4`).
 - **Palestra Toni & Fonetica**: discriminazione tono/posizione accento, riconoscimento **3 parole nella frase** (15 frasi), matrice toni 4×5 e tabelle Slide 1–8.
