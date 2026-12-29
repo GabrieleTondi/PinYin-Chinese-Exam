@@ -21,6 +21,7 @@ export const GrammarView: React.FC<GrammarViewProps> = ({
   uiLang,
 }) => {
   const s = getStrings(uiLang);
+  const showPy = toggles.showPinyin || !toggles.showHanzi;
   const [lessonFilter, setLessonFilter] = useState<number | 'all'>('all');
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [playingLine, setPlayingLine] = useState(-1);
@@ -95,7 +96,7 @@ export const GrammarView: React.FC<GrammarViewProps> = ({
                 <h2 className="text-lg font-bold tracking-tight">
                   {uiLang === 'it' ? l.titleIt : l.titleEn}
                 </h2>
-                <span className="text-xs text-[var(--ink-muted)]">{l.titlePinyin}</span>
+                {toggles.showPinyin && <span className="text-xs text-[var(--ink-muted)]">{l.titlePinyin}</span>}
               </div>
 
               <div className="p-5 space-y-5">
@@ -139,11 +140,13 @@ export const GrammarView: React.FC<GrammarViewProps> = ({
                           ].map((step) => (
                             <div key={step.lvl} className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2 text-center">
                               <div className="font-mono-ui text-[10px] text-[var(--ink-muted)]">{step.lvl}</div>
-                              <div className="text-xs font-bold mt-0.5">
-                                <TonePinyin pinyin={step.py} colorTones={toggles.colorTones} />
-                              </div>
+                              {showPy && (
+                                <div className="text-xs font-bold mt-0.5">
+                                  <TonePinyin pinyin={step.py} colorTones={toggles.colorTones} />
+                                </div>
+                              )}
                               {toggles.showHanzi && <div className="font-hanzi text-xs text-[var(--ink-muted)]">{step.zh}</div>}
-                              <div className="text-[11px] text-[var(--ink-muted)]">{step.en}</div>
+                              {toggles.showTranslation && <div className="text-[11px] text-[var(--ink-muted)]">{step.en}</div>}
                             </div>
                           ))}
                         </div>
@@ -166,10 +169,14 @@ export const GrammarView: React.FC<GrammarViewProps> = ({
                               uiLang={uiLang}
                               size="sm"
                             />
-                            <div className="text-sm font-medium">
-                              <TonePinyin pinyin={ex.pinyin} colorTones={toggles.colorTones} />
-                            </div>
-                            <div className="text-xs text-[var(--ink-muted)]">{ex.en} · {ex.it}</div>
+                            {toggles.showPinyin && (
+                              <div className="text-sm font-medium">
+                                <TonePinyin pinyin={ex.pinyin} colorTones={toggles.colorTones} />
+                              </div>
+                            )}
+                            {toggles.showTranslation && (
+                              <div className="text-xs text-[var(--ink-muted)]">{ex.en} · {ex.it}</div>
+                            )}
                           </div>
                           <AudioButton text={ex.zh} settings={audioSettings} uiLang={uiLang} compact />
                         </div>

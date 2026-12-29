@@ -70,6 +70,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
   onLogError,
 }) => {
   const s = getStrings(uiLang);
+  const showPy = toggles.showPinyin || !toggles.showHanzi;
   const [runner, setRunner] = useState<RunnerMode>({ kind: 'hub' });
   const [lessonFilter, setLessonFilter] = useState<number | 'all'>('all');
   const [showRule, setShowRule] = useState(false);
@@ -599,9 +600,11 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
           <AudioButton text={item.audioZh} settings={audioSettings} uiLang={uiLang} />
           {checked && (
             <div className="mt-1 text-center space-y-1">
-              <div className="text-xl font-bold">
-                <TonePinyin pinyin={item.audioPinyin} colorTones={toggles.colorTones} />
-              </div>
+              {showPy && (
+                <div className="text-xl font-bold">
+                  <TonePinyin pinyin={item.audioPinyin} colorTones={toggles.colorTones} />
+                </div>
+              )}
               <InteractiveSentence zh={item.audioZh} pinyin={item.audioPinyin} toggles={toggles} audioSettings={audioSettings} uiLang={uiLang} size="sm" />
             </div>
           )}
@@ -629,7 +632,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                 </div>
                 <span className="font-mono-ui text-xs text-[var(--ink-muted)]">
                   {String.fromCharCode(65 + oIdx)}
-                  {checked ? ` · ${opt.labelEn}` : ''}
+                  {checked && toggles.showTranslation ? ` · ${opt.labelEn}` : ''}
                 </span>
               </button>
             );
@@ -747,10 +750,14 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                   <AudioButton text={it.audioZh} settings={audioSettings} uiLang={uiLang} compact />
                   {checked && (
                     <div className="min-w-0">
-                      <div className="text-sm font-semibold">
-                        <TonePinyin pinyin={it.audioPinyin} colorTones={toggles.colorTones} />
-                      </div>
-                      <div className="text-xs text-[var(--ink-muted)]">{it.meaningEn} · {it.meaningIt}</div>
+                      {showPy && (
+                        <div className="text-sm font-semibold">
+                          <TonePinyin pinyin={it.audioPinyin} colorTones={toggles.colorTones} />
+                        </div>
+                      )}
+                      {toggles.showTranslation && (
+                        <div className="text-xs text-[var(--ink-muted)]">{it.meaningEn} · {it.meaningIt}</div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -842,15 +849,22 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
               {item.lines.map((l, i) => (
                 <div key={i} className="text-sm">
                   <span className="font-mono-ui text-xs font-semibold text-[var(--ink-muted)] mr-2">{l.speaker}:</span>
-                  <span className="font-semibold">
-                    <TonePinyin pinyin={l.pinyin} colorTones={toggles.colorTones} />
-                  </span>
-                  <span className="text-xs text-[var(--ink-muted)] ml-2">({l.en})</span>
+                  {showPy && (
+                    <span className="font-semibold">
+                      <TonePinyin pinyin={l.pinyin} colorTones={toggles.colorTones} />
+                    </span>
+                  )}
+                  {toggles.showTranslation && (
+                    <span className="text-xs text-[var(--ink-muted)] ml-2">({l.en})</span>
+                  )}
                 </div>
               ))}
               <div className="pt-1 text-sm font-bold">
-                Q: <TonePinyin pinyin={item.questionPinyin} colorTones={toggles.colorTones} />
-                <span className="font-normal text-xs text-[var(--ink-muted)] ml-2">({item.questionEn} · {item.questionIt})</span>
+                Q:{' '}
+                {showPy && <TonePinyin pinyin={item.questionPinyin} colorTones={toggles.colorTones} />}
+                {toggles.showTranslation && (
+                  <span className="font-normal text-xs text-[var(--ink-muted)] ml-2">({item.questionEn} · {item.questionIt})</span>
+                )}
               </div>
             </div>
           )}
@@ -874,11 +888,15 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                 className={`flex flex-col items-start gap-1 rounded-xl border p-4 text-left cursor-pointer ${cls}`}
               >
                 <span className="font-mono-ui text-xs text-[var(--ink-muted)]">{opt.key}</span>
-                <span className="text-lg font-bold">
-                  <TonePinyin pinyin={opt.pinyin} colorTones={toggles.colorTones} />
-                </span>
+                {showPy && (
+                  <span className="text-lg font-bold">
+                    <TonePinyin pinyin={opt.pinyin} colorTones={toggles.colorTones} />
+                  </span>
+                )}
                 {toggles.showHanzi && <span className="font-hanzi text-sm text-[var(--ink-muted)]">{opt.zh}</span>}
-                {checked && <span className="text-xs text-[var(--ink-muted)]">{opt.en} · {opt.it}</span>}
+                {checked && toggles.showTranslation && (
+                  <span className="text-xs text-[var(--ink-muted)]">{opt.en} · {opt.it}</span>
+                )}
               </button>
             );
           })}
@@ -954,10 +972,10 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                   <div>
                     <div className="text-sm font-semibold">
                       <span className="font-mono-ui mr-1.5">{q.key}.</span>
-                      <TonePinyin pinyin={q.pinyin} colorTones={toggles.colorTones} />
+                      {showPy && <TonePinyin pinyin={q.pinyin} colorTones={toggles.colorTones} />}
                     </div>
                     {toggles.showHanzi && <div className="font-hanzi text-xs text-[var(--ink-muted)] mt-0.5">{q.zh}</div>}
-                    <div className="text-[11px] text-[var(--ink-muted)]">{q.en}</div>
+                    {toggles.showTranslation && <div className="text-[11px] text-[var(--ink-muted)]">{q.en}</div>}
                   </div>
                   <span className="font-mono-ui shrink-0 rounded-md border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-2 py-0.5 text-xs font-semibold">
                     {assigned || '—'}
@@ -983,10 +1001,10 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
               >
                 <div className="text-sm font-semibold">
                   <span className="font-mono-ui mr-1.5">{a.key}.</span>
-                  <TonePinyin pinyin={a.pinyin} colorTones={toggles.colorTones} />
+                  {showPy && <TonePinyin pinyin={a.pinyin} colorTones={toggles.colorTones} />}
                 </div>
                 {toggles.showHanzi && <div className="font-hanzi text-xs text-[var(--ink-muted)] mt-0.5">{a.zh}</div>}
-                <div className="text-[11px] text-[var(--ink-muted)]">{a.en}</div>
+                {toggles.showTranslation && <div className="text-[11px] text-[var(--ink-muted)]">{a.en}</div>}
               </button>
             ))}
           </div>
@@ -1039,7 +1057,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
             <div className="flex flex-wrap gap-2">
               {item.requiredWords.map((w, i) => (
                 <span key={i} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-sm font-semibold">
-                  <TonePinyin pinyin={w.pinyin} colorTones={toggles.colorTones} />
+                  {showPy && <TonePinyin pinyin={w.pinyin} colorTones={toggles.colorTones} />}
                   {toggles.showHanzi && <span className="font-hanzi text-xs text-[var(--ink-muted)]">{w.zh}</span>}
                 </span>
               ))}
@@ -1057,11 +1075,15 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
             </div>
             {feedbackNote && <div className="text-xs font-medium">{feedbackNote}</div>}
             <div className="border-t border-[var(--border)] pt-2 space-y-1">
-              <div className="text-base font-bold">
-                <TonePinyin pinyin={item.displayAnswerPinyin} colorTones={toggles.colorTones} />
-              </div>
+              {showPy && (
+                <div className="text-base font-bold">
+                  <TonePinyin pinyin={item.displayAnswerPinyin} colorTones={toggles.colorTones} />
+                </div>
+              )}
               <InteractiveSentence zh={item.displayAnswerZh} pinyin={item.displayAnswerPinyin} toggles={toggles} audioSettings={audioSettings} uiLang={uiLang} size="sm" />
-              <div className="text-xs text-[var(--ink-muted)]">{item.displayAnswerEn} · {item.displayAnswerIt}</div>
+              {toggles.showTranslation && (
+                <div className="text-xs text-[var(--ink-muted)]">{item.displayAnswerEn} · {item.displayAnswerIt}</div>
+              )}
             </div>
           </div>
         )}
@@ -1124,11 +1146,15 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
             <AudioButton text={item.audioZh} settings={audioSettings} uiLang={uiLang} />
             {checked && (
               <div className="space-y-1 pt-1">
-                <div className="text-lg font-bold">
-                  <TonePinyin pinyin={item.audioPinyin} colorTones={toggles.colorTones} />
-                </div>
+                {showPy && (
+                  <div className="text-lg font-bold">
+                    <TonePinyin pinyin={item.audioPinyin} colorTones={toggles.colorTones} />
+                  </div>
+                )}
                 <InteractiveSentence zh={item.audioZh} pinyin={item.audioPinyin} toggles={toggles} audioSettings={audioSettings} uiLang={uiLang} size="sm" />
-                <div className="text-xs text-[var(--ink-muted)]">{item.meaningEn} · {item.meaningIt}</div>
+                {toggles.showTranslation && (
+                  <div className="text-xs text-[var(--ink-muted)]">{item.meaningEn} · {item.meaningIt}</div>
+                )}
               </div>
             )}
           </div>
@@ -1361,8 +1387,10 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                       {it.lines.map((l, lIdx) => (
                         <div key={lIdx}>
                           <span className="font-hanzi font-semibold mr-1">{l.speaker}:</span>
-                          <TonePinyin pinyin={l.pinyin} colorTones={toggles.colorTones} />
-                          <span className="text-[var(--ink-muted)] ml-1.5">({uiLang === 'it' ? l.it : l.en})</span>
+                          {showPy && <TonePinyin pinyin={l.pinyin} colorTones={toggles.colorTones} />}
+                          {toggles.showTranslation && (
+                            <span className="text-[var(--ink-muted)] ml-1.5">({uiLang === 'it' ? l.it : l.en})</span>
+                          )}
                         </div>
                       ))}
                     </div>
@@ -1458,15 +1486,21 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
             <div className="mt-3 space-y-2 border-t border-[var(--border)] pt-3 text-left">
               <div className="text-sm">
                 <span className="font-mono-ui text-xs text-[var(--ink-muted)] mr-2">S:</span>
-                <span className="font-semibold">
-                  <TonePinyin pinyin={item.sentencePinyin} colorTones={toggles.colorTones} />
-                </span>
-                <span className="text-xs text-[var(--ink-muted)] ml-2">({uiLang === 'it' ? item.sentenceIt : item.sentenceEn})</span>
+                {showPy && (
+                  <span className="font-semibold">
+                    <TonePinyin pinyin={item.sentencePinyin} colorTones={toggles.colorTones} />
+                  </span>
+                )}
+                {toggles.showTranslation && (
+                  <span className="text-xs text-[var(--ink-muted)] ml-2">({uiLang === 'it' ? item.sentenceIt : item.sentenceEn})</span>
+                )}
               </div>
               <div className="text-sm font-bold">
                 <span className="font-mono-ui text-xs text-[var(--ink-muted)] mr-2">Q:</span>
-                <TonePinyin pinyin={item.questionPinyin} colorTones={toggles.colorTones} />
-                <span className="font-normal text-xs text-[var(--ink-muted)] ml-2">({uiLang === 'it' ? item.questionIt : item.questionEn})</span>
+                {showPy && <TonePinyin pinyin={item.questionPinyin} colorTones={toggles.colorTones} />}
+                {toggles.showTranslation && (
+                  <span className="font-normal text-xs text-[var(--ink-muted)] ml-2">({uiLang === 'it' ? item.questionIt : item.questionEn})</span>
+                )}
               </div>
             </div>
           )}
@@ -1490,11 +1524,13 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                 className={`flex flex-col items-start gap-1 rounded-xl border p-4 text-left cursor-pointer ${cls}`}
               >
                 <span className="font-mono-ui text-xs text-[var(--ink-muted)]">{opt.key}</span>
-                <span className="text-lg font-bold">
-                  <TonePinyin pinyin={opt.pinyin} colorTones={toggles.colorTones} />
-                </span>
+                {showPy && (
+                  <span className="text-lg font-bold">
+                    <TonePinyin pinyin={opt.pinyin} colorTones={toggles.colorTones} />
+                  </span>
+                )}
                 {toggles.showHanzi && <span className="font-hanzi text-sm text-[var(--ink-muted)]">{opt.zh}</span>}
-                {(checked || opt.zh === '不知道') && (
+                {toggles.showTranslation && (checked || opt.zh === '不知道') && (
                   <span className="text-xs text-[var(--ink-muted)]">
                     {opt.zh === '不知道' ? "(don't know / non si sa)" : `${opt.en} · ${opt.it}`}
                   </span>
@@ -1569,11 +1605,13 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                 }`}
               >
                 <div className="flex items-baseline gap-2">
-                  <span className="text-base font-bold">
-                    <TonePinyin pinyin={it.pinyin || ''} colorTones={toggles.colorTones} />
-                  </span>
+                  {showPy && (
+                    <span className="text-base font-bold">
+                      <TonePinyin pinyin={it.pinyin || ''} colorTones={toggles.colorTones} />
+                    </span>
+                  )}
                   {toggles.showHanzi && <span className="font-hanzi text-sm text-[var(--ink-muted)]">{it.zh}</span>}
-                  {checked && <span className="text-xs text-[var(--ink-muted)]">({it.promptEn})</span>}
+                  {checked && toggles.showTranslation && <span className="text-xs text-[var(--ink-muted)]">({it.promptEn})</span>}
                 </div>
                 <div className="flex gap-1.5">
                   {ex.categories!.map((cat) => (
@@ -1728,16 +1766,22 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
         renderSetBar(EXAM_SEC_4_FILL_SETS.length, runner.setIdx, 'exam-sec-4', (i) =>
           launch({ kind: 'exam4', setIdx: i }),
         )}
-      <div className="space-y-1">
-        <div className="text-sm font-medium">{item.promptEn}</div>
-        <div className="text-xs text-[var(--ink-muted)]">{item.promptIt}</div>
-      </div>
+      {ex.kind === 'translate_pinyin' || toggles.showTranslation ? (
+        <div className="space-y-1">
+          <div className="text-sm font-medium">{item.promptEn}</div>
+          <div className="text-xs text-[var(--ink-muted)]">{item.promptIt}</div>
+        </div>
+      ) : (
+        <p className="text-xs text-[var(--ink-muted)]">
+          {uiLang === 'it' ? ex.instructionsIt : ex.instructionsEn}
+        </p>
+      )}
 
       {/* fill_blank */}
       {ex.kind === 'fill_blank' && (
         <div className="space-y-4">
           <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-1.5">
-            {toggles.showPinyin && item.pinyin && (
+            {showPy && item.pinyin && (
               <div className="text-xl font-bold">
                 <TonePinyin pinyin={item.pinyin} colorTones={toggles.colorTones} />
               </div>
@@ -1760,7 +1804,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                 }`}
               >
                 <span className="font-mono-ui text-xs opacity-75">{wb.key}.</span>
-                <span>{wb.pinyin}</span>
+                {showPy && <span>{wb.pinyin}</span>}
                 {toggles.showHanzi && <span className="font-hanzi opacity-85">{wb.zh}</span>}
               </button>
             ))}
@@ -1774,7 +1818,8 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <span className="text-[var(--ink-muted)]">{s.exercises.pickSlot}</span>
             <span className="rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] px-3 py-1 font-bold">
-              {item.targetWordPinyin} {toggles.showHanzi && <span className="font-hanzi">{item.targetWord}</span>}
+              {showPy && item.targetWordPinyin}{' '}
+              {toggles.showHanzi && <span className="font-hanzi">{item.targetWord}</span>}
             </span>
           </div>
 
@@ -1783,7 +1828,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
               <React.Fragment key={pIdx}>
                 {part && (
                   <span className="font-medium">
-                    {toggles.showPinyin && item.sentencePartsPinyin?.[pIdx] && (
+                    {showPy && item.sentencePartsPinyin?.[pIdx] && (
                       <span className="mr-1 font-semibold">
                         <TonePinyin pinyin={item.sentencePartsPinyin[pIdx]} colorTones={toggles.colorTones} />
                       </span>
@@ -1830,7 +1875,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                     onClick={() => setPickedOrder((o) => o.filter((x) => x !== tIdx))}
                     className="rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] px-3 py-1.5 text-sm font-semibold cursor-pointer"
                   >
-                    <TonePinyin pinyin={tok.pinyin} colorTones={toggles.colorTones} />
+                    {showPy && <TonePinyin pinyin={tok.pinyin} colorTones={toggles.colorTones} />}
                     {toggles.showHanzi && <span className="font-hanzi ml-1 text-[var(--ink-muted)]">{tok.zh}</span>}
                   </button>
                 );
@@ -1853,7 +1898,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                       : 'border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)]'
                   }`}
                 >
-                  <TonePinyin pinyin={tok.pinyin} colorTones={toggles.colorTones} />
+                  {showPy && <TonePinyin pinyin={tok.pinyin} colorTones={toggles.colorTones} />}
                   {toggles.showHanzi && <span className="font-hanzi ml-1 text-xs text-[var(--ink-muted)]">{tok.zh}</span>}
                 </button>
               );
@@ -1881,7 +1926,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                 underlined={item.underlined}
                 size="md"
               />
-              {toggles.showPinyin && (
+              {showPy && !(item.underlined && !toggles.showHanzi) && (
                 <div className="text-base font-medium">
                   <TonePinyin pinyin={item.pinyin} colorTones={toggles.colorTones} />
                 </div>
@@ -1904,15 +1949,20 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
             <div className="border-t border-[var(--border)] pt-2 text-sm">
               {item.blankAnswer && (
                 <div className="font-semibold">
-                  Answer: {item.blankAnswer} · {ex.wordBank?.find((w) => w.key === item.blankAnswer)?.pinyin}{' '}
-                  <span className="font-hanzi">{ex.wordBank?.find((w) => w.key === item.blankAnswer)?.zh}</span>
+                  Answer: {item.blankAnswer} ·{' '}
+                  {showPy && ex.wordBank?.find((w) => w.key === item.blankAnswer)?.pinyin}{' '}
+                  {toggles.showHanzi && (
+                    <span className="font-hanzi">{ex.wordBank?.find((w) => w.key === item.blankAnswer)?.zh}</span>
+                  )}
                 </div>
               )}
               {item.displayAnswerPinyin && (
                 <div className="space-y-1">
-                  <div className="font-bold">
-                    <TonePinyin pinyin={item.displayAnswerPinyin} colorTones={toggles.colorTones} />
-                  </div>
+                  {showPy && (
+                    <div className="font-bold">
+                      <TonePinyin pinyin={item.displayAnswerPinyin} colorTones={toggles.colorTones} />
+                    </div>
+                  )}
                   {item.displayAnswerZh && (
                     <InteractiveSentence
                       zh={item.displayAnswerZh}

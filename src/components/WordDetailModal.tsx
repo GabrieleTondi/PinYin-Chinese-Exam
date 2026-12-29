@@ -183,11 +183,17 @@ export const WordDetailModal: React.FC<WordDetailModalProps> = ({
                       />
                       <AudioButton text={ex.zh} settings={audioSettings} uiLang={uiLang} compact />
                     </div>
-                    <div className="text-sm font-medium">
-                      <TonePinyin pinyin={ex.pinyin} colorTones={toggles.colorTones} />
-                    </div>
-                    <div className="text-sm text-[var(--ink)]">{ex.en}</div>
-                    <div className="text-xs text-[var(--ink-muted)]">{ex.it}</div>
+                    {toggles.showPinyin && (
+                      <div className="text-sm font-medium">
+                        <TonePinyin pinyin={ex.pinyin} colorTones={toggles.colorTones} />
+                      </div>
+                    )}
+                    {toggles.showTranslation && (
+                      <>
+                        <div className="text-sm text-[var(--ink)]">{ex.en}</div>
+                        <div className="text-xs text-[var(--ink-muted)]">{ex.it}</div>
+                      </>
+                    )}
                   </div>
                 ))}
               </div>

@@ -817,9 +817,16 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                           uiLang={uiLang}
                           size="sm"
                         />
-                        <div className="text-xs text-[var(--ink-muted)]">
-                          {currentItem.examples[0].en} · {currentItem.examples[0].it}
-                        </div>
+                        {toggles.showPinyin && (
+                          <div className="text-sm font-medium">
+                            <TonePinyin pinyin={currentItem.examples[0].pinyin} colorTones={toggles.colorTones} />
+                          </div>
+                        )}
+                        {toggles.showTranslation && (
+                          <div className="text-xs text-[var(--ink-muted)]">
+                            {currentItem.examples[0].en} · {currentItem.examples[0].it}
+                          </div>
+                        )}
                       </div>
                     )}
 

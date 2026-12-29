@@ -31,6 +31,7 @@ export const ToneGymView: React.FC<ToneGymViewProps> = ({
 }) => {
   const s = getStrings(uiLang);
   const [subTab, setSubTab] = useState<GymTab>('discrim');
+  const showPy = toggles.showPinyin || !toggles.showHanzi;
 
   // Sub-tab 1: Tone & Accent-position Discrimination
   const pool = useMemo(
@@ -116,7 +117,8 @@ export const ToneGymView: React.FC<ToneGymViewProps> = ({
             <div className="flex flex-col items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] py-6">
               <AudioButton text={currentWord.hanzi} settings={audioSettings} uiLang={uiLang} />
               <div className="text-xs text-[var(--ink-muted)]">
-                L{currentWord.lesson} · {currentWord.meaningEn}
+                L{currentWord.lesson}
+                {toggles.showTranslation ? ` · ${uiLang === 'it' ? currentWord.meaningIt : currentWord.meaningEn}` : ''}
               </div>
               {dPick && toggles.showHanzi && (
                 <div className="font-hanzi text-2xl font-bold">{currentWord.hanzi}</div>
@@ -212,10 +214,14 @@ export const ToneGymView: React.FC<ToneGymViewProps> = ({
                       size="md"
                     />
                   </div>
-                  <div className="text-sm font-semibold">
-                    <TonePinyin pinyin={twItem.sentencePinyin} colorTones={toggles.colorTones} />
-                  </div>
-                  <div className="text-xs text-[var(--ink-muted)]">{twItem.sentenceEn} · {twItem.sentenceIt}</div>
+                  {toggles.showPinyin && (
+                    <div className="text-sm font-semibold">
+                      <TonePinyin pinyin={twItem.sentencePinyin} colorTones={toggles.colorTones} />
+                    </div>
+                  )}
+                  {toggles.showTranslation && (
+                    <div className="text-xs text-[var(--ink-muted)]">{twItem.sentenceEn} · {twItem.sentenceIt}</div>
+                  )}
                 </div>
               )}
             </div>
@@ -239,7 +245,7 @@ export const ToneGymView: React.FC<ToneGymViewProps> = ({
                     onClick={() => handleToggleWord(w.zh)}
                     className={`flex min-h-[54px] flex-col items-center justify-center rounded-xl border px-3 py-2 text-center cursor-pointer transition-colors ${cls}`}
                   >
-                    <span className="text-base font-bold">{w.pinyin}</span>
+                    {showPy && <span className="text-base font-bold">{w.pinyin}</span>}
                     {toggles.showHanzi && <span className="font-hanzi text-xs opacity-80">{w.zh}</span>}
                   </button>
                 );
@@ -342,13 +348,17 @@ export const ToneGymView: React.FC<ToneGymViewProps> = ({
                                   : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)]'
                               }`}
                             >
-                              <div className="text-sm font-bold">
-                                <TonePinyin pinyin={cell.pinyin} colorTones={toggles.colorTones} />
-                              </div>
+                              {showPy && (
+                                <div className="text-sm font-bold">
+                                  <TonePinyin pinyin={cell.pinyin} colorTones={toggles.colorTones} />
+                                </div>
+                              )}
                               {toggles.showHanzi && <div className="font-hanzi text-sm text-[var(--ink-muted)]">{cell.hanzi}</div>}
-                              <div className="text-[11px] text-[var(--ink-muted)] truncate max-w-full">
-                                {uiLang === 'it' ? cell.meaningIt : cell.meaningEn}
-                              </div>
+                              {toggles.showTranslation && (
+                                <div className="text-[11px] text-[var(--ink-muted)] truncate max-w-full">
+                                  {uiLang === 'it' ? cell.meaningIt : cell.meaningEn}
+                                </div>
+                              )}
                             </button>
                           </td>
                         );

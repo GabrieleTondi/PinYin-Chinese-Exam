@@ -102,6 +102,38 @@ export const InteractiveSentence: React.FC<InteractiveSentenceProps> = ({
   const sizeClass =
     size === 'lg' ? 'text-2xl sm:text-3xl leading-snug' : size === 'sm' ? 'text-lg leading-snug' : 'text-xl sm:text-2xl leading-snug';
 
+  // When Hanzi is hidden: render underlined pinyin syllables for ask_underlined items,
+  // otherwise hide the Hanzi sentence completely.
+  if (!toggles.showHanzi) {
+    if (!underlined) return null;
+    const pySizeClass =
+      size === 'lg' ? 'text-xl sm:text-2xl leading-snug' : size === 'sm' ? 'text-base leading-snug' : 'text-lg sm:text-xl leading-snug';
+    return (
+      <div className={`inline-flex flex-wrap items-baseline gap-x-1 gap-y-0.5 font-medium ${pySizeClass} ${className}`}>
+        {aligned.map((item, idx) => {
+          const isUl = ulStart >= 0 && idx >= ulStart && idx < ulEnd;
+          if (!item.isHanzi) {
+            return (
+              <span key={idx} className={isUl ? 'underline decoration-2 underline-offset-4' : ''}>
+                {item.char}
+              </span>
+            );
+          }
+          return (
+            <span
+              key={idx}
+              className={`${toggles.colorTones ? `tone-${item.tone}` : ''} ${
+                isUl ? 'underline decoration-2 underline-offset-4 font-bold' : ''
+              }`}
+            >
+              {item.syllable || item.char}
+            </span>
+          );
+        })}
+      </div>
+    );
+  }
+
   const charEntry = pop ? lookupChar(pop.char) : null;
   const effectiveTone = (pop?.tone || charEntry?.tone || 5) as 1 | 2 | 3 | 4 | 5;
   const displayPinyin = pop?.syllable || charEntry?.pinyin || '';
