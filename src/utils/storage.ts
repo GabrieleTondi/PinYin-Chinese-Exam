@@ -123,3 +123,64 @@ export function parseImportedState(text: string): AppState | null {
     return null;
   }
 }
+
+export type PortableSyncStatus = 'off' | 'loading' | 'saved' | 'saving' | 'error';
+
+export function isPortableMode(): boolean {
+  if (typeof document === 'undefined') return false;
+  return Boolean(document.querySelector('meta[name="pinyin-portable"][content="1"]'));
+}
+
+export async function fetchPortableState(): Promise<{
+  available: boolean;
+  exists: boolean;
+  state?: AppState;
+  tutorialSeen?: boolean;
+}> {
+  if (!isPortableMode()) {
+    return { available: false, exists: false };
+  }
+  try {
+    const res = await fetch('./api/state', { cache: 'no-store' });
+    if (!res.ok) return { available: false, exists: false };
+    const json = (await res.json()) as {
+      exists?: boolean;
+      data?: { tutorialSeen?: boolean; state?: Partial<AppState> } & Partial<AppState>;
+    };
+    if (!json || !json.exists || !json.data || typeof json.data !== 'object') {
+      return { available: true, exists: false };
+    }
+    const rawStateObj = json.data.state && typeof json.data.state === 'object' ? json.data.state : json.data;
+    const normalized = parseImportedState(JSON.stringify(rawStateObj));
+    if (!normalized) {
+      return { available: true, exists: false };
+    }
+    return {
+      available: true,
+      exists: true,
+      state: normalized,
+      tutorialSeen: Boolean(json.data.tutorialSeen),
+    };
+  } catch {
+    return { available: false, exists: false };
+  }
+}
+
+export async function savePortableState(state: AppState, tutorialSeen: boolean): Promise<boolean> {
+  if (!isPortableMode()) return false;
+  try {
+    const res = await fetch('./api/state', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        version: 1,
+        updatedAt: Date.now(),
+        tutorialSeen,
+        state,
+      }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}

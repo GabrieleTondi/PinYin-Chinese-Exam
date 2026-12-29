@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   ActiveTab,
   AppState,
@@ -9,7 +9,17 @@ import type {
   VocabItem,
 } from './data/types';
 import { ALL_VOCAB } from './data/lessons';
-import { createDefaultState, hasSeenTutorial, loadState, markTutorialSeen, saveState } from './utils/storage';
+import {
+  createDefaultState,
+  fetchPortableState,
+  hasSeenTutorial,
+  isPortableMode,
+  loadState,
+  markTutorialSeen,
+  savePortableState,
+  saveState,
+  type PortableSyncStatus,
+} from './utils/storage';
 import { computeNextSrs } from './utils/srs';
 import { Header } from './components/Header';
 import { LexiconMapView } from './components/LexiconMapView';
@@ -24,8 +34,14 @@ export default function App(): React.ReactElement {
   const [state, setState] = useState<AppState>(() => loadState());
   const [activeTab, setActiveTab] = useState<ActiveTab>('map');
   const [dataOpen, setDataOpen] = useState(false);
+  const [tutorialSeenFlag, setTutorialSeenFlag] = useState<boolean>(() => hasSeenTutorial());
   const [tutorialOpen, setTutorialOpen] = useState<boolean>(() => !hasSeenTutorial());
   const [childModalOpen, setChildModalOpen] = useState(false);
+  const [portableStatus, setPortableStatus] = useState<PortableSyncStatus>(() =>
+    isPortableMode() ? 'loading' : 'off',
+  );
+  const portableHydratedRef = useRef(false);
+  const portableSaveTimerRef = useRef<number | null>(null);
 
   const isAnyModalOpen = dataOpen || tutorialOpen || childModalOpen;
 
@@ -44,6 +60,60 @@ export default function App(): React.ReactElement {
   useEffect(() => {
     saveState(state);
   }, [state]);
+
+  // Portable mode: hydrate from local progressi.json BEFORE enabling autosave
+  useEffect(() => {
+    if (!isPortableMode()) return;
+    let cancelled = false;
+    (async () => {
+      const result = await fetchPortableState();
+      if (cancelled) return;
+      if (!result.available) {
+        setPortableStatus('off');
+        return;
+      }
+      if (result.exists && result.state) {
+        setState(result.state);
+        saveState(result.state);
+        if (result.tutorialSeen) {
+          markTutorialSeen();
+          setTutorialSeenFlag(true);
+          setTutorialOpen(false);
+        }
+        portableHydratedRef.current = true;
+        setPortableStatus('saved');
+      } else {
+        // First run with portable server: initialize progressi.json from current localStorage
+        const ok = await savePortableState(loadState(), hasSeenTutorial());
+        if (cancelled) return;
+        portableHydratedRef.current = true;
+        setPortableStatus(ok ? 'saved' : 'error');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Portable mode: debounced autosave (~400ms) to local progressi.json
+  useEffect(() => {
+    if (!isPortableMode() || !portableHydratedRef.current) return;
+    if (portableSaveTimerRef.current) {
+      window.clearTimeout(portableSaveTimerRef.current);
+    }
+    setPortableStatus('saving');
+    portableSaveTimerRef.current = window.setTimeout(async () => {
+      const ok = await savePortableState(state, tutorialSeenFlag);
+      setPortableStatus(ok ? 'saved' : 'error');
+      portableSaveTimerRef.current = null;
+    }, 400);
+    return () => {
+      if (portableSaveTimerRef.current) {
+        window.clearTimeout(portableSaveTimerRef.current);
+        portableSaveTimerRef.current = null;
+      }
+    };
+  }, [state, tutorialSeenFlag]);
 
   const combinedVocab = useMemo<VocabItem[]>(
     () => [...ALL_VOCAB, ...state.customCards],
@@ -247,6 +317,7 @@ export default function App(): React.ReactElement {
         <DataModal
           state={state}
           uiLang={state.uiLang}
+          portableStatus={portableStatus}
           onClose={() => setDataOpen(false)}
           onImport={(next) => setState(next)}
           onResetProgress={() =>
@@ -267,9 +338,13 @@ export default function App(): React.ReactElement {
 
       {tutorialOpen && (
         <TutorialModal
-          onMarkSeen={() => markTutorialSeen()}
+          onMarkSeen={() => {
+            markTutorialSeen();
+            setTutorialSeenFlag(true);
+          }}
           onClose={() => {
             markTutorialSeen();
+            setTutorialSeenFlag(true);
             setTutorialOpen(false);
           }}
         />

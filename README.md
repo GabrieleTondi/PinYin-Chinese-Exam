@@ -1,90 +1,88 @@
 # Pīnyīn Studio — New Concept Chinese 1 (Lezioni 1–14)
 
-Strumento interattivo **100% offline** per la preparazione dell'esame universitario di lingua cinese (**esame 4 gennaio 2027 · 100% Pinyin**), basato esclusivamente sul materiale del corso (`Libro.pdf` Lezioni 1–14, `slides/`, `esercizi/` e `struttura esame.jpg`).
+Strumento interattivo **100% offline** per la preparazione dell'esame universitario di lingua cinese (**esame 4 gennaio 2027 · 100% Pinyin**), basato esclusivamente sul materiale del corso (`Libro.pdf` Lezioni 1–14, `slides/`, `esercizi/`, `听力.pdf` e `struttura esame.jpg`).
 
-> **Zero chiamate esterne:** l'app non usa Google Fonts né CDN esterni. Audio MP3 madrelingua, immagini del libro/slide e tratti SVG sono tutti salvati in locale nel repository e gestiti anche da un **Service Worker PWA** per l'uso completamente offline.
+> **Zero chiamate esterne:** nessun Google Fonts né CDN. Audio MP3 madrelingua (2862 clip), immagini del libro/slide e tratti SVG sono tutti salvati in locale.
 
-## Avvio rapido su Windows (`start.ps1`)
+---
 
-Lo script [start.ps1](./start.ps1) controlla automaticamente **Node.js**, **npm** e le **dipendenze** (eseguendo `npm install` solo se mancanti o obsolete), poi avvia il browser:
+## Per gli studenti — Versione Portatile (100% Offline, **senza Node.js**)
+
+1. Vai nella sezione **Releases** della repository GitHub:
+   https://github.com/GabrieleTondi/PinYin-Chinese-Exam/releases
+2. Scarica **`PinyinStudio-Portable-Offline.zip`** ed estrailo in una cartella sul PC o su chiavetta USB.
+3. Avvia l'app con un doppio clic:
+   - **Windows:** doppio clic su **`Avvia.bat`** (usa il micro-server PowerShell integrato, nessun programma da installare).
+   - **macOS / Linux:** doppio clic su **`Avvia.command`** (usa Python 3; al primo avvio su Mac: clic destro → *Apri*).
+   - Si apre automaticamente su **`http://localhost:5173`** (porta fissa per mantenere stabili i dati).
+4. **Salvataggio automatico su `progressi.json`:** ogni progresso (flashcard Ebbinghaus, esercizi, card personalizzate, tratti-guida e flag tutorial) viene salvato automaticamente nel file **`progressi.json`** nella stessa cartella dell'app. Spostando la cartella o copiando `progressi.json` su un altro PC/browser, i progressi vengono ripristinati in automatico.
+
+*(Alternativa online / mobile: puoi anche aprire la versione **GitHub Pages** su `https://gabrieletondi.github.io/PinYin-Chinese-Exam/`, dove il **Service Worker PWA** salva l'app in cache per usarla offline dal telefono.)*
+
+---
+
+## Per chi sviluppa — Avvio da sorgente (`start.ps1` / npm)
 
 ```powershell
-# Avvio standard (PC)
+# Avvio rapido su Windows (controlla Node.js/npm e installa dipendenze se mancanti)
 .\start.ps1
 
-# Avvio accessibile anche da telefono (stessa rete Wi-Fi o hotspot)
+# Accesso da telefono sulla stessa rete Wi-Fi / hotspot
 .\start.ps1 -Lan
 
-# Avvio della build di produzione con Service Worker offline attivo
+# Anteprima build di produzione con Service Worker offline
 .\start.ps1 -Preview
 
-# Verifica integrità dati prima di avviare
+# Verifica integrità dati prima dell'avvio
 .\start.ps1 -Verify
-
-# Solo controllo ambiente/dipendenze senza avviare il server
-.\start.ps1 -CheckOnly
 ```
 
-Se PowerShell blocca l'esecuzione degli script non firmati, usa:
-
+Se PowerShell blocca script non firmati:
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\start.ps1
 ```
 
-## Avvio manuale (qualsiasi sistema operativo)
-
+Comandi npm principali:
 ```bash
-cd studio-cinese
 npm install
-npm run dev        # PC: http://localhost:5173
-npm run dev:host   # Rete locale / telefono
-npm run build      # Build statica in dist/
-npm run preview    # Anteprima produzione con Service Worker offline
+npm run dev              # Server di sviluppo
+npm run verify:data      # Controlla JSON, immagini, tratti SVG e 2862 clip MP3
+npm run build            # Build statica in dist/
+npm run package:portable # Compila dist/ e genera release/PinyinStudio-Portable-Offline.zip
 ```
+
+Per pubblicare un nuovo `.zip` portatile su **GitHub Releases**, pusha un tag `v*` (es. `git tag v1.0.0 && git push --tags`) oppure avvia manualmente il workflow **`Release Portable Offline ZIP`** dalla tab **Actions**.
+
+---
 
 ## Uso da telefono in Cina (VPN / Firewall / Offline)
 
-1. **Rete locale (`.\start.ps1 -Lan`):**
-   - Apri dal telefono uno degli indirizzi `http://192.168.x.x:5173` stampati dallo script.
-   - Se hai una **VPN attiva**, abilita *Allow LAN / Bypass local network* (oppure spegnila su PC e telefono mentre usi la rete locale).
-   - Se il Wi-Fi di campus/hotel isola i dispositivi tra loro, collega il PC all'**hotspot del telefono** (senza VPN).
-   - Se Windows Defender Firewall blocca la porta `5173`, consenti Node.js sulla rete privata.
-2. **GitHub Pages (usabile ovunque + PWA offline):**
-   - Pubblicata su: `https://gabrieletondi.github.io/PinYin-Chinese-Exam/`
-   - Dopo aver attivato **Settings → Pages → Source: GitHub Actions** su GitHub, il workflow `.github/workflows/deploy.yml` pubblica automaticamente la build ad ogni push su `main`.
-   - Sul telefono apri la pagina una prima volta (eventualmente con VPN se `*.github.io` è filtrato) e fai **"Aggiungi alla schermata Home"**: il Service Worker (`public/sw.js`) salva app, audio MP3 e immagini nella cache locale per continuare a studiare **senza connessione e senza VPN**.
+1. **Rete locale (`.\start.ps1 -Lan`):** apri dal telefono l'indirizzo `http://192.168.x.x:5173` stampato dallo script. Attiva *Allow LAN / Bypass local network* nella VPN (oppure usa l'hotspot del telefono senza VPN se il Wi-Fi isola i dispositivi).
+2. **GitHub Pages + PWA offline:** apri la pagina una prima volta e fai **"Aggiungi alla schermata Home"**. Il Service Worker (`public/sw.js`) mantiene app, audio MP3 e immagini in cache anche senza VPN né connessione.
 
-## Backup e sincronizzazione PC ↔ Telefono
-
-I progressi SRS/Ebbinghaus, l'ultimo mazzo selezionato, le flashcard personalizzate, le categorie create e i tratti-guida salvati restano in `localStorage`. Clicca l'icona del database (**Dati**) nella barra in alto per:
-- **Esportare** un backup `.json`
-- **Importarlo** sull'altro dispositivo
-- **Rivedere il tutorial** iniziale in italiano
-- **Azzerare** selettivamente solo progressi o tutto.
+---
 
 ## Struttura del progetto
 
-- `src/data/lessons/unit-00-phonetics.json` e `lesson-01.json` … `lesson-14.json`: un file JSON modulare per ogni lezione.
-- `src/data/examSets.ts`: **256 item** (171 sulle 8 sezioni ufficiali `一`–`八` con multi-set + **70 item** da `esercizi/听力.pdf` Part 1–4 + 15 drill *3 parole nella frase*).
-- `docs/exam-items-blueprint.md`: blueprint completo in Markdown con tutti i testi, pinyin, toni, distrattori e soluzioni dei 186 item.
-- `public/photo/textbook/`: 42 illustrazioni ritagliate dalle Lezioni 7–14 di *New Concept Chinese 1*.
-- `public/photo/slides/`: 27 slide uniche di riferimento della professoressa.
-- `public/audio/`: **2532 clip MP3 madrelingua offline** (`886` testi, 2 voci femminili `Xiaoxiao`/`Xiaoyi` + 2 voci maschili `Yunxi`/`Yunyang`, rigenerabili con `scripts/generate-audio.py`).
-- `public/sw.js`: Service Worker PWA per cache e funzionamento 100% offline.
+- `portable/`: template portatile zero-Node (`Avvia.bat`, `Avvia.command`, `LEGGIMI.txt`, `bin/server-win.ps1`, `bin/server-unix.py`).
+- `scripts/package-portable.mjs`: genera `release/PinyinStudio-Portable-Offline.zip` (con permessi `0755` per macOS/Linux).
+- `.github/workflows/release-portable.yml`: build e pubblicazione automatica dello `.zip` su GitHub Releases.
+- `src/data/lessons/unit-00-phonetics.json` e `lesson-01.json` … `lesson-14.json`: un file JSON modulare per lezione.
+- `src/data/examSets.ts`: **256 item** (171 sulle 8 sezioni ufficiali `一`–`八` + **70 item** da `esercizi/听力.pdf` Part 1–4 + 15 drill *3 parole nella frase*).
+- `docs/exam-items-blueprint.md`: blueprint completo in Markdown dei 186 item principali d'esame.
+- `public/photo/textbook/` (42 immagini libro) e `public/photo/slides/` (27 slide uniche).
+- `public/audio/`: **2862 clip MP3 madrelingua offline** (`971` testi, 2 voci F `Xiaoxiao`/`Xiaoyi` + 2 voci M `Yunxi`/`Yunyang`, rigenerabili con `scripts/generate-audio.py`).
 - `src/data/strokes.json`: tracciati SVG offline generati con `npm run build:strokes`.
-- `npm run verify:data`: controlla integrità JSON, immagini, copertura tratti/dizionario caratteri e presenza di tutti i file MP3.
+
+---
 
 ## Funzionalità principali
 
-- **Tutorial guidato in italiano** al primo avvio del dispositivo (con scelta *Procedi* / *Salta*, uscita rapida con **`X`** e flag persistente).
-- **5 colori tonali** (1°–4° + neutro) su Pinyin e Hanzi + **tratto-guida mnemonico in SVG** selezionabile cliccando il singolo tratto.
-- **Nuvoletta interattiva** su ogni carattere delle frasi (renderizzata via Portal sopra flashcard e modali: clic/tap per pinyin, tono, significato EN/IT e audio).
-- **Audio madrelingua offline bilanciato Maschile / Femminile / Alternato 50/50** con velocità `0.75x / 1x`.
-- **Flashcard SRS con Curva dell'Oblio di Ebbinghaus ($R(t) = e^{-t/S}$)**:
-  - Persistenza dei progressi e del mazzo selezionato (non riparte mai da capo).
-  - Coda automatica ordinata per ritenzione (`Da ripassare ora`, `Nuove`, `In memoria`), toggle `Salta già fatte` e badge di memoria % su ogni card.
-  - Categoria **`Tutte le card`** per ripassare l'intero programma oltre a campi semantici, lezioni e mazzi rapidi.
-  - Gesture **swipe 1:1**, **Annulla `[Z]`**, scorciatoie (`Spazio`, `1–4`, `R`) e creazione di card/categorie personalizzate (`ni3 → nǐ`, `lv4 → lǜ`).
-- **Tutte le 8 sezioni ufficiali d'esame (`一`–`八`)** espandibili multi-set (`24 + 25 + 20 + 22 + 20 + 20 + 20 + 20` item) più esercizi di libro e workbook.
-- **Esercitazione Listening (`听力.pdf` · Part 1–4)**: +70 item dedicati con Vero/Falso su immagine (`听1`), numeri (`44/14/40`) e toni puri (`zhì/zhí/zhī`) (`听2`), abbinamento 5 dialoghi `女/男` (`听3`, 3 set) e frasi con domanda e opzione trappola `不知道` (`听4`).
-- **Palestra Toni & Fonetica**: discriminazione tono/posizione accento, riconoscimento **3 parole nella frase** (15 frasi), matrice toni 4×5 e tabelle Slide 1–8.
+- **Tutorial guidato in italiano** al primo avvio del dispositivo (scelta *Procedi* / *Salta*, uscita rapida con **`X`**).
+- **5 colori tonali** (1°–4° + neutro) su Pinyin e Hanzi + **tratto-guida mnemonico in SVG** cliccabile.
+- **Nuvoletta interattiva** su ogni carattere delle frasi (renderizzata via Portal sopra flashcard e modali: pinyin, tono, EN/IT e audio).
+- **4 toggle globali** (`Pinyin`, `Hanzi`, `Toni`, `Traduzione`) rispettati su **tutte** le viste, inclusi esercizi (`七` mostra Pinyin sottolineato quando `Hanzi` è OFF).
+- **Audio madrelingua offline bilanciato M / F / 50/50** (`0.75x / 1x`).
+- **Flashcard SRS + Curva dell'Oblio di Ebbinghaus ($R(t) = e^{-t/S}$)**: persistenza progressi e mazzo, `Salta già fatte`, categoria **`Tutte le card`**, swipe 1:1, Annulla `[Z]` e creazione card/categorie personalizzate.
+- **8 sezioni ufficiali d'esame (`一`–`八`)** multi-set + **Esercitazione Listening (`听力.pdf` · Part 1–4)** (`听1` Vero/Falso, `听2` numeri e toni puri, `听3` dialoghi `女/男`, `听4` con opzione `不知道`) + esercizi libro/workbook.
+- **Backup JSON** dal pannello **Dati** (in modalità portatile si affianca al salvataggio automatico su `progressi.json`).

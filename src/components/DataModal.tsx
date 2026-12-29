@@ -1,13 +1,14 @@
 import React, { useRef, useState } from 'react';
 import { Download, HelpCircle, RotateCcw, Trash2, Upload, X } from 'lucide-react';
 import type { AppState, UiLang } from '../data/types';
-import { exportStateJson, parseImportedState } from '../utils/storage';
+import { exportStateJson, parseImportedState, type PortableSyncStatus } from '../utils/storage';
 import { getStrings } from '../i18n/strings';
 import { FluidSheet } from './FluidSheet';
 
 interface DataModalProps {
   state: AppState;
   uiLang: UiLang;
+  portableStatus?: PortableSyncStatus;
   onClose: () => void;
   onImport: (next: AppState) => void;
   onResetProgress: () => void;
@@ -18,6 +19,7 @@ interface DataModalProps {
 export const DataModal: React.FC<DataModalProps> = ({
   state,
   uiLang,
+  portableStatus = 'off',
   onClose,
   onImport,
   onResetProgress,
@@ -61,6 +63,40 @@ export const DataModal: React.FC<DataModalProps> = ({
             <X className="h-4 w-4" />
           </button>
         </div>
+
+        {portableStatus !== 'off' && (
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--status-known)]/30 bg-[var(--status-known-bg)]/55 px-3 py-2 text-xs">
+            <span className="inline-flex items-center gap-2 font-medium text-[var(--ink)]">
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  portableStatus === 'error'
+                    ? 'bg-[var(--status-forget)]'
+                    : portableStatus === 'saving' || portableStatus === 'loading'
+                    ? 'bg-[var(--status-learning)]'
+                    : 'bg-[var(--status-known)]'
+                }`}
+              />
+              {uiLang === 'it' ? 'Salvataggio automatico su progressi.json' : 'Auto-save to progressi.json'}
+            </span>
+            <span className="font-mono-ui text-[10px] font-semibold uppercase text-[var(--ink-muted)]">
+              {portableStatus === 'saved'
+                ? uiLang === 'it'
+                  ? 'Sincronizzato'
+                  : 'Synced'
+                : portableStatus === 'saving'
+                ? uiLang === 'it'
+                  ? 'Salvataggio…'
+                  : 'Saving…'
+                : portableStatus === 'loading'
+                ? uiLang === 'it'
+                  ? 'Caricamento…'
+                  : 'Loading…'
+                : uiLang === 'it'
+                ? 'Errore'
+                : 'Error'}
+            </span>
+          </div>
+        )}
 
         <p className="text-sm text-[var(--ink-muted)] leading-relaxed">{s.data.savedNote}</p>
 

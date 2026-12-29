@@ -1,0 +1,5 @@
+Pinyin Studio — Versione Portatile 100% Offline (senza Node.js)
+
+1. Windows: fai doppio clic su "Avvia.bat" (si apre automaticamente su http://localhost:5173).
+2. macOS / Linux: fai doppio clic su "Avvia.command" (al primo avvio su Mac: clic destro -> Apri).
+3. Progressi: vengono salvati automaticamente in "progressi.json" in questa cartella — copia l'intera cartella (o solo il file progressi.json) per portare i tuoi progressi su un altro PC o chiavetta USB.
