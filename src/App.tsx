@@ -36,6 +36,7 @@ export default function App(): React.ReactElement {
   const [dataOpen, setDataOpen] = useState(false);
   const [tutorialSeenFlag, setTutorialSeenFlag] = useState<boolean>(() => hasSeenTutorial());
   const [tutorialOpen, setTutorialOpen] = useState<boolean>(() => !hasSeenTutorial());
+  const [tutorialMode, setTutorialMode] = useState<'prompt' | 'steps'>('prompt');
   const [childModalOpen, setChildModalOpen] = useState(false);
   const [portableStatus, setPortableStatus] = useState<PortableSyncStatus>(() =>
     isPortableMode() ? 'loading' : 'off',
@@ -331,6 +332,7 @@ export default function App(): React.ReactElement {
           onResetAll={() => setState(createDefaultState())}
           onOpenTutorial={() => {
             setDataOpen(false);
+            setTutorialMode('steps');
             setTutorialOpen(true);
           }}
         />
@@ -338,13 +340,12 @@ export default function App(): React.ReactElement {
 
       {tutorialOpen && (
         <TutorialModal
-          onMarkSeen={() => {
+          initialMode={tutorialMode}
+          onDontAskAgain={() => {
             markTutorialSeen();
             setTutorialSeenFlag(true);
           }}
           onClose={() => {
-            markTutorialSeen();
-            setTutorialSeenFlag(true);
             setTutorialOpen(false);
           }}
         />

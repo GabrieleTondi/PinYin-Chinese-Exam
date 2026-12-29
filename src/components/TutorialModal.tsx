@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,8 +14,9 @@ import {
 import { FluidSheet } from './FluidSheet';
 
 interface TutorialModalProps {
+  initialMode?: 'prompt' | 'steps';
   onClose: () => void;
-  onMarkSeen: () => void;
+  onDontAskAgain: () => void;
 }
 
 interface TutorialStep {
@@ -171,26 +172,42 @@ const TUTORIAL_STEPS: TutorialStep[] = [
   },
 ];
 
-export const TutorialModal: React.FC<TutorialModalProps> = ({ onClose, onMarkSeen }) => {
-  const [mode, setMode] = useState<'prompt' | 'steps'>('prompt');
+export const TutorialModal: React.FC<TutorialModalProps> = ({
+  initialMode = 'prompt',
+  onClose,
+  onDontAskAgain,
+}) => {
+  const [mode, setMode] = useState<'prompt' | 'steps'>(initialMode);
   const [step, setStep] = useState(0);
+  const [dontAskAgain, setDontAskAgain] = useState(false);
+  const dontAskAgainRef = useRef(false);
 
   const totalSteps = TUTORIAL_STEPS.length;
   const current = TUTORIAL_STEPS[step];
   const StepIcon = current.icon;
 
-  const handleProceed = () => {
-    onMarkSeen();
+  const handleToggleDontAsk = (checked: boolean) => {
+    dontAskAgainRef.current = checked;
+    setDontAskAgain(checked);
+  };
+
+  const handleYes = () => {
+    if (dontAskAgainRef.current) {
+      onDontAskAgain();
+    }
     setStep(0);
     setMode('steps');
   };
 
-  const handleSkip = () => {
+  const handleDismiss = () => {
+    if (dontAskAgainRef.current) {
+      onDontAskAgain();
+    }
     onClose();
   };
 
   return (
-    <FluidSheet ariaLabel="Tutorial introduttivo" onClose={onClose} maxWidthClass="max-w-xl">
+    <FluidSheet ariaLabel="Tutorial introduttivo" onClose={handleDismiss} maxWidthClass="max-w-xl">
       {/* Always-visible top bar with X close button */}
       <div className="flex shrink-0 items-center justify-between px-6 pt-2 pb-1">
         {mode === 'steps' ? (
@@ -200,12 +217,12 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ onClose, onMarkSee
         ) : (
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-muted)]">
             <GraduationCap className="h-3.5 w-3.5" />
-            Primo avvio su questo dispositivo
+            Benvenuto
           </span>
         )}
         <button
           type="button"
-          onClick={onClose}
+          onClick={handleDismiss}
           aria-label="Chiudi tutorial"
           className="rounded-lg p-2 text-[var(--ink-muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)] cursor-pointer pressable"
         >
@@ -231,25 +248,35 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ onClose, onMarkSee
           <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm text-[var(--ink-muted)] leading-relaxed">
             <div className="flex items-center gap-2 font-semibold text-[var(--ink)] mb-1">
               <Sparkles className="h-4 w-4 text-[var(--accent)]" />
-              Vuoi fare una breve guida rapida?
+              Vuoi eseguire il tutorial?
             </div>
-            In 5 schermate ti mostriamo i 5 colori dei toni, l’audio madrelingua offline, le flashcard con swipe e gli esercizi d’esame. Questo avviso comparirà solo al primo avvio su questo dispositivo.
+            In 5 schermate ti mostriamo i 5 colori dei toni, l’audio madrelingua offline, le flashcard Ebbinghaus e gli esercizi d’esame.
           </div>
+
+          <label className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-sm text-[var(--ink)] cursor-pointer select-none hover:border-[var(--border-strong)] transition-colors">
+            <input
+              type="checkbox"
+              checked={dontAskAgain}
+              onChange={(e) => handleToggleDontAsk(e.target.checked)}
+              className="h-4 w-4 rounded border-[var(--border-strong)] accent-[var(--accent)] cursor-pointer"
+            />
+            <span>Non richiedere in futuro</span>
+          </label>
 
           <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end pt-1">
             <button
               type="button"
-              onClick={handleSkip}
+              onClick={handleDismiss}
               className="btn-secondary px-5 text-sm"
             >
-              Salta tutorial
+              No
             </button>
             <button
               type="button"
-              onClick={handleProceed}
+              onClick={handleYes}
               className="btn-primary flex items-center justify-center gap-2 px-5 text-sm"
             >
-              Procedi con il tutorial
+              Sì
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
@@ -332,7 +359,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ onClose, onMarkSee
             ) : (
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleDismiss}
                 className="btn-primary flex items-center gap-1.5 px-4 text-sm"
               >
                 Inizia a studiare

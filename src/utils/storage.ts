@@ -1,7 +1,7 @@
 import type { AppState } from '../data/types';
 
 export const STORAGE_KEY = 'cinese_ncc1_studio_v1';
-export const TUTORIAL_SEEN_KEY = 'cinese_ncc1_tutorial_seen_v1';
+export const TUTORIAL_SEEN_KEY = 'cinese_ncc1_tutorial_dont_ask_v1';
 
 export function hasSeenTutorial(): boolean {
   if (typeof window === 'undefined') return true;
@@ -145,7 +145,7 @@ export async function fetchPortableState(): Promise<{
     if (!res.ok) return { available: false, exists: false };
     const json = (await res.json()) as {
       exists?: boolean;
-      data?: { tutorialSeen?: boolean; state?: Partial<AppState> } & Partial<AppState>;
+      data?: { tutorialDontAsk?: boolean; tutorialSeen?: boolean; state?: Partial<AppState> } & Partial<AppState>;
     };
     if (!json || !json.exists || !json.data || typeof json.data !== 'object') {
       return { available: true, exists: false };
@@ -159,7 +159,10 @@ export async function fetchPortableState(): Promise<{
       available: true,
       exists: true,
       state: normalized,
-      tutorialSeen: Boolean(json.data.tutorialSeen),
+      tutorialSeen:
+        typeof json.data.tutorialDontAsk === 'boolean'
+          ? json.data.tutorialDontAsk
+          : Boolean(json.data.tutorialSeen),
     };
   } catch {
     return { available: false, exists: false };
@@ -175,6 +178,7 @@ export async function savePortableState(state: AppState, tutorialSeen: boolean):
       body: JSON.stringify({
         version: 1,
         updatedAt: Date.now(),
+        tutorialDontAsk: tutorialSeen,
         tutorialSeen,
         state,
       }),
