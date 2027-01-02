@@ -10,15 +10,177 @@
   "summaryEn": "More furniture & directions (dining table, bookcase, computer, chair, wardrobe; front, back, left, right).",
   "slideRefs": [],
   "vocab": [
-    { "id": "v14-canzhuo", "hanzi": "餐桌", "pinyin": "cānzhuō", "pos": "n.", "meaningEn": "dining table", "meaningIt": "tavolo da pranzo", "category": "home_location", "lesson": 14, "image": "./photo/textbook/table_front_sofa.jpg", "examples": [{ "zh": "餐桌在沙发前边。", "pinyin": "Cānzhuō zài shāfā qiánbian.", "en": "The dining table is in front of the sofa.", "it": "Il tavolo da pranzo è davanti al divano." }] },
-    { "id": "v14-qianbian", "hanzi": "前边", "pinyin": "qiánbian", "pos": "n.", "meaningEn": "front, in front of", "meaningIt": "davanti, parte anteriore", "category": "home_location", "lesson": 14, "image": "./photo/textbook/table_front_sofa.jpg", "examples": [{ "zh": "餐桌在沙发前边。", "pinyin": "Cānzhuō zài shāfā qiánbian.", "en": "In front of the sofa.", "it": "Davanti al divano." }] },
-    { "id": "v14-shugui", "hanzi": "书柜", "pinyin": "shūguì", "pos": "n.", "meaningEn": "bookcase", "meaningIt": "libreria", "category": "home_location", "lesson": 14, "image": "./photo/textbook/bookcase_behind_sofa.jpg", "examples": [{ "zh": "书柜在沙发后边。", "pinyin": "Shūguì zài shāfā hòubian.", "en": "The bookcase is behind the sofa.", "it": "La libreria è dietro il divano." }] },
-    { "id": "v14-houbian", "hanzi": "后边", "pinyin": "hòubian", "pos": "n.", "meaningEn": "back, behind", "meaningIt": "dietro, parte posteriore", "category": "home_location", "lesson": 14, "image": "./photo/textbook/bookcase_behind_sofa.jpg", "examples": [{ "zh": "书柜在沙发后边。", "pinyin": "Shūguì zài shāfā hòubian.", "en": "Behind the sofa.", "it": "Dietro al divano." }] },
-    { "id": "v14-zuobian", "hanzi": "左边", "pinyin": "zuǒbian", "pos": "n.", "meaningEn": "left (side)", "meaningIt": "sinistra (lato)", "category": "home_location", "lesson": 14, "image": "./photo/textbook/desk_left_bookcase.jpg", "examples": [{ "zh": "桌子在书柜左边。", "pinyin": "Zhuōzi zài shūguì zuǒbian.", "en": "The table is to the left of the bookcase.", "it": "Il tavolo è a sinistra della libreria." }] },
-    { "id": "v14-diannao", "hanzi": "电脑", "pinyin": "diànnǎo", "pos": "n.", "meaningEn": "computer", "meaningIt": "computer", "category": "home_location", "lesson": 14, "image": "./photo/textbook/newspaper_beside_pc.jpg", "examples": [{ "zh": "报纸在电脑旁边。", "pinyin": "Bàozhǐ zài diànnǎo pángbiān.", "en": "The newspaper is beside the computer.", "it": "Il giornale è accanto al computer." }] },
-    { "id": "v14-youbian", "hanzi": "右边", "pinyin": "yòubian", "pos": "n.", "meaningEn": "right (side)", "meaningIt": "destra (lato)", "category": "home_location", "lesson": 14, "image": "./photo/textbook/phone_right_pc.jpg", "examples": [{ "zh": "电话在电脑右边。", "pinyin": "Diànhuà zài diànnǎo yòubian.", "en": "The phone is to the right of the computer.", "it": "Il telefono è a destra del computer." }] },
-    { "id": "v14-yizi", "hanzi": "椅子", "pinyin": "yǐzi", "pos": "n.", "meaningEn": "chair", "meaningIt": "sedia", "category": "home_location", "lesson": 14, "image": "./photo/textbook/ball_under_chair.jpg", "examples": [{ "zh": "篮球在椅子下边。", "pinyin": "Lánqiú zài yǐzi xiàbian.", "en": "The basketball is under the chair.", "it": "Il pallone è sotto la sedia." }] },
-    { "id": "v14-yigui", "hanzi": "衣柜", "pinyin": "yīguì", "pos": "n.", "meaningEn": "wardrobe", "meaningIt": "armadio", "category": "home_location", "lesson": 14, "image": "./photo/textbook/clothes_in_wardrobe.jpg", "examples": [{ "zh": "妈妈的衣服在衣柜里。", "pinyin": "Māma de yīfu zài yīguì li.", "en": "Mom's clothes are in the wardrobe.", "it": "I vestiti della mamma sono nell'armadio." }] }
+    {
+      "id": "v14-canzhuo",
+      "hanzi": "餐桌",
+      "pinyin": "cānzhuō",
+      "pos": "n.",
+      "meaningEn": "dining table",
+      "meaningIt": "tavolo da pranzo",
+      "category": "home_location",
+      "lesson": 14,
+      "image": "./photo/textbook/table_front_sofa.jpg",
+      "examples": [
+        {
+          "zh": "餐桌在沙发前边。",
+          "pinyin": "Cānzhuō zài shāfā qiánbian.",
+          "en": "The dining table is in front of the sofa.",
+          "it": "Il tavolo da pranzo è davanti al divano."
+        }
+      ]
+    },
+    {
+      "id": "v14-qianbian",
+      "hanzi": "前边",
+      "pinyin": "qiánbian",
+      "pos": "n.",
+      "meaningEn": "front, in front of",
+      "meaningIt": "davanti, parte anteriore",
+      "category": "home_location",
+      "lesson": 14,
+      "image": "./photo/textbook/table_front_sofa.jpg",
+      "examples": [
+        {
+          "zh": "餐桌在沙发前边。",
+          "pinyin": "Cānzhuō zài shāfā qiánbian.",
+          "en": "In front of the sofa.",
+          "it": "Davanti al divano."
+        }
+      ]
+    },
+    {
+      "id": "v14-shugui",
+      "hanzi": "书柜",
+      "pinyin": "shūguì",
+      "pos": "n.",
+      "meaningEn": "bookcase",
+      "meaningIt": "libreria",
+      "category": "home_location",
+      "lesson": 14,
+      "image": "./photo/textbook/bookcase_behind_sofa.jpg",
+      "examples": [
+        {
+          "zh": "书柜在沙发后边。",
+          "pinyin": "Shūguì zài shāfā hòubian.",
+          "en": "The bookcase is behind the sofa.",
+          "it": "La libreria è dietro il divano."
+        }
+      ]
+    },
+    {
+      "id": "v14-houbian",
+      "hanzi": "后边",
+      "pinyin": "hòubian",
+      "pos": "n.",
+      "meaningEn": "back, behind",
+      "meaningIt": "dietro, parte posteriore",
+      "category": "home_location",
+      "lesson": 14,
+      "image": "./photo/textbook/bookcase_behind_sofa.jpg",
+      "examples": [
+        {
+          "zh": "书柜在沙发后边。",
+          "pinyin": "Shūguì zài shāfā hòubian.",
+          "en": "Behind the sofa.",
+          "it": "Dietro al divano."
+        }
+      ]
+    },
+    {
+      "id": "v14-zuobian",
+      "hanzi": "左边",
+      "pinyin": "zuǒbian",
+      "pos": "n.",
+      "meaningEn": "left (side)",
+      "meaningIt": "sinistra (lato)",
+      "category": "home_location",
+      "lesson": 14,
+      "image": "./photo/textbook/desk_left_bookcase.jpg",
+      "examples": [
+        {
+          "zh": "桌子在书柜左边。",
+          "pinyin": "Zhuōzi zài shūguì zuǒbian.",
+          "en": "The table is to the left of the bookcase.",
+          "it": "Il tavolo è a sinistra della libreria."
+        }
+      ]
+    },
+    {
+      "id": "v14-diannao",
+      "hanzi": "电脑",
+      "pinyin": "diànnǎo",
+      "pos": "n.",
+      "meaningEn": "computer",
+      "meaningIt": "computer",
+      "category": "home_location",
+      "lesson": 14,
+      "image": "./photo/textbook/newspaper_beside_pc.jpg",
+      "examples": [
+        {
+          "zh": "报纸在电脑旁边。",
+          "pinyin": "Bàozhǐ zài diànnǎo pángbiān.",
+          "en": "The newspaper is beside the computer.",
+          "it": "Il giornale è accanto al computer."
+        }
+      ]
+    },
+    {
+      "id": "v14-youbian",
+      "hanzi": "右边",
+      "pinyin": "yòubian",
+      "pos": "n.",
+      "meaningEn": "right (side)",
+      "meaningIt": "destra (lato)",
+      "category": "home_location",
+      "lesson": 14,
+      "image": "./photo/textbook/phone_right_pc.jpg",
+      "examples": [
+        {
+          "zh": "电话在电脑右边。",
+          "pinyin": "Diànhuà zài diànnǎo yòubian.",
+          "en": "The phone is to the right of the computer.",
+          "it": "Il telefono è a destra del computer."
+        }
+      ]
+    },
+    {
+      "id": "v14-yizi",
+      "hanzi": "椅子",
+      "pinyin": "yǐzi",
+      "pos": "n.",
+      "meaningEn": "chair",
+      "meaningIt": "sedia",
+      "category": "home_location",
+      "lesson": 14,
+      "image": "./photo/textbook/ball_under_chair.jpg",
+      "examples": [
+        {
+          "zh": "篮球在椅子下边。",
+          "pinyin": "Lánqiú zài yǐzi xiàbian.",
+          "en": "The basketball is under the chair.",
+          "it": "Il pallone è sotto la sedia."
+        }
+      ]
+    },
+    {
+      "id": "v14-yigui",
+      "hanzi": "衣柜",
+      "pinyin": "yīguì",
+      "pos": "n.",
+      "meaningEn": "wardrobe",
+      "meaningIt": "armadio",
+      "category": "home_location",
+      "lesson": 14,
+      "image": "./photo/textbook/clothes_in_wardrobe.jpg",
+      "examples": [
+        {
+          "zh": "妈妈的衣服在衣柜里。",
+          "pinyin": "Māma de yīfu zài yīguì li.",
+          "en": "Mom's clothes are in the wardrobe.",
+          "it": "I vestiti della mamma sono nell'armadio."
+        }
+      ]
+    }
   ],
   "dialogues": [
     {
@@ -26,12 +188,54 @@
       "titleEn": "Audio 14-4 — Where is it?",
       "titleIt": "Audio 14-4 — Dov'è l'oggetto?",
       "lines": [
-        { "speaker": "A", "speakerGender": "female", "zh": "钥匙在不在桌子上？", "pinyin": "Yàoshi zài bu zài zhuōzi shang?", "en": "Is the key on the table?", "it": "La chiave è sul tavolo?" },
-        { "speaker": "B", "speakerGender": "male", "zh": "钥匙不在桌子上。", "pinyin": "Yàoshi bú zài zhuōzi shang.", "en": "No, it's not on the table.", "it": "No, non è sul tavolo." },
-        { "speaker": "A", "speakerGender": "female", "zh": "钥匙在哪儿？", "pinyin": "Yàoshi zài nǎr?", "en": "Where is the key?", "it": "Dov'è la chiave?" },
-        { "speaker": "B", "speakerGender": "male", "zh": "钥匙在椅子上。", "pinyin": "Yàoshi zài yǐzi shang.", "en": "The key is on the chair.", "it": "La chiave è sulla sedia." },
-        { "speaker": "A", "speakerGender": "female", "zh": "报纸在不在餐桌上？", "pinyin": "Bàozhǐ zài bu zài cānzhuō shang?", "en": "Is the newspaper on the dining table?", "it": "Il giornale è sul tavolo da pranzo?" },
-        { "speaker": "B", "speakerGender": "male", "zh": "报纸在电脑旁边。", "pinyin": "Bàozhǐ zài diànnǎo pángbiān.", "en": "The newspaper is beside the computer.", "it": "Il giornale è accanto al computer." }
+        {
+          "speaker": "A",
+          "speakerGender": "female",
+          "zh": "钥匙在不在桌子上？",
+          "pinyin": "Yàoshi zài bu zài zhuōzi shang?",
+          "en": "Is the key on the table?",
+          "it": "La chiave è sul tavolo?"
+        },
+        {
+          "speaker": "B",
+          "speakerGender": "male",
+          "zh": "钥匙不在桌子上。",
+          "pinyin": "Yàoshi bú zài zhuōzi shang.",
+          "en": "No, it's not on the table.",
+          "it": "No, non è sul tavolo."
+        },
+        {
+          "speaker": "A",
+          "speakerGender": "female",
+          "zh": "钥匙在哪儿？",
+          "pinyin": "Yàoshi zài nǎr?",
+          "en": "Where is the key?",
+          "it": "Dov'è la chiave?"
+        },
+        {
+          "speaker": "B",
+          "speakerGender": "male",
+          "zh": "钥匙在椅子上。",
+          "pinyin": "Yàoshi zài yǐzi shang.",
+          "en": "The key is on the chair.",
+          "it": "La chiave è sulla sedia."
+        },
+        {
+          "speaker": "A",
+          "speakerGender": "female",
+          "zh": "报纸在不在餐桌上？",
+          "pinyin": "Bàozhǐ zài bu zài cānzhuō shang?",
+          "en": "Is the newspaper on the dining table?",
+          "it": "Il giornale è sul tavolo da pranzo?"
+        },
+        {
+          "speaker": "B",
+          "speakerGender": "male",
+          "zh": "报纸在电脑旁边。",
+          "pinyin": "Bàozhǐ zài diànnǎo pángbiān.",
+          "en": "The newspaper is beside the computer.",
+          "it": "Il giornale è accanto al computer."
+        }
       ]
     }
   ],
@@ -48,12 +252,632 @@
       "instructionsIt": "Clicca i blocchi in ordine per comporre la frase di posizione.",
       "grammarRefId": "g13-zai",
       "items": [
-        { "id": "ex14-u1", "promptEn": "Where is the dining table?", "promptIt": "Dov'è il tavolo da pranzo?", "tokens": [{ "zh": "餐桌", "pinyin": "Cānzhuō" }, { "zh": "哪儿", "pinyin": "nǎr" }, { "zh": "在", "pinyin": "zài" }], "correctOrder": [0, 2, 1], "displayAnswerZh": "餐桌在哪儿？", "displayAnswerPinyin": "Cānzhuō zài nǎr?" },
-        { "id": "ex14-u2", "promptEn": "Where is the tea?", "promptIt": "Dov'è il tè?", "tokens": [{ "zh": "在", "pinyin": "zài" }, { "zh": "哪儿", "pinyin": "nǎr" }, { "zh": "茶", "pinyin": "Chá" }], "correctOrder": [2, 0, 1], "displayAnswerZh": "茶在哪儿？", "displayAnswerPinyin": "Chá zài nǎr?" },
-        { "id": "ex14-u3", "promptEn": "Your parcel is on the sofa.", "promptIt": "Il tuo pacco è sul divano.", "tokens": [{ "zh": "沙发上边", "pinyin": "shāfā shàngbian" }, { "zh": "你的快递", "pinyin": "Nǐ de kuàidì" }, { "zh": "在", "pinyin": "zài" }], "correctOrder": [1, 2, 0], "displayAnswerZh": "你的快递在沙发上边。", "displayAnswerPinyin": "Nǐ de kuàidì zài shāfā shàngbian." },
-        { "id": "ex14-u4", "promptEn": "The key isn't in his hand.", "promptIt": "La chiave non è nella sua mano.", "tokens": [{ "zh": "钥匙", "pinyin": "Yàoshi" }, { "zh": "不", "pinyin": "bú" }, { "zh": "他", "pinyin": "tā" }, { "zh": "手里", "pinyin": "shǒu li" }, { "zh": "在", "pinyin": "zài" }], "correctOrder": [0, 1, 4, 2, 3], "displayAnswerZh": "钥匙不在他手里。", "displayAnswerPinyin": "Yàoshi bú zài tā shǒu li." },
-        { "id": "ex14-u5", "promptEn": "Is the book on the table?", "promptIt": "Il libro è sul tavolo?", "tokens": [{ "zh": "在", "pinyin": "zài" }, { "zh": "吗", "pinyin": "ma" }, { "zh": "桌子上", "pinyin": "zhuōzi shang" }, { "zh": "书", "pinyin": "Shū" }], "correctOrder": [3, 0, 2, 1], "displayAnswerZh": "书在桌子上吗？", "displayAnswerPinyin": "Shū zài zhuōzi shang ma?" },
-        { "id": "ex14-u6", "promptEn": "Is the newspaper beside the TV?", "promptIt": "Il giornale è accanto alla TV?", "tokens": [{ "zh": "电视旁边", "pinyin": "diànshì pángbiān" }, { "zh": "在不在", "pinyin": "zài bu zài" }, { "zh": "报纸", "pinyin": "Bàozhǐ" }], "correctOrder": [2, 1, 0], "displayAnswerZh": "报纸在不在电视旁边？", "displayAnswerPinyin": "Bàozhǐ zài bu zài diànshì pángbiān?" }
+        {
+          "id": "ex14-u1",
+          "promptEn": "Where is the dining table?",
+          "promptIt": "Dov'è il tavolo da pranzo?",
+          "tokens": [
+            {
+              "zh": "餐桌",
+              "pinyin": "Cānzhuō"
+            },
+            {
+              "zh": "哪儿",
+              "pinyin": "nǎr"
+            },
+            {
+              "zh": "在",
+              "pinyin": "zài"
+            }
+          ],
+          "correctOrder": [
+            0,
+            2,
+            1
+          ],
+          "displayAnswerZh": "餐桌在哪儿？",
+          "displayAnswerPinyin": "Cānzhuō zài nǎr?"
+        },
+        {
+          "id": "ex14-u2",
+          "promptEn": "Where is the tea?",
+          "promptIt": "Dov'è il tè?",
+          "tokens": [
+            {
+              "zh": "在",
+              "pinyin": "zài"
+            },
+            {
+              "zh": "哪儿",
+              "pinyin": "nǎr"
+            },
+            {
+              "zh": "茶",
+              "pinyin": "Chá"
+            }
+          ],
+          "correctOrder": [
+            2,
+            0,
+            1
+          ],
+          "displayAnswerZh": "茶在哪儿？",
+          "displayAnswerPinyin": "Chá zài nǎr?"
+        },
+        {
+          "id": "ex14-u3",
+          "promptEn": "Your parcel is on the sofa.",
+          "promptIt": "Il tuo pacco è sul divano.",
+          "tokens": [
+            {
+              "zh": "沙发上边",
+              "pinyin": "shāfā shàngbian"
+            },
+            {
+              "zh": "你的快递",
+              "pinyin": "Nǐ de kuàidì"
+            },
+            {
+              "zh": "在",
+              "pinyin": "zài"
+            }
+          ],
+          "correctOrder": [
+            1,
+            2,
+            0
+          ],
+          "displayAnswerZh": "你的快递在沙发上边。",
+          "displayAnswerPinyin": "Nǐ de kuàidì zài shāfā shàngbian."
+        },
+        {
+          "id": "ex14-u4",
+          "promptEn": "The key isn't in his hand.",
+          "promptIt": "La chiave non è nella sua mano.",
+          "tokens": [
+            {
+              "zh": "钥匙",
+              "pinyin": "Yàoshi"
+            },
+            {
+              "zh": "不",
+              "pinyin": "bú"
+            },
+            {
+              "zh": "他",
+              "pinyin": "tā"
+            },
+            {
+              "zh": "手里",
+              "pinyin": "shǒu li"
+            },
+            {
+              "zh": "在",
+              "pinyin": "zài"
+            }
+          ],
+          "correctOrder": [
+            0,
+            1,
+            4,
+            2,
+            3
+          ],
+          "displayAnswerZh": "钥匙不在他手里。",
+          "displayAnswerPinyin": "Yàoshi bú zài tā shǒu li."
+        },
+        {
+          "id": "ex14-u5",
+          "promptEn": "Is the book on the table?",
+          "promptIt": "Il libro è sul tavolo?",
+          "tokens": [
+            {
+              "zh": "在",
+              "pinyin": "zài"
+            },
+            {
+              "zh": "吗",
+              "pinyin": "ma"
+            },
+            {
+              "zh": "桌子上",
+              "pinyin": "zhuōzi shang"
+            },
+            {
+              "zh": "书",
+              "pinyin": "Shū"
+            }
+          ],
+          "correctOrder": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "displayAnswerZh": "书在桌子上吗？",
+          "displayAnswerPinyin": "Shū zài zhuōzi shang ma?"
+        },
+        {
+          "id": "ex14-u6",
+          "promptEn": "Is the newspaper beside the TV?",
+          "promptIt": "Il giornale è accanto alla TV?",
+          "tokens": [
+            {
+              "zh": "电视旁边",
+              "pinyin": "diànshì pángbiān"
+            },
+            {
+              "zh": "在不在",
+              "pinyin": "zài bu zài"
+            },
+            {
+              "zh": "报纸",
+              "pinyin": "Bàozhǐ"
+            }
+          ],
+          "correctOrder": [
+            2,
+            1,
+            0
+          ],
+          "displayAnswerZh": "报纸在不在电视旁边？",
+          "displayAnswerPinyin": "Bàozhǐ zài bu zài diànshì pángbiān?"
+        }
+      ]
+    },
+    {
+      "id": "wb14-match",
+      "lesson": 14,
+      "source": "workbook",
+      "kind": "matching",
+      "titleIt": "Workbook L14 · Abbina mobili e oggetti",
+      "titleEn": "Workbook L14 · Match furniture words",
+      "instructionsIt": "Abbina ogni mobile/oggetto al suo significato.",
+      "instructionsEn": "Match each furniture word with its meaning.",
+      "items": [
+        {
+          "id": "wb14-m1",
+          "left": "餐桌 (cānzhuō)",
+          "right": "tavolo da pranzo (dining table)",
+          "promptIt": "tavolo da pranzo",
+          "promptEn": "dining table"
+        },
+        {
+          "id": "wb14-m2",
+          "left": "书柜 (shūguì)",
+          "right": "libreria (bookcase)",
+          "promptIt": "libreria",
+          "promptEn": "bookcase"
+        },
+        {
+          "id": "wb14-m3",
+          "left": "电脑 (diànnǎo)",
+          "right": "computer (computer)",
+          "promptIt": "computer",
+          "promptEn": "computer"
+        },
+        {
+          "id": "wb14-m4",
+          "left": "衣柜 (yīguì)",
+          "right": "armadio (wardrobe)",
+          "promptIt": "armadio",
+          "promptEn": "wardrobe"
+        },
+        {
+          "id": "wb14-m5",
+          "left": "椅子 (yǐzi)",
+          "right": "sedia (chair)",
+          "promptIt": "sedia",
+          "promptEn": "chair"
+        }
+      ]
+    },
+    {
+      "id": "wb14-vnv",
+      "lesson": 14,
+      "source": "workbook",
+      "kind": "transform",
+      "titleIt": "Workbook L14 · Trasforma in domande V不V",
+      "titleEn": "Workbook L14 · Turn into V不V questions",
+      "instructionsIt": "Trasforma ogni frase affermativa in una domanda V不V in Pinyin rigoroso.",
+      "instructionsEn": "Turn each sentence into a V不V question in exact Pinyin.",
+      "items": [
+        {
+          "id": "wb14-v1",
+          "zh": "书在书柜里。",
+          "pinyin": "Shū zài shūguì li.",
+          "promptIt": "Trasforma in V不V.",
+          "promptEn": "Turn into V不V.",
+          "acceptedPinyin": [
+            "Shū zài bu zài shūguì li?",
+            "Shū zài bù zài shūguì li?"
+          ],
+          "displayAnswerZh": "书在不在书柜里？",
+          "displayAnswerPinyin": "Shū zài bu zài shūguì li?"
+        },
+        {
+          "id": "wb14-v2",
+          "zh": "报纸在电脑旁边。",
+          "pinyin": "Bàozhǐ zài diànnǎo pángbiān.",
+          "promptIt": "Trasforma in V不V.",
+          "promptEn": "Turn into V不V.",
+          "acceptedPinyin": [
+            "Bàozhǐ zài bu zài diànnǎo pángbiān?",
+            "Bàozhǐ zài bù zài diànnǎo pángbiān?"
+          ],
+          "displayAnswerZh": "报纸在不在电脑旁边？",
+          "displayAnswerPinyin": "Bàozhǐ zài bu zài diànnǎo pángbiān?"
+        },
+        {
+          "id": "wb14-v3",
+          "zh": "李先生是医生。",
+          "pinyin": "Lǐ xiānsheng shì yīshēng.",
+          "promptIt": "Trasforma in V不V.",
+          "promptEn": "Turn into V不V.",
+          "acceptedPinyin": [
+            "Lǐ xiānsheng shì bu shì yīshēng?",
+            "Lǐ xiānsheng shì bù shì yīshēng?"
+          ],
+          "displayAnswerZh": "李先生是不是医生？",
+          "displayAnswerPinyin": "Lǐ xiānsheng shì bu shì yīshēng?"
+        },
+        {
+          "id": "wb14-v4",
+          "zh": "姐姐有男朋友。",
+          "pinyin": "Jiějie yǒu nánpéngyou.",
+          "promptIt": "Trasforma in V不V (ricorda 有没有!).",
+          "promptEn": "Turn into V不V (remember 有没有!).",
+          "acceptedPinyin": [
+            "Jiějie yǒu méiyǒu nánpéngyou?"
+          ],
+          "displayAnswerZh": "姐姐有没有男朋友？",
+          "displayAnswerPinyin": "Jiějie yǒu méiyǒu nánpéngyou?"
+        },
+        {
+          "id": "wb14-v5",
+          "zh": "他叫林木。",
+          "pinyin": "Tā jiào Lín Mù.",
+          "promptIt": "Trasforma in V不V.",
+          "promptEn": "Turn into V不V.",
+          "acceptedPinyin": [
+            "Tā jiào bu jiào Lín Mù?",
+            "Tā jiào bù jiào Lín Mù?"
+          ],
+          "displayAnswerZh": "他叫不叫林木？",
+          "displayAnswerPinyin": "Tā jiào bu jiào Lín Mù?"
+        },
+        {
+          "id": "wb14-v6",
+          "zh": "王方方喜欢唱歌。",
+          "pinyin": "Wáng Fāngfāng xǐhuan chàng gē.",
+          "promptIt": "Trasforma in V不V.",
+          "promptEn": "Turn into V不V.",
+          "acceptedPinyin": [
+            "Wáng Fāngfāng xǐhuan bu xǐhuan chàng gē?",
+            "Wáng Fāngfāng xǐ bu xǐhuan chàng gē?"
+          ],
+          "displayAnswerZh": "王方方喜欢不喜欢唱歌？",
+          "displayAnswerPinyin": "Wáng Fāngfāng xǐhuan bu xǐhuan chàng gē?"
+        }
+      ]
+    },
+    {
+      "id": "wb14-pic",
+      "lesson": 14,
+      "source": "workbook",
+      "kind": "picture_describe",
+      "titleIt": "Workbook L14 · Descrivi le posizioni dalle vignette",
+      "titleEn": "Workbook L14 · Write location sentences from pictures",
+      "instructionsIt": "Osserva la vignetta e scrivi la frase di posizione in Pinyin rigoroso.",
+      "instructionsEn": "Look at each picture and write its location sentence in exact Pinyin.",
+      "items": [
+        {
+          "id": "wb14-p1",
+          "image": "./photo/workbook/wb14_g2_1.jpg",
+          "requiredWords": [
+            {
+              "zh": "书",
+              "pinyin": "shū"
+            },
+            {
+              "zh": "书柜里",
+              "pinyin": "shūguì li"
+            }
+          ],
+          "promptIt": "Dov'è il libro?",
+          "promptEn": "Where is the book?",
+          "acceptedPinyin": [
+            "Shū zài shūguì li."
+          ],
+          "displayAnswerZh": "书在书柜里。",
+          "displayAnswerPinyin": "Shū zài shūguì li.",
+          "displayAnswerIt": "Il libro è nella libreria.",
+          "displayAnswerEn": "The book is in the bookcase."
+        },
+        {
+          "id": "wb14-p2",
+          "image": "./photo/workbook/wb14_g2_2.jpg",
+          "requiredWords": [
+            {
+              "zh": "篮球",
+              "pinyin": "lánqiú"
+            },
+            {
+              "zh": "椅子下边",
+              "pinyin": "yǐzi xiàbian"
+            }
+          ],
+          "promptIt": "Dov'è il pallone da basket?",
+          "promptEn": "Where is the basketball?",
+          "acceptedPinyin": [
+            "Lánqiú zài yǐzi xiàbian."
+          ],
+          "displayAnswerZh": "篮球在椅子下边。",
+          "displayAnswerPinyin": "Lánqiú zài yǐzi xiàbian.",
+          "displayAnswerIt": "Il pallone è sotto la sedia.",
+          "displayAnswerEn": "The basketball is under the chair."
+        },
+        {
+          "id": "wb14-p3",
+          "image": "./photo/workbook/wb14_g2_3.jpg",
+          "requiredWords": [
+            {
+              "zh": "电话",
+              "pinyin": "diànhuà"
+            },
+            {
+              "zh": "电脑旁边",
+              "pinyin": "diànnǎo pángbiān"
+            }
+          ],
+          "promptIt": "Dov'è il telefono?",
+          "promptEn": "Where is the telephone?",
+          "acceptedPinyin": [
+            "Diànhuà zài diànnǎo pángbiān."
+          ],
+          "displayAnswerZh": "电话在电脑旁边。",
+          "displayAnswerPinyin": "Diànhuà zài diànnǎo pángbiān.",
+          "displayAnswerIt": "Il telefono è accanto al computer.",
+          "displayAnswerEn": "The telephone is beside the computer."
+        },
+        {
+          "id": "wb14-p4",
+          "image": "./photo/workbook/wb14_g2_4.jpg",
+          "requiredWords": [
+            {
+              "zh": "沙发",
+              "pinyin": "shāfā"
+            },
+            {
+              "zh": "不在桌子旁边",
+              "pinyin": "bú zài zhuōzi pángbiān"
+            }
+          ],
+          "promptIt": "Scrivi la frase negativa sul divano.",
+          "promptEn": "Write the negative sentence about the sofa.",
+          "acceptedPinyin": [
+            "Shāfā bú zài zhuōzi pángbiān."
+          ],
+          "displayAnswerZh": "沙发不在桌子旁边。",
+          "displayAnswerPinyin": "Shāfā bú zài zhuōzi pángbiān.",
+          "displayAnswerIt": "Il divano non è accanto al tavolo.",
+          "displayAnswerEn": "The sofa is not beside the table."
+        },
+        {
+          "id": "wb14-p5",
+          "image": "./photo/workbook/wb14_g2_5.jpg",
+          "requiredWords": [
+            {
+              "zh": "书柜",
+              "pinyin": "shūguì"
+            },
+            {
+              "zh": "衣柜旁边",
+              "pinyin": "yīguì pángbiān"
+            }
+          ],
+          "promptIt": "Dov'è la libreria rispetto all'armadio?",
+          "promptEn": "Where is the bookcase relative to the wardrobe?",
+          "acceptedPinyin": [
+            "Shūguì zài yīguì pángbiān.",
+            "Yīguì zài shūguì pángbiān."
+          ],
+          "displayAnswerZh": "书柜在衣柜旁边。",
+          "displayAnswerPinyin": "Shūguì zài yīguì pángbiān.",
+          "displayAnswerIt": "La libreria è accanto all'armadio.",
+          "displayAnswerEn": "The bookcase is beside the wardrobe."
+        },
+        {
+          "id": "wb14-p6",
+          "image": "./photo/workbook/wb14_g2_6.jpg",
+          "requiredWords": [
+            {
+              "zh": "椅子",
+              "pinyin": "yǐzi"
+            },
+            {
+              "zh": "桌子下边",
+              "pinyin": "zhuōzi xiàbian"
+            }
+          ],
+          "promptIt": "Dov'è la sedia?",
+          "promptEn": "Where is the chair?",
+          "acceptedPinyin": [
+            "Yǐzi zài zhuōzi xiàbian."
+          ],
+          "displayAnswerZh": "椅子在桌子下边。",
+          "displayAnswerPinyin": "Yǐzi zài zhuōzi xiàbian.",
+          "displayAnswerIt": "La sedia è sotto il tavolo.",
+          "displayAnswerEn": "The chair is under the table."
+        }
+      ]
+    },
+    {
+      "id": "wb14-comm",
+      "lesson": 14,
+      "source": "workbook",
+      "kind": "dialogue_complete",
+      "titleIt": "Workbook L14 · Completa i dialoghi (illustrato)",
+      "titleEn": "Workbook L14 · Complete dialogues (illustrated)",
+      "instructionsIt": "Osserva le stanze nelle vignette e completa ciascun dialogo in Pinyin.",
+      "instructionsEn": "Look at the room scenes and complete each dialogue in exact Pinyin.",
+      "items": [
+        {
+          "id": "wb14-c1",
+          "image": "./photo/workbook/wb14_c1.jpg",
+          "promptIt": "Rispondi che la mamma è accanto alla libreria (书柜).",
+          "promptEn": "Reply that mom is beside the bookcase.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "妈妈在不在餐桌旁边？",
+              "pinyin": "Māma zài bu zài cānzhuō pángbiān?",
+              "it": "La mamma è accanto al tavolo da pranzo?",
+              "en": "Is mom beside the dining table?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "妈妈不在餐桌旁边。",
+              "pinyin": "Māma bú zài cānzhuō pángbiān.",
+              "it": "No, non è accanto al tavolo da pranzo.",
+              "en": "Mom is not beside the dining table."
+            },
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "妈妈在哪儿？",
+              "pinyin": "Māma zài nǎr?",
+              "it": "Dov'è la mamma?",
+              "en": "Where is mom?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "妈妈在书柜旁边。",
+              "pinyin": "Māma zài shūguì pángbiān.",
+              "it": "La mamma è accanto alla libreria.",
+              "en": "Mom is beside the bookcase.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Māma zài shūguì pángbiān."
+          ],
+          "displayAnswerZh": "妈妈在书柜旁边。",
+          "displayAnswerPinyin": "Māma zài shūguì pángbiān."
+        },
+        {
+          "id": "wb14-c2",
+          "image": "./photo/workbook/wb14_c1.jpg",
+          "promptIt": "Rispondi che la sorella maggiore è accanto al telefono (电话).",
+          "promptEn": "Reply that elder sister is beside the telephone.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "姐姐在不在电视旁边？",
+              "pinyin": "Jiějie zài bu zài diànshì pángbiān?",
+              "it": "La sorella maggiore è accanto alla TV?",
+              "en": "Is elder sister beside the TV?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "姐姐不在电视旁边。",
+              "pinyin": "Jiějie bú zài diànshì pángbiān.",
+              "it": "No, non è accanto alla TV.",
+              "en": "She is not beside the TV."
+            },
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "姐姐在哪儿？",
+              "pinyin": "Jiějie zài nǎr?",
+              "it": "Dov'è la sorella maggiore?",
+              "en": "Where is elder sister?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "姐姐在电话旁边。",
+              "pinyin": "Jiějie zài diànhuà pángbiān.",
+              "it": "È accanto al telefono.",
+              "en": "She is beside the telephone.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Jiějie zài diànhuà pángbiān."
+          ],
+          "displayAnswerZh": "姐姐在电话旁边。",
+          "displayAnswerPinyin": "Jiějie zài diànhuà pángbiān."
+        },
+        {
+          "id": "wb14-c3",
+          "image": "./photo/workbook/wb14_c2.jpg",
+          "promptIt": "Chiedi se papà è dietro alla sedia (椅子后边).",
+          "promptEn": "Ask if dad is behind the chair.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "爸爸在不在椅子后边？",
+              "pinyin": "Bàba zài bu zài yǐzi hòubian?",
+              "it": "Papà è dietro alla sedia?",
+              "en": "Is dad behind the chair?",
+              "isBlank": true
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "爸爸在椅子后边。",
+              "pinyin": "Bàba zài yǐzi hòubian.",
+              "it": "Sì, è dietro alla sedia.",
+              "en": "Yes, dad is behind the chair."
+            }
+          ],
+          "acceptedPinyin": [
+            "Bàba zài bu zài yǐzi hòubian?",
+            "Bàba zài bù zài yǐzi hòubian?",
+            "Bàba zài yǐzi hòubian ma?"
+          ],
+          "displayAnswerZh": "爸爸在不在椅子后边？",
+          "displayAnswerPinyin": "Bàba zài bu zài yǐzi hòubian?"
+        },
+        {
+          "id": "wb14-c4",
+          "image": "./photo/workbook/wb14_c2.jpg",
+          "promptIt": "Chiedi se il fratello minore è sotto il tavolo da pranzo (餐桌下边).",
+          "promptEn": "Ask if younger brother is under the dining table.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "弟弟在不在餐桌下边？",
+              "pinyin": "Dìdi zài bu zài cānzhuō xiàbian?",
+              "it": "Il fratello minore è sotto il tavolo da pranzo?",
+              "en": "Is younger brother under the dining table?",
+              "isBlank": true
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "弟弟在餐桌下边。",
+              "pinyin": "Dìdi zài cānzhuō xiàbian.",
+              "it": "Sì, è sotto il tavolo da pranzo.",
+              "en": "Yes, he is under the dining table."
+            }
+          ],
+          "acceptedPinyin": [
+            "Dìdi zài bu zài cānzhuō xiàbian?",
+            "Dìdi zài bù zài cānzhuō xiàbian?",
+            "Dìdi zài cānzhuō xiàbian ma?"
+          ],
+          "displayAnswerZh": "弟弟在不在餐桌下边？",
+          "displayAnswerPinyin": "Dìdi zài bu zài cānzhuō xiàbian?"
+        }
       ]
     }
   ]

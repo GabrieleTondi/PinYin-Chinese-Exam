@@ -4,6 +4,7 @@ import {
   ClipboardCheck,
   Database,
   Ear,
+  GraduationCap,
   Layers,
   Map,
   Menu,
@@ -58,6 +59,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'map', label: s.tabs.map, icon: <Map className="h-4 w-4" /> },
     { id: 'flashcards', label: s.tabs.flashcards, icon: <Layers className="h-4 w-4" /> },
     { id: 'exercises', label: s.tabs.exercises, icon: <ClipboardCheck className="h-4 w-4" /> },
+    { id: 'exam-sim', label: s.tabs.examSim, icon: <GraduationCap className="h-4 w-4" /> },
     { id: 'tone-gym', label: s.tabs.toneGym, icon: <Ear className="h-4 w-4" /> },
     { id: 'grammar', label: s.tabs.grammar, icon: <BookOpen className="h-4 w-4" /> },
   ];
@@ -86,7 +88,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Desktop nav — Apple Segmented Control with spring indicator */}
-        <div className="hidden lg:flex">
+        <div className="hidden xl:flex">
           <SegmentedNav
             items={navItems}
             value={activeTab}
@@ -127,7 +129,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-label="Menu"
-            className="pressable inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)]/80 lg:hidden cursor-pointer"
+            className="pressable inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)]/80 xl:hidden cursor-pointer"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -176,7 +178,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile Drawer */}
       {menuOpen && (
-        <div className="glass-sheet border-x-0 border-b-0 px-4 py-3 lg:hidden">
+        <div className="glass-sheet border-x-0 border-b-0 px-4 py-3 xl:hidden">
           <nav className="grid grid-cols-1 gap-1.5">
             {navItems.map((item) => {
               const active = activeTab === item.id;

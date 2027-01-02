@@ -19,7 +19,14 @@
       "meaningIt": "tu",
       "category": "pronouns",
       "lesson": 1,
-      "examples": [{ "zh": "你好！", "pinyin": "Nǐ hǎo!", "en": "Hello!", "it": "Ciao!" }]
+      "examples": [
+        {
+          "zh": "你好！",
+          "pinyin": "Nǐ hǎo!",
+          "en": "Hello!",
+          "it": "Ciao!"
+        }
+      ]
     },
     {
       "id": "v01-hao",
@@ -30,7 +37,14 @@
       "meaningIt": "buono, bene",
       "category": "adjectives",
       "lesson": 1,
-      "examples": [{ "zh": "很好。", "pinyin": "Hěn hǎo.", "en": "Very good.", "it": "Molto bene." }]
+      "examples": [
+        {
+          "zh": "很好。",
+          "pinyin": "Hěn hǎo.",
+          "en": "Very good.",
+          "it": "Molto bene."
+        }
+      ]
     },
     {
       "id": "v01-wo",
@@ -41,7 +55,14 @@
       "meaningIt": "io, me",
       "category": "pronouns",
       "lesson": 1,
-      "examples": [{ "zh": "我叫王方方。", "pinyin": "Wǒ jiào Wáng Fāngfāng.", "en": "My name is Wang Fangfang.", "it": "Mi chiamo Wang Fangfang." }]
+      "examples": [
+        {
+          "zh": "我叫王方方。",
+          "pinyin": "Wǒ jiào Wáng Fāngfāng.",
+          "en": "My name is Wang Fangfang.",
+          "it": "Mi chiamo Wang Fangfang."
+        }
+      ]
     },
     {
       "id": "v01-jiao",
@@ -52,7 +73,14 @@
       "meaningIt": "chiamarsi",
       "category": "verbs",
       "lesson": 1,
-      "examples": [{ "zh": "你叫什么名字？", "pinyin": "Nǐ jiào shénme míngzi?", "en": "What is your name?", "it": "Come ti chiami?" }]
+      "examples": [
+        {
+          "zh": "你叫什么名字？",
+          "pinyin": "Nǐ jiào shénme míngzi?",
+          "en": "What is your name?",
+          "it": "Come ti chiami?"
+        }
+      ]
     },
     {
       "id": "v01-shenme",
@@ -63,7 +91,14 @@
       "meaningIt": "che cosa",
       "category": "pronouns",
       "lesson": 1,
-      "examples": [{ "zh": "他叫什么名字？", "pinyin": "Tā jiào shénme míngzi?", "en": "What is his name?", "it": "Come si chiama lui?" }]
+      "examples": [
+        {
+          "zh": "他叫什么名字？",
+          "pinyin": "Tā jiào shénme míngzi?",
+          "en": "What is his name?",
+          "it": "Come si chiama lui?"
+        }
+      ]
     },
     {
       "id": "v01-mingzi",
@@ -74,7 +109,14 @@
       "meaningIt": "nome",
       "category": "objects",
       "lesson": 1,
-      "examples": [{ "zh": "你叫什么名字？", "pinyin": "Nǐ jiào shénme míngzi?", "en": "What's your name?", "it": "Qual è il tuo nome?" }]
+      "examples": [
+        {
+          "zh": "你叫什么名字？",
+          "pinyin": "Nǐ jiào shénme míngzi?",
+          "en": "What's your name?",
+          "it": "Qual è il tuo nome?"
+        }
+      ]
     },
     {
       "id": "v01-xing",
@@ -85,7 +127,14 @@
       "meaningIt": "fare di cognome",
       "category": "verbs",
       "lesson": 1,
-      "examples": [{ "zh": "我姓林，叫林木。", "pinyin": "Wǒ xìng Lín, jiào Lín Mù.", "en": "My surname is Lin, my name is Lin Mu.", "it": "Di cognome faccio Lin, mi chiamo Lin Mu." }]
+      "examples": [
+        {
+          "zh": "我姓林，叫林木。",
+          "pinyin": "Wǒ xìng Lín, jiào Lín Mù.",
+          "en": "My surname is Lin, my name is Lin Mu.",
+          "it": "Di cognome faccio Lin, mi chiamo Lin Mu."
+        }
+      ]
     },
     {
       "id": "v01-ta-he",
@@ -96,7 +145,14 @@
       "meaningIt": "lui",
       "category": "pronouns",
       "lesson": 1,
-      "examples": [{ "zh": "他叫刘大双。", "pinyin": "Tā jiào Liú Dàshuāng.", "en": "His name is Liu Dashuang.", "it": "Lui si chiama Liu Dashuang." }]
+      "examples": [
+        {
+          "zh": "他叫刘大双。",
+          "pinyin": "Tā jiào Liú Dàshuāng.",
+          "en": "His name is Liu Dashuang.",
+          "it": "Lui si chiama Liu Dashuang."
+        }
+      ]
     }
   ],
   "dialogues": [
@@ -105,14 +161,70 @@
       "titleEn": "What are their names?",
       "titleIt": "Come si chiamano?",
       "lines": [
-        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "你好！", "pinyin": "Nǐ hǎo!", "en": "Hello!", "it": "Ciao!" },
-        { "speaker": "Lín Mù", "speakerGender": "male", "zh": "你好！", "pinyin": "Nǐ hǎo!", "en": "Hello!", "it": "Ciao!" },
-        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "我叫王方方。你叫什么名字？", "pinyin": "Wǒ jiào Wáng Fāngfāng. Nǐ jiào shénme míngzi?", "en": "My name is Wang Fangfang. What's your name?", "it": "Mi chiamo Wang Fangfang. Come ti chiami?" },
-        { "speaker": "Lín Mù", "speakerGender": "male", "zh": "我姓林，叫林木。", "pinyin": "Wǒ xìng Lín, jiào Lín Mù.", "en": "My family name is Lin, and my full name is Lin Mu.", "it": "Il mio cognome è Lin, mi chiamo Lin Mu." },
-        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "他叫什么名字？", "pinyin": "Tā jiào shénme míngzi?", "en": "What's his name?", "it": "Come si chiama lui?" },
-        { "speaker": "Lín Mù", "speakerGender": "male", "zh": "他叫刘大双。", "pinyin": "Tā jiào Liú Dàshuāng.", "en": "His name is Liu Dashuang.", "it": "Si chiama Liu Dashuang." },
-        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "他叫什么名字？", "pinyin": "Tā jiào shénme míngzi?", "en": "What's his name?", "it": "Come si chiama lui?" },
-        { "speaker": "Lín Mù", "speakerGender": "male", "zh": "他叫刘小双。", "pinyin": "Tā jiào Liú Xiǎoshuāng.", "en": "His name is Liu Xiaoshuang.", "it": "Si chiama Liu Xiaoshuang." }
+        {
+          "speaker": "Wáng Fāngfāng",
+          "speakerGender": "female",
+          "zh": "你好！",
+          "pinyin": "Nǐ hǎo!",
+          "en": "Hello!",
+          "it": "Ciao!"
+        },
+        {
+          "speaker": "Lín Mù",
+          "speakerGender": "male",
+          "zh": "你好！",
+          "pinyin": "Nǐ hǎo!",
+          "en": "Hello!",
+          "it": "Ciao!"
+        },
+        {
+          "speaker": "Wáng Fāngfāng",
+          "speakerGender": "female",
+          "zh": "我叫王方方。你叫什么名字？",
+          "pinyin": "Wǒ jiào Wáng Fāngfāng. Nǐ jiào shénme míngzi?",
+          "en": "My name is Wang Fangfang. What's your name?",
+          "it": "Mi chiamo Wang Fangfang. Come ti chiami?"
+        },
+        {
+          "speaker": "Lín Mù",
+          "speakerGender": "male",
+          "zh": "我姓林，叫林木。",
+          "pinyin": "Wǒ xìng Lín, jiào Lín Mù.",
+          "en": "My family name is Lin, and my full name is Lin Mu.",
+          "it": "Il mio cognome è Lin, mi chiamo Lin Mu."
+        },
+        {
+          "speaker": "Wáng Fāngfāng",
+          "speakerGender": "female",
+          "zh": "他叫什么名字？",
+          "pinyin": "Tā jiào shénme míngzi?",
+          "en": "What's his name?",
+          "it": "Come si chiama lui?"
+        },
+        {
+          "speaker": "Lín Mù",
+          "speakerGender": "male",
+          "zh": "他叫刘大双。",
+          "pinyin": "Tā jiào Liú Dàshuāng.",
+          "en": "His name is Liu Dashuang.",
+          "it": "Si chiama Liu Dashuang."
+        },
+        {
+          "speaker": "Wáng Fāngfāng",
+          "speakerGender": "female",
+          "zh": "他叫什么名字？",
+          "pinyin": "Tā jiào shénme míngzi?",
+          "en": "What's his name?",
+          "it": "Come si chiama lui?"
+        },
+        {
+          "speaker": "Lín Mù",
+          "speakerGender": "male",
+          "zh": "他叫刘小双。",
+          "pinyin": "Tā jiào Liú Xiǎoshuāng.",
+          "en": "His name is Liu Xiaoshuang.",
+          "it": "Si chiama Liu Xiaoshuang."
+        }
       ]
     }
   ],
@@ -126,8 +238,19 @@
       "explanationEn": "Subject + Verb + Object is the most common sentence structure in Chinese. In special questions with 什么, the interrogative stays in the exact same position as the answer.",
       "explanationIt": "Soggetto + Verbo + Oggetto è la struttura più comune in cinese. Nelle domande con 什么 la parola interrogativa resta nella stessa posizione in cui compare la risposta.",
       "examples": [
-        { "zh": "我叫王方方。", "pinyin": "Wǒ jiào Wáng Fāngfāng.", "en": "My name is Wang Fangfang.", "it": "Mi chiamo Wang Fangfang." },
-        { "zh": "你叫什么名字？", "pinyin": "Nǐ jiào shénme míngzi?", "en": "What's your name?", "it": "Come ti chiami?", "highlight": "什么" }
+        {
+          "zh": "我叫王方方。",
+          "pinyin": "Wǒ jiào Wáng Fāngfāng.",
+          "en": "My name is Wang Fangfang.",
+          "it": "Mi chiamo Wang Fangfang."
+        },
+        {
+          "zh": "你叫什么名字？",
+          "pinyin": "Nǐ jiào shénme míngzi?",
+          "en": "What's your name?",
+          "it": "Come ti chiami?",
+          "highlight": "什么"
+        }
       ]
     },
     {
@@ -139,9 +262,650 @@
       "explanationEn": "In Chinese names, the family name always precedes the given name. For example, in 王方方, 王 is the family name and 方方 is the given name. Notice Liu Dashuang (older twin) and Liu Xiaoshuang (younger twin).",
       "explanationIt": "Nei nomi cinesi il cognome precede sempre il nome proprio. Esempio: in 王方方, 王 è il cognome e 方方 è il nome. Nota i gemelli 刘大双 (maggiore) e 刘小双 (minore).",
       "examples": [
-        { "zh": "我姓林，叫林木。", "pinyin": "Wǒ xìng Lín, jiào Lín Mù.", "en": "My family name is Lin, my name is Lin Mu.", "it": "Faccio di cognome Lin, mi chiamo Lin Mu." }
+        {
+          "zh": "我姓林，叫林木。",
+          "pinyin": "Wǒ xìng Lín, jiào Lín Mù.",
+          "en": "My family name is Lin, my name is Lin Mu.",
+          "it": "Faccio di cognome Lin, mi chiamo Lin Mu."
+        }
       ]
     }
   ],
-  "exercises": []
+  "exercises": [
+    {
+      "id": "wb01-match",
+      "lesson": 1,
+      "source": "workbook",
+      "kind": "matching",
+      "titleIt": "Workbook L1 · Abbina parole e significati",
+      "titleEn": "Workbook L1 · Match words with meanings",
+      "instructionsIt": "Abbina ogni parola cinese al suo significato corretto.",
+      "instructionsEn": "Match each Chinese word with its correct meaning.",
+      "items": [
+        {
+          "id": "wb01-m1",
+          "left": "你 (nǐ)",
+          "right": "tu (you)",
+          "promptIt": "tu",
+          "promptEn": "you"
+        },
+        {
+          "id": "wb01-m2",
+          "left": "我 (wǒ)",
+          "right": "io, me (I, me)",
+          "promptIt": "io, me",
+          "promptEn": "I, me"
+        },
+        {
+          "id": "wb01-m3",
+          "left": "他 (tā)",
+          "right": "lui (he, him)",
+          "promptIt": "lui",
+          "promptEn": "he, him"
+        },
+        {
+          "id": "wb01-m4",
+          "left": "好 (hǎo)",
+          "right": "bene, buono (good)",
+          "promptIt": "bene, buono",
+          "promptEn": "good"
+        },
+        {
+          "id": "wb01-m5",
+          "left": "什么 (shénme)",
+          "right": "che cosa (what)",
+          "promptIt": "che cosa",
+          "promptEn": "what"
+        },
+        {
+          "id": "wb01-m6",
+          "left": "名字 (míngzi)",
+          "right": "nome (name)",
+          "promptIt": "nome",
+          "promptEn": "name"
+        }
+      ]
+    },
+    {
+      "id": "wb01-fill",
+      "lesson": 1,
+      "source": "workbook",
+      "kind": "fill_blank",
+      "titleIt": "Workbook L1 · Completa con 叫 o 姓",
+      "titleEn": "Workbook L1 · Choose 叫 or 姓",
+      "instructionsIt": "Scegli 叫 (chiamarsi) o 姓 (fare di cognome) per completare ogni frase.",
+      "instructionsEn": "Choose 叫 (be called) or 姓 (be surnamed) to fill in each blank.",
+      "grammarRefId": "g01-svo",
+      "wordBank": [
+        {
+          "key": "a",
+          "zh": "叫",
+          "pinyin": "jiào",
+          "meaningEn": "be called"
+        },
+        {
+          "key": "b",
+          "zh": "姓",
+          "pinyin": "xìng",
+          "meaningEn": "be surnamed"
+        }
+      ],
+      "items": [
+        {
+          "id": "wb01-f1",
+          "zh": "你 ____ 什么名字？",
+          "pinyin": "Nǐ ____ shénme míngzi?",
+          "promptIt": "Come ti chiami?",
+          "promptEn": "What is your name?",
+          "blankAnswer": "a"
+        },
+        {
+          "id": "wb01-f2",
+          "zh": "我 ____ 林。",
+          "pinyin": "Wǒ ____ Lín.",
+          "promptIt": "Faccio di cognome Lin.",
+          "promptEn": "My family name is Lin.",
+          "blankAnswer": "b"
+        },
+        {
+          "id": "wb01-f3",
+          "zh": "我姓林，____ 林木。",
+          "pinyin": "Wǒ xìng Lín, ____ Lín Mù.",
+          "promptIt": "Faccio di cognome Lin, mi chiamo Lin Mu.",
+          "promptEn": "My surname is Lin, my name is Lin Mu.",
+          "blankAnswer": "a"
+        },
+        {
+          "id": "wb01-f4",
+          "zh": "我 ____ 王。",
+          "pinyin": "Wǒ ____ Wáng.",
+          "promptIt": "Faccio di cognome Wang.",
+          "promptEn": "My family name is Wang.",
+          "blankAnswer": "b"
+        },
+        {
+          "id": "wb01-f5",
+          "zh": "他 ____ 刘。",
+          "pinyin": "Tā ____ Liú.",
+          "promptIt": "Fa di cognome Liu.",
+          "promptEn": "His family name is Liu.",
+          "blankAnswer": "b"
+        },
+        {
+          "id": "wb01-f6",
+          "zh": "他姓刘，他 ____ 刘大双。",
+          "pinyin": "Tā xìng Liú, tā ____ Liú Dàshuāng.",
+          "promptIt": "Fa di cognome Liu, si chiama Liu Dashuang.",
+          "promptEn": "His surname is Liu, he is called Liu Dashuang.",
+          "blankAnswer": "a"
+        }
+      ]
+    },
+    {
+      "id": "wb01-pos",
+      "lesson": 1,
+      "source": "workbook",
+      "kind": "word_position",
+      "titleIt": "Workbook L1 · Posizione della parola (A / B / C)",
+      "titleEn": "Workbook L1 · Word position (A / B / C)",
+      "instructionsIt": "Scegli la posizione corretta (A, B o C) per la parola indicata.",
+      "instructionsEn": "Choose the proper position (A, B, or C) for the word in brackets.",
+      "grammarRefId": "g01-svo",
+      "items": [
+        {
+          "id": "wb01-p1",
+          "promptIt": "Come ti chiami?",
+          "promptEn": "What is your name?",
+          "sentenceParts": [
+            "",
+            "你",
+            "叫",
+            "名字？"
+          ],
+          "sentencePartsPinyin": [
+            "",
+            "nǐ",
+            "jiào",
+            "míngzi?"
+          ],
+          "targetWord": "什么",
+          "targetWordPinyin": "shénme",
+          "correctSlot": 2,
+          "displayAnswerZh": "你叫什么名字？",
+          "displayAnswerPinyin": "Nǐ jiào shénme míngzi?"
+        },
+        {
+          "id": "wb01-p2",
+          "promptIt": "Mi chiamo Wang Fangfang.",
+          "promptEn": "My name is Wang Fangfang.",
+          "sentenceParts": [
+            "",
+            "我",
+            "王方方",
+            "。"
+          ],
+          "sentencePartsPinyin": [
+            "",
+            "wǒ",
+            "Wáng Fāngfāng",
+            "."
+          ],
+          "targetWord": "叫",
+          "targetWordPinyin": "jiào",
+          "correctSlot": 1,
+          "displayAnswerZh": "我叫王方方。",
+          "displayAnswerPinyin": "Wǒ jiào Wáng Fāngfāng."
+        },
+        {
+          "id": "wb01-p3",
+          "promptIt": "Come si chiama lei?",
+          "promptEn": "What is she called?",
+          "sentenceParts": [
+            "",
+            "她",
+            "叫",
+            "？"
+          ],
+          "sentencePartsPinyin": [
+            "",
+            "tā",
+            "jiào",
+            "?"
+          ],
+          "targetWord": "什么",
+          "targetWordPinyin": "shénme",
+          "correctSlot": 2,
+          "displayAnswerZh": "她叫什么？",
+          "displayAnswerPinyin": "Tā jiào shénme?"
+        },
+        {
+          "id": "wb01-p4",
+          "promptIt": "Il suo cognome è Lin.",
+          "promptEn": "His family name is Lin.",
+          "sentenceParts": [
+            "",
+            "他",
+            "林",
+            "。"
+          ],
+          "sentencePartsPinyin": [
+            "",
+            "tā",
+            "Lín",
+            "."
+          ],
+          "targetWord": "姓",
+          "targetWordPinyin": "xìng",
+          "correctSlot": 1,
+          "displayAnswerZh": "他姓林。",
+          "displayAnswerPinyin": "Tā xìng Lín."
+        },
+        {
+          "id": "wb01-p5",
+          "promptIt": "Fa di cognome Liu, si chiama Liu Xiaoshuang.",
+          "promptEn": "His surname is Liu, his name is Liu Xiaoshuang.",
+          "sentenceParts": [
+            "",
+            "姓",
+            "刘，",
+            "叫刘小双。"
+          ],
+          "sentencePartsPinyin": [
+            "",
+            "xìng",
+            "Liú,",
+            "jiào Liú Xiǎoshuāng."
+          ],
+          "targetWord": "他",
+          "targetWordPinyin": "tā",
+          "correctSlot": 0,
+          "displayAnswerZh": "他姓刘，叫刘小双。",
+          "displayAnswerPinyin": "Tā xìng Liú, jiào Liú Xiǎoshuāng."
+        },
+        {
+          "id": "wb01-p6",
+          "promptIt": "Come si chiama lui?",
+          "promptEn": "What is his name?",
+          "sentenceParts": [
+            "",
+            "叫",
+            "什么",
+            "名字？"
+          ],
+          "sentencePartsPinyin": [
+            "",
+            "jiào",
+            "shénme",
+            "míngzi?"
+          ],
+          "targetWord": "他",
+          "targetWordPinyin": "tā",
+          "correctSlot": 0,
+          "displayAnswerZh": "他叫什么名字？",
+          "displayAnswerPinyin": "Tā jiào shénme míngzi?"
+        }
+      ]
+    },
+    {
+      "id": "wb01-unsc",
+      "lesson": 1,
+      "source": "workbook",
+      "kind": "unscramble",
+      "titleIt": "Workbook L1 · Riordina le frasi",
+      "titleEn": "Workbook L1 · Unscramble sentences",
+      "instructionsIt": "Clicca le parole nell’ordine corretto per formare la frase.",
+      "instructionsEn": "Click the words in the right order to form each sentence.",
+      "grammarRefId": "g01-svo",
+      "items": [
+        {
+          "id": "wb01-u1",
+          "promptIt": "Mi chiamo Wang Fangfang.",
+          "promptEn": "My name is Wang Fangfang.",
+          "tokens": [
+            {
+              "zh": "叫",
+              "pinyin": "jiào"
+            },
+            {
+              "zh": "王方方",
+              "pinyin": "Wáng Fāngfāng"
+            },
+            {
+              "zh": "我",
+              "pinyin": "wǒ"
+            }
+          ],
+          "correctOrder": [
+            2,
+            0,
+            1
+          ],
+          "displayAnswerZh": "我叫王方方。",
+          "displayAnswerPinyin": "Wǒ jiào Wáng Fāngfāng."
+        },
+        {
+          "id": "wb01-u2",
+          "promptIt": "Il suo cognome è Lin.",
+          "promptEn": "His family name is Lin.",
+          "tokens": [
+            {
+              "zh": "姓",
+              "pinyin": "xìng"
+            },
+            {
+              "zh": "他",
+              "pinyin": "tā"
+            },
+            {
+              "zh": "林",
+              "pinyin": "Lín"
+            }
+          ],
+          "correctOrder": [
+            1,
+            0,
+            2
+          ],
+          "displayAnswerZh": "他姓林。",
+          "displayAnswerPinyin": "Tā xìng Lín."
+        },
+        {
+          "id": "wb01-u3",
+          "promptIt": "Come ti chiami?",
+          "promptEn": "What are you called?",
+          "tokens": [
+            {
+              "zh": "什么",
+              "pinyin": "shénme"
+            },
+            {
+              "zh": "叫",
+              "pinyin": "jiào"
+            },
+            {
+              "zh": "你",
+              "pinyin": "nǐ"
+            }
+          ],
+          "correctOrder": [
+            2,
+            1,
+            0
+          ],
+          "displayAnswerZh": "你叫什么？",
+          "displayAnswerPinyin": "Nǐ jiào shénme?"
+        },
+        {
+          "id": "wb01-u4",
+          "promptIt": "Si chiama Liu Xiaoshuang.",
+          "promptEn": "He is called Liu Xiaoshuang.",
+          "tokens": [
+            {
+              "zh": "他",
+              "pinyin": "tā"
+            },
+            {
+              "zh": "刘小双",
+              "pinyin": "Liú Xiǎoshuāng"
+            },
+            {
+              "zh": "叫",
+              "pinyin": "jiào"
+            }
+          ],
+          "correctOrder": [
+            0,
+            2,
+            1
+          ],
+          "displayAnswerZh": "他叫刘小双。",
+          "displayAnswerPinyin": "Tā jiào Liú Xiǎoshuāng."
+        },
+        {
+          "id": "wb01-u5",
+          "promptIt": "Come si chiama lui?",
+          "promptEn": "What is his name?",
+          "tokens": [
+            {
+              "zh": "叫",
+              "pinyin": "jiào"
+            },
+            {
+              "zh": "名字",
+              "pinyin": "míngzi"
+            },
+            {
+              "zh": "他",
+              "pinyin": "tā"
+            },
+            {
+              "zh": "什么",
+              "pinyin": "shénme"
+            }
+          ],
+          "correctOrder": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "displayAnswerZh": "他叫什么名字？",
+          "displayAnswerPinyin": "Tā jiào shénme míngzi?"
+        },
+        {
+          "id": "wb01-u6",
+          "promptIt": "Come ti chiami (nome completo)?",
+          "promptEn": "What is your name?",
+          "tokens": [
+            {
+              "zh": "什么",
+              "pinyin": "shénme"
+            },
+            {
+              "zh": "你",
+              "pinyin": "nǐ"
+            },
+            {
+              "zh": "名字",
+              "pinyin": "míngzi"
+            },
+            {
+              "zh": "叫",
+              "pinyin": "jiào"
+            }
+          ],
+          "correctOrder": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "displayAnswerZh": "你叫什么名字？",
+          "displayAnswerPinyin": "Nǐ jiào shénme míngzi?"
+        }
+      ]
+    },
+    {
+      "id": "wb01-comm",
+      "lesson": 1,
+      "source": "workbook",
+      "kind": "dialogue_complete",
+      "titleIt": "Workbook L1 · Completa i dialoghi (illustrato)",
+      "titleEn": "Workbook L1 · Complete the dialogues (illustrated)",
+      "instructionsIt": "Completa la battuta mancante in Pinyin rigoroso osservando la vignetta.",
+      "instructionsEn": "Complete the missing line in exact Pinyin based on the picture.",
+      "items": [
+        {
+          "id": "wb01-c1",
+          "image": "./photo/workbook/wb01_c1.jpg",
+          "promptIt": "Rispondi salutando Wang Fangfang.",
+          "promptEn": "Reply greeting Wang Fangfang.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "male",
+              "zh": "你好！刘大双。",
+              "pinyin": "Nǐ hǎo! Liú Dàshuāng.",
+              "it": "Ciao! Liu Dashuang.",
+              "en": "Hello! Liu Dashuang."
+            },
+            {
+              "speaker": "B",
+              "gender": "female",
+              "zh": "你好！王方方。",
+              "pinyin": "Nǐ hǎo! Wáng Fāngfāng.",
+              "it": "Ciao! Wang Fangfang.",
+              "en": "Hello! Wang Fangfang.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Nǐ hǎo! Wáng Fāngfāng.",
+            "Nǐ hǎo, Wáng Fāngfāng."
+          ],
+          "displayAnswerZh": "你好！王方方。",
+          "displayAnswerPinyin": "Nǐ hǎo! Wáng Fāngfāng."
+        },
+        {
+          "id": "wb01-c2",
+          "image": "./photo/workbook/wb01_c2.jpg",
+          "promptIt": "Rispondi alla domanda presentando il nome 'Wang Fangfang'.",
+          "promptEn": "Answer introducing yourself as Wang Fangfang.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "你好！",
+              "pinyin": "Nǐ hǎo!",
+              "it": "Ciao!",
+              "en": "Hello!"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "您好！",
+              "pinyin": "Nín hǎo!",
+              "it": "Salve!",
+              "en": "Hello (polite)!"
+            },
+            {
+              "speaker": "A",
+              "gender": "male",
+              "zh": "你叫什么名字？",
+              "pinyin": "Nǐ jiào shénme míngzi?",
+              "it": "Come ti chiami?",
+              "en": "What is your name?"
+            },
+            {
+              "speaker": "B",
+              "gender": "female",
+              "zh": "我叫王方方。",
+              "pinyin": "Wǒ jiào Wáng Fāngfāng.",
+              "it": "Mi chiamo Wang Fangfang.",
+              "en": "My name is Wang Fangfang.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Wǒ jiào Wáng Fāngfāng."
+          ],
+          "displayAnswerZh": "我叫王方方。",
+          "displayAnswerPinyin": "Wǒ jiào Wáng Fāngfāng."
+        },
+        {
+          "id": "wb01-c3",
+          "image": "./photo/workbook/wb01_c3.jpg",
+          "promptIt": "Chiedi al ragazzo come si chiama (nome completo).",
+          "promptEn": "Ask the boy what his name is.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "你好！",
+              "pinyin": "Nǐ hǎo!",
+              "it": "Ciao!",
+              "en": "Hello!"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "您好！",
+              "pinyin": "Nín hǎo!",
+              "it": "Salve!",
+              "en": "Hello (polite)!"
+            },
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "你叫什么名字？",
+              "pinyin": "Nǐ jiào shénme míngzi?",
+              "it": "Come ti chiami?",
+              "en": "What is your name?",
+              "isBlank": true
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "我叫刘小双。",
+              "pinyin": "Wǒ jiào Liú Xiǎoshuāng.",
+              "it": "Mi chiamo Liu Xiaoshuang.",
+              "en": "My name is Liu Xiaoshuang."
+            }
+          ],
+          "acceptedPinyin": [
+            "Nǐ jiào shénme míngzi?",
+            "Nǐ jiào shénme?"
+          ],
+          "displayAnswerZh": "你叫什么名字？",
+          "displayAnswerPinyin": "Nǐ jiào shénme míngzi?"
+        },
+        {
+          "id": "wb01-c4",
+          "image": "./photo/workbook/wb01_c4.jpg",
+          "promptIt": "Rispondi che il suo cognome è Liu.",
+          "promptEn": "Reply that his surname is Liu.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "他姓什么？",
+              "pinyin": "Tā xìng shénme?",
+              "it": "Qual è il suo cognome?",
+              "en": "What is his surname?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他姓刘。",
+              "pinyin": "Tā xìng Liú.",
+              "it": "Il suo cognome è Liu.",
+              "en": "His surname is Liu.",
+              "isBlank": true
+            },
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "他叫什么名字？",
+              "pinyin": "Tā jiào shénme míngzi?",
+              "it": "Come si chiama?",
+              "en": "What is his name?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他叫刘大双。",
+              "pinyin": "Tā jiào Liú Dàshuāng.",
+              "it": "Si chiama Liu Dashuang.",
+              "en": "His name is Liu Dashuang."
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā xìng Liú."
+          ],
+          "displayAnswerZh": "他姓刘。",
+          "displayAnswerPinyin": "Tā xìng Liú."
+        }
+      ]
+    }
+  ]
 }

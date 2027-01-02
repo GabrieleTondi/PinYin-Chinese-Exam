@@ -1,6 +1,6 @@
 export type UiLang = 'it' | 'en';
 export type ThemeMode = 'light' | 'dark';
-export type ActiveTab = 'map' | 'flashcards' | 'exercises' | 'tone-gym' | 'grammar';
+export type ActiveTab = 'map' | 'flashcards' | 'exercises' | 'exam-sim' | 'tone-gym' | 'grammar';
 export type VoiceMode = 'alternating' | 'female' | 'male' | 'specific';
 export type SrsRating = 'forget' | 'hard' | 'recalled' | 'easy';
 export type MapStatus = 'unmarked' | 'learning' | 'known';
@@ -105,7 +105,11 @@ export type ExerciseKind =
   | 'ask_underlined'
   | 'translate_pinyin'
   | 'matching'
-  | 'categorize';
+  | 'categorize'
+  | 'pinyin_from_hanzi'
+  | 'multi_collocation'
+  | 'dialogue_complete'
+  | 'picture_describe';
 
 export interface ExerciseItem {
   id: string;
@@ -139,6 +143,24 @@ export interface ExerciseItem {
   left?: string;
   right?: string;
   correctCategory?: string;
+  /** Optional illustration path (e.g. ./photo/workbook/wb08_g1_1.jpg or ./photo/textbook/driver.jpg) */
+  image?: string;
+  /** For picture_describe: required prompt words */
+  requiredWords?: { zh: string; pinyin: string }[];
+  /** For multi_collocation: valid wordBank keys (compared as set) */
+  acceptedCollocations?: string[];
+  /** For dialogue_complete: conversation turns with blank turn(s) marked isBlank: true */
+  dialogueTurns?: {
+    speaker: string;
+    gender?: 'male' | 'female';
+    zh: string;
+    pinyin: string;
+    en: string;
+    it: string;
+    isBlank?: boolean;
+  }[];
+  /** For pinyin_from_hanzi: prompt display mode ('hanzi' | 'meaning' | 'image') */
+  promptMode?: 'hanzi' | 'meaning' | 'image';
 }
 
 export interface Exercise {
@@ -299,6 +321,51 @@ export interface ListeningSentenceQItem {
   options: { key: 'A' | 'B' | 'C'; zh: string; pinyin: string; en: string; it: string; correct: boolean }[];
 }
 
+export type TextbookAudioKind = 'dialogue' | 'qa_hints' | 'pattern_qa' | 'numbers';
+
+export interface TextbookAudioLine {
+  speaker: string;
+  gender: 'female' | 'male';
+  role: 'question' | 'answer' | 'narration';
+  zh: string;
+  pinyin: string;
+  en: string;
+  it: string;
+}
+
+export interface TextbookAudioItem {
+  id: string;
+  label: string; // e.g. '1', '(1)', '1–10 & 0'
+  hints?: { zh: string; pinyin: string }[];
+  image?: string;
+  lines: TextbookAudioLine[];
+}
+
+export interface TextbookListeningTrack {
+  id: string; // e.g. 'book-02-2'
+  trackCode: string; // e.g. '02-1 / 02-2', '02-4', '01-1', '12-4'
+  lesson: number; // 1..14
+  page: number; // textbook page number
+  kind: TextbookAudioKind;
+  supportsQuestionOnly?: boolean; // true for XX-1/XX-2 and XX-4 tracks
+  titleZh: string;
+  titleEn: string;
+  titleIt: string;
+  instructionsEn: string;
+  instructionsIt: string;
+  comprehensionQ?: {
+    zh: string;
+    pinyin: string;
+    en: string;
+    it: string;
+    answerZh: string;
+    answerPinyin: string;
+    answerEn: string;
+    answerIt: string;
+  };
+  items: TextbookAudioItem[];
+}
+
 export interface CharEntry {
   pinyin: string;
   tone: 1 | 2 | 3 | 4 | 5;
@@ -350,10 +417,25 @@ export interface FlashcardPrefs {
   skipMastered: boolean;
 }
 
+export interface ExamSimulationRecord {
+  id: string;
+  completedAt: number;
+  durationSec: number;
+  timed: boolean;
+  totalCorrect: number;
+  totalQuestions: number;
+  listeningCorrect: number;
+  listeningTotal: number;
+  rwCorrect: number;
+  rwTotal: number;
+  sectionScores: Record<ExamSectionId, { correct: number; total: number }>;
+}
+
 export interface AppState {
   version: number;
   srs: Record<string, SrsRecord>;
   completedExercises: Record<string, { score: number; total: number; completedAt: number }>;
+  examSimulations: ExamSimulationRecord[];
   customCards: VocabItem[];
   customCategories: CustomCategory[];
   /** Override mnemonic stroke index per `${char}:${tone}` */

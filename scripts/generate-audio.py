@@ -130,6 +130,16 @@ def collect_texts():
             if re.search(r"[\u4e00-\u9fff]", val):
                 tier_a.add(val)
 
+    # 2b. Textbook listening exercises L1–L14 (src/data/textbookListening.ts)
+    tb_path = ROOT / "src" / "data" / "textbookListening.ts"
+    if tb_path.exists():
+        tb_src = tb_path.read_text(encoding="utf-8")
+        for field in ["zh", "answerZh"]:
+            for m in re.finditer(rf"\b{field}:\s*(['\"])(.*?)\1", tb_src):
+                val = norm_key(m.group(2))
+                if re.search(r"[\u4e00-\u9fff]", val):
+                    tier_b.add(val)
+
     # 3. Tone pair matrix (src/data/tonePairs.ts)
     tone_src = (ROOT / "src" / "data" / "tonePairs.ts").read_text(encoding="utf-8")
     for m in re.finditer(r"hanzi:\s*'([^']+)'", tone_src):

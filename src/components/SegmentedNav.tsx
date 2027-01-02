@@ -47,6 +47,8 @@ export function SegmentedNav<T extends string>({
       const targetX = bRect.left - cRect.left;
       const targetW = bRect.width;
 
+      if (targetW <= 0) return;
+
       if (!xSpring.current) {
         xSpring.current = createSpringController(targetX, (x) => {
           if (pillRef.current) {
@@ -131,7 +133,7 @@ export function SegmentedNav<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(item.id)}
-            className={`pressable relative z-10 inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium whitespace-nowrap cursor-pointer transition-colors ${
+            className={`pressable relative z-10 inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 2xl:px-3 text-[13px] 2xl:text-sm font-medium whitespace-nowrap cursor-pointer transition-colors ${
               active
                 ? accentPill
                   ? 'text-[var(--accent-ink)] font-semibold'

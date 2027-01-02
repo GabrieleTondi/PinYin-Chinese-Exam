@@ -10,19 +10,248 @@
   "summaryEn": "Family members, verb 有 / 没有 (have / not have), measure word 个, and adjective 漂亮.",
   "slideRefs": [],
   "vocab": [
-    { "id": "v11-baba", "hanzi": "爸爸", "pinyin": "bàba", "pos": "n.", "meaningEn": "dad, father", "meaningIt": "papà, padre", "category": "family", "lesson": 11, "examples": [{ "zh": "我爸爸是经理。", "pinyin": "Wǒ bàba shì jīnglǐ.", "en": "My father is a manager.", "it": "Mio padre è direttore." }] },
-    { "id": "v11-mama", "hanzi": "妈妈", "pinyin": "māma", "pos": "n.", "meaningEn": "mom, mother", "meaningIt": "mamma, madre", "category": "family", "lesson": 11, "examples": [{ "zh": "我妈妈是家庭主妇。", "pinyin": "Wǒ māma shì jiātíng zhǔfù.", "en": "My mother is a housewife.", "it": "Mia madre è casalinga." }] },
-    { "id": "v11-piaoliang", "hanzi": "漂亮", "pinyin": "piàoliang", "pos": "adj.", "meaningEn": "beautiful, pretty", "meaningIt": "bello/a, carino/a", "category": "adjectives", "lesson": 11, "examples": [{ "zh": "她很漂亮。", "pinyin": "Tā hěn piàoliang.", "en": "She is very pretty.", "it": "È molto bella." }] },
-    { "id": "v11-you", "hanzi": "有", "pinyin": "yǒu", "pos": "v.", "meaningEn": "to have", "meaningIt": "avere, esserci", "category": "verbs", "lesson": 11, "examples": [{ "zh": "我有一个姐姐。", "pinyin": "Wǒ yǒu yí ge jiějie.", "en": "I have an elder sister.", "it": "Ho una sorella maggiore." }] },
-    { "id": "v11-duo", "hanzi": "多", "pinyin": "duō", "pos": "adj.", "meaningEn": "many, much", "meaningIt": "molti, tanto", "category": "adjectives", "lesson": 11, "examples": [{ "zh": "她有很多漂亮的衣服。", "pinyin": "Tā yǒu hěn duō piàoliang de yīfu.", "en": "She has many pretty clothes.", "it": "Ha molti vestiti belli." }] },
-    { "id": "v11-yifu", "hanzi": "衣服", "pinyin": "yīfu", "pos": "n.", "meaningEn": "clothes", "meaningIt": "vestiti, abiti", "category": "objects", "lesson": 11, "image": "./photo/textbook/clothes_in_wardrobe.jpg", "examples": [{ "zh": "妈妈的衣服在衣柜里。", "pinyin": "Māma de yīfu zài yīguì li.", "en": "Mom's clothes are in the wardrobe.", "it": "I vestiti della mamma sono nell'armadio." }] },
-    { "id": "v11-meiyou", "hanzi": "没有", "pinyin": "méiyǒu", "pos": "v.", "meaningEn": "not to have, there is not", "meaningIt": "non avere, non esserci", "category": "verbs", "lesson": 11, "mnemonicHintIt": "有 si nega SEMPRE con 没 (méiyǒu), MAI con 不!", "mnemonicHintEn": "Always negate 有 with 没 (méiyǒu), NEVER with 不!", "examples": [{ "zh": "我没有哥哥。", "pinyin": "Wǒ méiyǒu gēge.", "en": "I don't have an elder brother.", "it": "Non ho fratelli maggiori." }] },
-    { "id": "v11-gege", "hanzi": "哥哥", "pinyin": "gēge", "pos": "n.", "meaningEn": "elder brother", "meaningIt": "fratello maggiore", "category": "family", "lesson": 11, "image": "./photo/textbook/no_brother.jpg", "examples": [{ "zh": "我有一个哥哥。", "pinyin": "Wǒ yǒu yí ge gēge.", "en": "I have an elder brother.", "it": "Ho un fratello maggiore." }] },
-    { "id": "v11-yi", "hanzi": "一", "pinyin": "yī", "pos": "num.", "meaningEn": "one", "meaningIt": "uno", "category": "grammar_numbers", "lesson": 11, "sandhiNoteIt": "Davanti a 个 (4° tono o neutro derivato da 4°) si pronuncia yí ge!", "sandhiNoteEn": "Before 个 (4th tone / neutral from 4th), pronounced yí ge!", "examples": [{ "zh": "一个姐姐", "pinyin": "yí ge jiějie", "en": "one elder sister", "it": "una sorella maggiore" }] },
-    { "id": "v11-ge", "hanzi": "个", "pinyin": "gè", "pos": "m.", "meaningEn": "general measure word", "meaningIt": "classificatore generico", "category": "grammar_numbers", "lesson": 11, "examples": [{ "zh": "一个哥哥", "pinyin": "yí ge gēge", "en": "one elder brother", "it": "un fratello maggiore" }] },
-    { "id": "v11-jiejie", "hanzi": "姐姐", "pinyin": "jiějie", "pos": "n.", "meaningEn": "elder sister", "meaningIt": "sorella maggiore", "category": "family", "lesson": 11, "image": "./photo/textbook/elder_sister.jpg", "examples": [{ "zh": "她有一个姐姐。", "pinyin": "Tā yǒu yí ge jiějie.", "en": "She has an elder sister.", "it": "Ha una sorella maggiore." }] },
-    { "id": "v11-nanpengyou", "hanzi": "男朋友", "pinyin": "nánpéngyou", "pos": "n.", "meaningEn": "boyfriend", "meaningIt": "fidanzato, ragazzo", "category": "family", "lesson": 11, "image": "./photo/textbook/no_boyfriend.jpg", "examples": [{ "zh": "我姐姐有男朋友。", "pinyin": "Wǒ jiějie yǒu nánpéngyou.", "en": "My elder sister has a boyfriend.", "it": "Mia sorella ha un fidanzato." }] },
-    { "id": "v11-yuehui", "hanzi": "约会", "pinyin": "yuēhuì", "pos": "v.", "meaningEn": "to date (sb.)", "meaningIt": "uscire con / avere un appuntamento", "category": "hobbies", "lesson": 11, "examples": [{ "zh": "她喜欢约会。", "pinyin": "Tā xǐhuan yuēhuì.", "en": "She likes dating.", "it": "Le piace uscire con il fidanzato." }] }
+    {
+      "id": "v11-baba",
+      "hanzi": "爸爸",
+      "pinyin": "bàba",
+      "pos": "n.",
+      "meaningEn": "dad, father",
+      "meaningIt": "papà, padre",
+      "category": "family",
+      "lesson": 11,
+      "examples": [
+        {
+          "zh": "我爸爸是经理。",
+          "pinyin": "Wǒ bàba shì jīnglǐ.",
+          "en": "My father is a manager.",
+          "it": "Mio padre è direttore."
+        }
+      ]
+    },
+    {
+      "id": "v11-mama",
+      "hanzi": "妈妈",
+      "pinyin": "māma",
+      "pos": "n.",
+      "meaningEn": "mom, mother",
+      "meaningIt": "mamma, madre",
+      "category": "family",
+      "lesson": 11,
+      "examples": [
+        {
+          "zh": "我妈妈是家庭主妇。",
+          "pinyin": "Wǒ māma shì jiātíng zhǔfù.",
+          "en": "My mother is a housewife.",
+          "it": "Mia madre è casalinga."
+        }
+      ]
+    },
+    {
+      "id": "v11-piaoliang",
+      "hanzi": "漂亮",
+      "pinyin": "piàoliang",
+      "pos": "adj.",
+      "meaningEn": "beautiful, pretty",
+      "meaningIt": "bello/a, carino/a",
+      "category": "adjectives",
+      "lesson": 11,
+      "examples": [
+        {
+          "zh": "她很漂亮。",
+          "pinyin": "Tā hěn piàoliang.",
+          "en": "She is very pretty.",
+          "it": "È molto bella."
+        }
+      ]
+    },
+    {
+      "id": "v11-you",
+      "hanzi": "有",
+      "pinyin": "yǒu",
+      "pos": "v.",
+      "meaningEn": "to have",
+      "meaningIt": "avere, esserci",
+      "category": "verbs",
+      "lesson": 11,
+      "examples": [
+        {
+          "zh": "我有一个姐姐。",
+          "pinyin": "Wǒ yǒu yí ge jiějie.",
+          "en": "I have an elder sister.",
+          "it": "Ho una sorella maggiore."
+        }
+      ]
+    },
+    {
+      "id": "v11-duo",
+      "hanzi": "多",
+      "pinyin": "duō",
+      "pos": "adj.",
+      "meaningEn": "many, much",
+      "meaningIt": "molti, tanto",
+      "category": "adjectives",
+      "lesson": 11,
+      "examples": [
+        {
+          "zh": "她有很多漂亮的衣服。",
+          "pinyin": "Tā yǒu hěn duō piàoliang de yīfu.",
+          "en": "She has many pretty clothes.",
+          "it": "Ha molti vestiti belli."
+        }
+      ]
+    },
+    {
+      "id": "v11-yifu",
+      "hanzi": "衣服",
+      "pinyin": "yīfu",
+      "pos": "n.",
+      "meaningEn": "clothes",
+      "meaningIt": "vestiti, abiti",
+      "category": "objects",
+      "lesson": 11,
+      "image": "./photo/textbook/clothes_in_wardrobe.jpg",
+      "examples": [
+        {
+          "zh": "妈妈的衣服在衣柜里。",
+          "pinyin": "Māma de yīfu zài yīguì li.",
+          "en": "Mom's clothes are in the wardrobe.",
+          "it": "I vestiti della mamma sono nell'armadio."
+        }
+      ]
+    },
+    {
+      "id": "v11-meiyou",
+      "hanzi": "没有",
+      "pinyin": "méiyǒu",
+      "pos": "v.",
+      "meaningEn": "not to have, there is not",
+      "meaningIt": "non avere, non esserci",
+      "category": "verbs",
+      "lesson": 11,
+      "mnemonicHintIt": "有 si nega SEMPRE con 没 (méiyǒu), MAI con 不!",
+      "mnemonicHintEn": "Always negate 有 with 没 (méiyǒu), NEVER with 不!",
+      "examples": [
+        {
+          "zh": "我没有哥哥。",
+          "pinyin": "Wǒ méiyǒu gēge.",
+          "en": "I don't have an elder brother.",
+          "it": "Non ho fratelli maggiori."
+        }
+      ]
+    },
+    {
+      "id": "v11-gege",
+      "hanzi": "哥哥",
+      "pinyin": "gēge",
+      "pos": "n.",
+      "meaningEn": "elder brother",
+      "meaningIt": "fratello maggiore",
+      "category": "family",
+      "lesson": 11,
+      "image": "./photo/textbook/no_brother.jpg",
+      "examples": [
+        {
+          "zh": "我有一个哥哥。",
+          "pinyin": "Wǒ yǒu yí ge gēge.",
+          "en": "I have an elder brother.",
+          "it": "Ho un fratello maggiore."
+        }
+      ]
+    },
+    {
+      "id": "v11-yi",
+      "hanzi": "一",
+      "pinyin": "yī",
+      "pos": "num.",
+      "meaningEn": "one",
+      "meaningIt": "uno",
+      "category": "grammar_numbers",
+      "lesson": 11,
+      "sandhiNoteIt": "Davanti a 个 (4° tono o neutro derivato da 4°) si pronuncia yí ge!",
+      "sandhiNoteEn": "Before 个 (4th tone / neutral from 4th), pronounced yí ge!",
+      "examples": [
+        {
+          "zh": "一个姐姐",
+          "pinyin": "yí ge jiějie",
+          "en": "one elder sister",
+          "it": "una sorella maggiore"
+        }
+      ]
+    },
+    {
+      "id": "v11-ge",
+      "hanzi": "个",
+      "pinyin": "gè",
+      "pos": "m.",
+      "meaningEn": "general measure word",
+      "meaningIt": "classificatore generico",
+      "category": "grammar_numbers",
+      "lesson": 11,
+      "examples": [
+        {
+          "zh": "一个哥哥",
+          "pinyin": "yí ge gēge",
+          "en": "one elder brother",
+          "it": "un fratello maggiore"
+        }
+      ]
+    },
+    {
+      "id": "v11-jiejie",
+      "hanzi": "姐姐",
+      "pinyin": "jiějie",
+      "pos": "n.",
+      "meaningEn": "elder sister",
+      "meaningIt": "sorella maggiore",
+      "category": "family",
+      "lesson": 11,
+      "image": "./photo/textbook/elder_sister.jpg",
+      "examples": [
+        {
+          "zh": "她有一个姐姐。",
+          "pinyin": "Tā yǒu yí ge jiějie.",
+          "en": "She has an elder sister.",
+          "it": "Ha una sorella maggiore."
+        }
+      ]
+    },
+    {
+      "id": "v11-nanpengyou",
+      "hanzi": "男朋友",
+      "pinyin": "nánpéngyou",
+      "pos": "n.",
+      "meaningEn": "boyfriend",
+      "meaningIt": "fidanzato, ragazzo",
+      "category": "family",
+      "lesson": 11,
+      "image": "./photo/textbook/no_boyfriend.jpg",
+      "examples": [
+        {
+          "zh": "我姐姐有男朋友。",
+          "pinyin": "Wǒ jiějie yǒu nánpéngyou.",
+          "en": "My elder sister has a boyfriend.",
+          "it": "Mia sorella ha un fidanzato."
+        }
+      ]
+    },
+    {
+      "id": "v11-yuehui",
+      "hanzi": "约会",
+      "pinyin": "yuēhuì",
+      "pos": "v.",
+      "meaningEn": "to date (sb.)",
+      "meaningIt": "uscire con / avere un appuntamento",
+      "category": "hobbies",
+      "lesson": 11,
+      "examples": [
+        {
+          "zh": "她喜欢约会。",
+          "pinyin": "Tā xǐhuan yuēhuì.",
+          "en": "She likes dating.",
+          "it": "Le piace uscire con il fidanzato."
+        }
+      ]
+    }
   ],
   "dialogues": [
     {
@@ -30,11 +259,46 @@
       "titleEn": "Wang Fangfang's Family",
       "titleIt": "La famiglia di Wang Fangfang",
       "lines": [
-        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "我叫王方方。", "pinyin": "Wǒ jiào Wáng Fāngfāng.", "en": "My name is Wang Fangfang.", "it": "Mi chiamo Wang Fangfang." },
-        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "我爸爸是经理，他很忙。", "pinyin": "Wǒ bàba shì jīnglǐ, tā hěn máng.", "en": "My father is a manager. He is very busy.", "it": "Mio padre è direttore, è molto occupato." },
-        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "我妈妈是家庭主妇，她很漂亮。她有很多漂亮的衣服。", "pinyin": "Wǒ māma shì jiātíng zhǔfù, tā hěn piàoliang. Tā yǒu hěn duō piàoliang de yīfu.", "en": "My mother is a housewife. She is very beautiful. She has a lot of beautiful clothes.", "it": "Mia madre è casalinga ed è molto bella. Ha tanti bei vestiti." },
-        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "我没有哥哥，有一个姐姐。我姐姐有男朋友，她喜欢约会。", "pinyin": "Wǒ méiyǒu gēge, yǒu yí ge jiějie. Wǒ jiějie yǒu nánpéngyou, tā xǐhuan yuēhuì.", "en": "I don't have an elder brother, but I have an elder sister. She has a boyfriend and likes dating.", "it": "Non ho fratelli maggiori, ho una sorella maggiore. Ha un fidanzato e le piace uscire con lui." },
-        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "我没有男朋友，我喜欢上网。", "pinyin": "Wǒ méiyǒu nánpéngyou, wǒ xǐhuan shàng wǎng.", "en": "I don't have a boyfriend. I like surfing the Internet.", "it": "Non ho il fidanzato, mi piace navigare online." }
+        {
+          "speaker": "Wáng Fāngfāng",
+          "speakerGender": "female",
+          "zh": "我叫王方方。",
+          "pinyin": "Wǒ jiào Wáng Fāngfāng.",
+          "en": "My name is Wang Fangfang.",
+          "it": "Mi chiamo Wang Fangfang."
+        },
+        {
+          "speaker": "Wáng Fāngfāng",
+          "speakerGender": "female",
+          "zh": "我爸爸是经理，他很忙。",
+          "pinyin": "Wǒ bàba shì jīnglǐ, tā hěn máng.",
+          "en": "My father is a manager. He is very busy.",
+          "it": "Mio padre è direttore, è molto occupato."
+        },
+        {
+          "speaker": "Wáng Fāngfāng",
+          "speakerGender": "female",
+          "zh": "我妈妈是家庭主妇，她很漂亮。她有很多漂亮的衣服。",
+          "pinyin": "Wǒ māma shì jiātíng zhǔfù, tā hěn piàoliang. Tā yǒu hěn duō piàoliang de yīfu.",
+          "en": "My mother is a housewife. She is very beautiful. She has a lot of beautiful clothes.",
+          "it": "Mia madre è casalinga ed è molto bella. Ha tanti bei vestiti."
+        },
+        {
+          "speaker": "Wáng Fāngfāng",
+          "speakerGender": "female",
+          "zh": "我没有哥哥，有一个姐姐。我姐姐有男朋友，她喜欢约会。",
+          "pinyin": "Wǒ méiyǒu gēge, yǒu yí ge jiějie. Wǒ jiějie yǒu nánpéngyou, tā xǐhuan yuēhuì.",
+          "en": "I don't have an elder brother, but I have an elder sister. She has a boyfriend and likes dating.",
+          "it": "Non ho fratelli maggiori, ho una sorella maggiore. Ha un fidanzato e le piace uscire con lui."
+        },
+        {
+          "speaker": "Wáng Fāngfāng",
+          "speakerGender": "female",
+          "zh": "我没有男朋友，我喜欢上网。",
+          "pinyin": "Wǒ méiyǒu nánpéngyou, wǒ xǐhuan shàng wǎng.",
+          "en": "I don't have a boyfriend. I like surfing the Internet.",
+          "it": "Non ho il fidanzato, mi piace navigare online."
+        }
       ]
     }
   ],
@@ -49,9 +313,27 @@
       "explanationIt": "有 significa 'avere'. Il suo negativo è SEMPRE 没有 (mai 不有!). Tra numero e sostantivo va sempre un classificatore: 个 è il più comune (一个姐姐, yí ge jiějie).",
       "sandhiRule": true,
       "examples": [
-        { "zh": "她有很多漂亮的衣服。", "pinyin": "Tā yǒu hěn duō piàoliang de yīfu.", "en": "She has many pretty clothes.", "it": "Ha molti vestiti belli.", "highlight": "有" },
-        { "zh": "我没有哥哥。", "pinyin": "Wǒ méiyǒu gēge.", "en": "I don't have an elder brother.", "it": "Non ho un fratello maggiore.", "highlight": "没有" },
-        { "zh": "一个姐姐", "pinyin": "yí ge jiějie", "en": "one elder sister", "it": "una sorella maggiore", "highlight": "yí ge" }
+        {
+          "zh": "她有很多漂亮的衣服。",
+          "pinyin": "Tā yǒu hěn duō piàoliang de yīfu.",
+          "en": "She has many pretty clothes.",
+          "it": "Ha molti vestiti belli.",
+          "highlight": "有"
+        },
+        {
+          "zh": "我没有哥哥。",
+          "pinyin": "Wǒ méiyǒu gēge.",
+          "en": "I don't have an elder brother.",
+          "it": "Non ho un fratello maggiore.",
+          "highlight": "没有"
+        },
+        {
+          "zh": "一个姐姐",
+          "pinyin": "yí ge jiějie",
+          "en": "one elder sister",
+          "it": "una sorella maggiore",
+          "highlight": "yí ge"
+        }
       ]
     }
   ],
@@ -67,17 +349,68 @@
       "instructionsIt": "Scegli una parola dalla banca per completare le frasi.",
       "grammarRefId": "g11-you-ge",
       "wordBank": [
-        { "key": "a", "zh": "有", "pinyin": "yǒu" },
-        { "key": "b", "zh": "没有", "pinyin": "méiyǒu" },
-        { "key": "c", "zh": "很多", "pinyin": "hěn duō" },
-        { "key": "d", "zh": "漂亮", "pinyin": "piàoliang" }
+        {
+          "key": "a",
+          "zh": "有",
+          "pinyin": "yǒu"
+        },
+        {
+          "key": "b",
+          "zh": "没有",
+          "pinyin": "méiyǒu"
+        },
+        {
+          "key": "c",
+          "zh": "很多",
+          "pinyin": "hěn duō"
+        },
+        {
+          "key": "d",
+          "zh": "漂亮",
+          "pinyin": "piàoliang"
+        }
       ],
       "items": [
-        { "id": "wb11-f1", "zh": "妈妈有很多 ____ 的衣服。", "pinyin": "Māma yǒu hěn duō ____ de yīfu.", "promptEn": "Mom has many beautiful clothes.", "promptIt": "La mamma ha molti bei vestiti.", "blankAnswer": "d" },
-        { "id": "wb11-f2", "zh": "爸爸有 ____ 书。", "pinyin": "Bàba yǒu ____ shū.", "promptEn": "Dad has many books.", "promptIt": "Papà ha molti libri.", "blankAnswer": "c" },
-        { "id": "wb11-f3", "zh": "哥哥 ____ 一个篮球。", "pinyin": "Gēge ____ yí ge lánqiú.", "promptEn": "Elder brother has a basketball.", "promptIt": "Mio fratello ha un pallone da basket.", "blankAnswer": "a" },
-        { "id": "wb11-f4", "zh": "刘老师 ____ 很多学生。", "pinyin": "Liú lǎoshī ____ hěn duō xuésheng.", "promptEn": "Teacher Liu has many students.", "promptIt": "Il prof. Liu ha molti studenti.", "blankAnswer": "a" },
-        { "id": "wb11-f5", "zh": "我 ____ 姐姐，我有一个哥哥。", "pinyin": "Wǒ ____ jiějie, wǒ yǒu yí ge gēge.", "promptEn": "I don't have an elder sister, I have an elder brother.", "promptIt": "Non ho sorelle maggiori, ho un fratello maggiore.", "blankAnswer": "b" }
+        {
+          "id": "wb11-f1",
+          "zh": "妈妈有很多 ____ 的衣服。",
+          "pinyin": "Māma yǒu hěn duō ____ de yīfu.",
+          "promptEn": "Mom has many beautiful clothes.",
+          "promptIt": "La mamma ha molti bei vestiti.",
+          "blankAnswer": "d"
+        },
+        {
+          "id": "wb11-f2",
+          "zh": "爸爸有 ____ 书。",
+          "pinyin": "Bàba yǒu ____ shū.",
+          "promptEn": "Dad has many books.",
+          "promptIt": "Papà ha molti libri.",
+          "blankAnswer": "c"
+        },
+        {
+          "id": "wb11-f3",
+          "zh": "哥哥 ____ 一个篮球。",
+          "pinyin": "Gēge ____ yí ge lánqiú.",
+          "promptEn": "Elder brother has a basketball.",
+          "promptIt": "Mio fratello ha un pallone da basket.",
+          "blankAnswer": "a"
+        },
+        {
+          "id": "wb11-f4",
+          "zh": "刘老师 ____ 很多学生。",
+          "pinyin": "Liú lǎoshī ____ hěn duō xuésheng.",
+          "promptEn": "Teacher Liu has many students.",
+          "promptIt": "Il prof. Liu ha molti studenti.",
+          "blankAnswer": "a"
+        },
+        {
+          "id": "wb11-f5",
+          "zh": "我 ____ 姐姐，我有一个哥哥。",
+          "pinyin": "Wǒ ____ jiějie, wǒ yǒu yí ge gēge.",
+          "promptEn": "I don't have an elder sister, I have an elder brother.",
+          "promptIt": "Non ho sorelle maggiori, ho un fratello maggiore.",
+          "blankAnswer": "b"
+        }
       ]
     },
     {
@@ -91,11 +424,397 @@
       "instructionsIt": "Traduci ogni frase in Pinyin rigoroso con toni.",
       "grammarRefId": "g11-you-ge",
       "items": [
-        { "id": "wb11-t1", "promptEn": "I have an elder brother.", "promptIt": "Ho un fratello maggiore.", "acceptedPinyin": ["Wǒ yǒu yí ge gēge."], "displayAnswerZh": "我有一个哥哥。", "displayAnswerPinyin": "Wǒ yǒu yí ge gēge.", "sandhiNoteIt": "一 (yī) davanti a 个 si scrive yí ge.", "sandhiNoteEn": "一 (yī) before 个 shifts to yí ge." },
-        { "id": "wb11-t2", "promptEn": "Do you have an elder brother?", "promptIt": "Hai un fratello maggiore?", "acceptedPinyin": ["Nǐ yǒu gēge ma?", "Nǐ yǒu méiyǒu gēge?"], "displayAnswerZh": "你有哥哥吗？ / 你有没有哥哥？", "displayAnswerPinyin": "Nǐ yǒu gēge ma? / Nǐ yǒu méiyǒu gēge?" },
-        { "id": "wb11-t3", "promptEn": "My elder sister has a boyfriend.", "promptIt": "Mia sorella maggiore ha un fidanzato.", "acceptedPinyin": ["Wǒ jiějie yǒu nánpéngyou.", "Wǒ de jiějie yǒu nánpéngyou.", "Wǒ jiějie yǒu yí ge nánpéngyou."], "displayAnswerZh": "我姐姐有男朋友。", "displayAnswerPinyin": "Wǒ jiějie yǒu nánpéngyou." },
-        { "id": "wb11-t4", "promptEn": "Mr. Lin doesn't have a secretary.", "promptIt": "Il signor Lin non ha una segretaria.", "acceptedPinyin": ["Lín xiānsheng méiyǒu mìshū."], "displayAnswerZh": "林先生没有秘书。", "displayAnswerPinyin": "Lín xiānsheng méiyǒu mìshū." },
-        { "id": "wb11-t5", "promptEn": "My mother doesn't have a job.", "promptIt": "Mia madre non ha un lavoro.", "acceptedPinyin": ["Wǒ māma méiyǒu gōngzuò.", "Wǒ de māma méiyǒu gōngzuò."], "displayAnswerZh": "我妈妈没有工作。", "displayAnswerPinyin": "Wǒ māma méiyǒu gōngzuò." }
+        {
+          "id": "wb11-t0",
+          "promptIt": "Ho una sorella maggiore.",
+          "promptEn": "I have an elder sister.",
+          "acceptedPinyin": [
+            "Wǒ yǒu yí ge jiějie.",
+            "Wǒ yǒu yígè jiějie."
+          ],
+          "displayAnswerZh": "我有一个姐姐。",
+          "displayAnswerPinyin": "Wǒ yǒu yí ge jiějie.",
+          "sandhiNoteIt": "一 diventa yí davanti al 4° tono gè.",
+          "sandhiNoteEn": "一 becomes yí before 4th tone gè."
+        },
+        {
+          "id": "wb11-t1",
+          "promptEn": "I have an elder brother.",
+          "promptIt": "Ho un fratello maggiore.",
+          "acceptedPinyin": [
+            "Wǒ yǒu yí ge gēge."
+          ],
+          "displayAnswerZh": "我有一个哥哥。",
+          "displayAnswerPinyin": "Wǒ yǒu yí ge gēge.",
+          "sandhiNoteIt": "一 (yī) davanti a 个 si scrive yí ge.",
+          "sandhiNoteEn": "一 (yī) before 个 shifts to yí ge."
+        },
+        {
+          "id": "wb11-t2",
+          "promptEn": "Do you have an elder brother?",
+          "promptIt": "Hai un fratello maggiore?",
+          "acceptedPinyin": [
+            "Nǐ yǒu gēge ma?",
+            "Nǐ yǒu méiyǒu gēge?"
+          ],
+          "displayAnswerZh": "你有哥哥吗？ / 你有没有哥哥？",
+          "displayAnswerPinyin": "Nǐ yǒu gēge ma? / Nǐ yǒu méiyǒu gēge?"
+        },
+        {
+          "id": "wb11-t3",
+          "promptEn": "My elder sister has a boyfriend.",
+          "promptIt": "Mia sorella maggiore ha un fidanzato.",
+          "acceptedPinyin": [
+            "Wǒ jiějie yǒu nánpéngyou.",
+            "Wǒ de jiějie yǒu nánpéngyou.",
+            "Wǒ jiějie yǒu yí ge nánpéngyou."
+          ],
+          "displayAnswerZh": "我姐姐有男朋友。",
+          "displayAnswerPinyin": "Wǒ jiějie yǒu nánpéngyou."
+        },
+        {
+          "id": "wb11-t4",
+          "promptEn": "Mr. Lin doesn't have a secretary.",
+          "promptIt": "Il signor Lin non ha una segretaria.",
+          "acceptedPinyin": [
+            "Lín xiānsheng méiyǒu mìshū."
+          ],
+          "displayAnswerZh": "林先生没有秘书。",
+          "displayAnswerPinyin": "Lín xiānsheng méiyǒu mìshū."
+        },
+        {
+          "id": "wb11-t5",
+          "promptEn": "My mother doesn't have a job.",
+          "promptIt": "Mia madre non ha un lavoro.",
+          "acceptedPinyin": [
+            "Wǒ māma méiyǒu gōngzuò.",
+            "Wǒ de māma méiyǒu gōngzuò."
+          ],
+          "displayAnswerZh": "我妈妈没有工作。",
+          "displayAnswerPinyin": "Wǒ māma méiyǒu gōngzuò."
+        }
+      ]
+    },
+    {
+      "id": "wb11-match",
+      "lesson": 11,
+      "source": "workbook",
+      "kind": "matching",
+      "titleIt": "Workbook L11 · Abbina i familiari al Pinyin",
+      "titleEn": "Workbook L11 · Match family words with Pinyin",
+      "instructionsIt": "Abbina ciascun termine familiare al suo Pinyin corretto.",
+      "instructionsEn": "Match each family word with its correct pinyin.",
+      "items": [
+        {
+          "id": "wb11-m1",
+          "left": "爸爸",
+          "right": "bàba",
+          "promptIt": "papà",
+          "promptEn": "dad"
+        },
+        {
+          "id": "wb11-m2",
+          "left": "妈妈",
+          "right": "māma",
+          "promptIt": "mamma",
+          "promptEn": "mom"
+        },
+        {
+          "id": "wb11-m3",
+          "left": "哥哥",
+          "right": "gēge",
+          "promptIt": "fratello maggiore",
+          "promptEn": "elder brother"
+        },
+        {
+          "id": "wb11-m4",
+          "left": "姐姐",
+          "right": "jiějie",
+          "promptIt": "sorella maggiore",
+          "promptEn": "elder sister"
+        },
+        {
+          "id": "wb11-m5",
+          "left": "男朋友",
+          "right": "nánpéngyou",
+          "promptIt": "fidanzato",
+          "promptEn": "boyfriend"
+        }
+      ]
+    },
+    {
+      "id": "wb11-ma",
+      "lesson": 11,
+      "source": "workbook",
+      "kind": "transform",
+      "titleIt": "Workbook L11 · Trasforma in domande con 吗",
+      "titleEn": "Workbook L11 · Turn into 吗 questions",
+      "instructionsIt": "Riscrivi ogni frase in Pinyin come domanda con 吗.",
+      "instructionsEn": "Rewrite each sentence in exact Pinyin as a 吗 question.",
+      "items": [
+        {
+          "id": "wb11-q1",
+          "zh": "孙中平有哥哥。",
+          "pinyin": "Sūn Zhōngpíng yǒu gēge.",
+          "promptIt": "Trasforma in domanda con 吗.",
+          "promptEn": "Turn into a 吗 question.",
+          "acceptedPinyin": [
+            "Sūn Zhōngpíng yǒu gēge ma?"
+          ],
+          "displayAnswerZh": "孙中平有哥哥吗？",
+          "displayAnswerPinyin": "Sūn Zhōngpíng yǒu gēge ma?"
+        },
+        {
+          "id": "wb11-q2",
+          "zh": "于文乐没有男朋友。",
+          "pinyin": "Yú Wénlè méiyǒu nánpéngyou.",
+          "promptIt": "Trasforma in domanda con 吗.",
+          "promptEn": "Turn into a 吗 question.",
+          "acceptedPinyin": [
+            "Yú Wénlè méiyǒu nánpéngyou ma?"
+          ],
+          "displayAnswerZh": "于文乐没有男朋友吗？",
+          "displayAnswerPinyin": "Yú Wénlè méiyǒu nánpéngyou ma?"
+        },
+        {
+          "id": "wb11-q3",
+          "zh": "马经理没有秘书。",
+          "pinyin": "Mǎ jīnglǐ méiyǒu mìshū.",
+          "promptIt": "Trasforma in domanda con 吗.",
+          "promptEn": "Turn into a 吗 question.",
+          "acceptedPinyin": [
+            "Mǎ jīnglǐ méiyǒu mìshū ma?"
+          ],
+          "displayAnswerZh": "马经理没有秘书吗？",
+          "displayAnswerPinyin": "Mǎ jīnglǐ méiyǒu mìshū ma?"
+        },
+        {
+          "id": "wb11-q4",
+          "zh": "王经理有司机。",
+          "pinyin": "Wáng jīnglǐ yǒu sījī.",
+          "promptIt": "Trasforma in domanda con 吗.",
+          "promptEn": "Turn into a 吗 question.",
+          "acceptedPinyin": [
+            "Wáng jīnglǐ yǒu sījī ma?"
+          ],
+          "displayAnswerZh": "王经理有司机吗？",
+          "displayAnswerPinyin": "Wáng jīnglǐ yǒu sījī ma?"
+        },
+        {
+          "id": "wb11-q5",
+          "zh": "姐姐有很多漂亮的衣服。",
+          "pinyin": "Jiějie yǒu hěn duō piàoliang de yīfu.",
+          "promptIt": "Trasforma in domanda con 吗.",
+          "promptEn": "Turn into a 吗 question.",
+          "acceptedPinyin": [
+            "Jiějie yǒu hěn duō piàoliang de yīfu ma?"
+          ],
+          "displayAnswerZh": "姐姐有很多漂亮的衣服吗？",
+          "displayAnswerPinyin": "Jiějie yǒu hěn duō piàoliang de yīfu ma?"
+        },
+        {
+          "id": "wb11-q6",
+          "zh": "大卫喜欢写微博。",
+          "pinyin": "Dàwèi xǐhuan xiě wēibó.",
+          "promptIt": "Trasforma in domanda con 吗.",
+          "promptEn": "Turn into a 吗 question.",
+          "acceptedPinyin": [
+            "Dàwèi xǐhuan xiě wēibó ma?"
+          ],
+          "displayAnswerZh": "大卫喜欢写微博吗？",
+          "displayAnswerPinyin": "Dàwèi xǐhuan xiě wēibó ma?"
+        }
+      ]
+    },
+    {
+      "id": "wb11-comm",
+      "lesson": 11,
+      "source": "workbook",
+      "kind": "dialogue_complete",
+      "titleIt": "Workbook L11 · Comprensione del testo (La famiglia di Wang Fangfang)",
+      "titleEn": "Workbook L11 · Reading comprehension (Wang Fangfang's family)",
+      "instructionsIt": "Rispondi in Pinyin alle domande basate sul testo della Lezione 11.",
+      "instructionsEn": "Answer each question in exact Pinyin based on the Lesson 11 text.",
+      "items": [
+        {
+          "id": "wb11-c1",
+          "promptIt": "Rispondi in base al testo L11 (direttore = 经理).",
+          "promptEn": "Answer from L11 text (manager = 经理).",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "王方方的爸爸做什么工作？",
+              "pinyin": "Wáng Fāngfāng de bàba zuò shénme gōngzuò?",
+              "it": "Che lavoro fa il papà di Wang Fangfang?",
+              "en": "What does Wang Fangfang's dad do?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他是经理。",
+              "pinyin": "Tā shì jīnglǐ.",
+              "it": "È direttore.",
+              "en": "He is a manager.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā shì jīnglǐ.",
+            "Wáng Fāngfāng de bàba shì jīnglǐ."
+          ],
+          "displayAnswerZh": "他是经理。",
+          "displayAnswerPinyin": "Tā shì jīnglǐ."
+        },
+        {
+          "id": "wb11-c2",
+          "promptIt": "Rispondi in base al testo L11.",
+          "promptEn": "Answer from L11 text.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "王方方的爸爸忙不忙？",
+              "pinyin": "Wáng Fāngfāng de bàba máng bu máng?",
+              "it": "Il papà di Wang Fangfang è occupato?",
+              "en": "Is Wang Fangfang's dad busy?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他很忙。",
+              "pinyin": "Tā hěn máng.",
+              "it": "È molto occupato.",
+              "en": "He is very busy.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā hěn máng.",
+            "Hěn máng."
+          ],
+          "displayAnswerZh": "他很忙。",
+          "displayAnswerPinyin": "Tā hěn máng."
+        },
+        {
+          "id": "wb11-c3",
+          "promptIt": "Rispondi in base al testo L11 (casalinga = 家庭主妇).",
+          "promptEn": "Answer from L11 text (housewife = 家庭主妇).",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "王方方的妈妈做什么工作？",
+              "pinyin": "Wáng Fāngfāng de māma zuò shénme gōngzuò?",
+              "it": "Che lavoro fa la mamma di Wang Fangfang?",
+              "en": "What does Wang Fangfang's mom do?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "她是家庭主妇。",
+              "pinyin": "Tā shì jiātíng zhǔfù.",
+              "it": "È casalinga.",
+              "en": "She is a housewife.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā shì jiātíng zhǔfù.",
+            "Wáng Fāngfāng de māma shì jiātíng zhǔfù."
+          ],
+          "displayAnswerZh": "她是家庭主妇。",
+          "displayAnswerPinyin": "Tā shì jiātíng zhǔfù."
+        },
+        {
+          "id": "wb11-c4",
+          "promptIt": "Rispondi in base al testo L11.",
+          "promptEn": "Answer from L11 text.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "王方方的妈妈忙不忙？",
+              "pinyin": "Wáng Fāngfāng de māma máng bu máng?",
+              "it": "La mamma di Wang Fangfang è occupata?",
+              "en": "Is Wang Fangfang's mom busy?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "她不忙。",
+              "pinyin": "Tā bù máng.",
+              "it": "Non è occupata (nel testo è descritta come bella e piena di vestiti).",
+              "en": "She is not busy.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā bù máng.",
+            "Bù máng.",
+            "Tā hěn máng."
+          ],
+          "displayAnswerZh": "她不忙。",
+          "displayAnswerPinyin": "Tā bù máng."
+        },
+        {
+          "id": "wb11-c5",
+          "promptIt": "Rispondi in base al testo L11 (uscire col fidanzato = 约会).",
+          "promptEn": "Answer from L11 text (dating = 约会).",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "王方方的姐姐喜欢做什么？",
+              "pinyin": "Wáng Fāngfāng de jiějie xǐhuan zuò shénme?",
+              "it": "Cosa piace fare alla sorella maggiore?",
+              "en": "What does Wang Fangfang's elder sister like doing?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "她喜欢约会。",
+              "pinyin": "Tā xǐhuan yuēhuì.",
+              "it": "Le piace uscire in coppia (约会).",
+              "en": "She likes dating.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā xǐhuan yuēhuì."
+          ],
+          "displayAnswerZh": "她喜欢约会。",
+          "displayAnswerPinyin": "Tā xǐhuan yuēhuì."
+        },
+        {
+          "id": "wb11-c6",
+          "promptIt": "Rispondi in base al testo L11 (navigare online = 上网).",
+          "promptEn": "Answer from L11 text (surf online = 上网).",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "王方方喜欢做什么？",
+              "pinyin": "Wáng Fāngfāng xǐhuan zuò shénme?",
+              "it": "Cosa piace fare a Wang Fangfang?",
+              "en": "What does Wang Fangfang like doing?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "她喜欢上网。",
+              "pinyin": "Tā xǐhuan shàng wǎng.",
+              "it": "Le piace navigare online.",
+              "en": "She likes surfing the Internet.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā xǐhuan shàng wǎng."
+          ],
+          "displayAnswerZh": "她喜欢上网。",
+          "displayAnswerPinyin": "Tā xǐhuan shàng wǎng."
+        }
       ]
     }
   ]

@@ -47,6 +47,7 @@ export const DataModal: React.FC<DataModalProps> = ({
 
   const reviewedCount = Object.keys(state.srs).length;
   const exCount = Object.keys(state.completedExercises).length;
+  const simCount = state.examSimulations.length;
   const customCount = state.customCards.length;
 
   return (
@@ -100,14 +101,18 @@ export const DataModal: React.FC<DataModalProps> = ({
 
         <p className="text-sm text-[var(--ink-muted)] leading-relaxed">{s.data.savedNote}</p>
 
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 text-center">
             <div className="font-mono-ui text-xl font-semibold">{reviewedCount}</div>
             <div className="text-[11px] text-[var(--ink-muted)]">SRS</div>
           </div>
           <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 text-center">
             <div className="font-mono-ui text-xl font-semibold">{exCount}</div>
-            <div className="text-[11px] text-[var(--ink-muted)]">Esercizi</div>
+            <div className="text-[11px] text-[var(--ink-muted)]">{uiLang === 'it' ? 'Esercizi' : 'Exercises'}</div>
+          </div>
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 text-center">
+            <div className="font-mono-ui text-xl font-semibold">{simCount}</div>
+            <div className="text-[11px] text-[var(--ink-muted)]">{s.tabs.examSim}</div>
           </div>
           <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 text-center">
             <div className="font-mono-ui text-xl font-semibold">{customCount}</div>

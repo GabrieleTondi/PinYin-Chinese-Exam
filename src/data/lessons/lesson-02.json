@@ -19,7 +19,14 @@
       "meaningIt": "lei",
       "category": "pronouns",
       "lesson": 2,
-      "examples": [{ "zh": "她叫王玉英。", "pinyin": "Tā jiào Wáng Yùyīng.", "en": "Her name is Wang Yuying.", "it": "Lei si chiama Wang Yuying." }]
+      "examples": [
+        {
+          "zh": "她叫王玉英。",
+          "pinyin": "Tā jiào Wáng Yùyīng.",
+          "en": "Her name is Wang Yuying.",
+          "it": "Lei si chiama Wang Yuying."
+        }
+      ]
     }
   ],
   "dialogues": [
@@ -28,12 +35,54 @@
       "titleEn": "Audio 02-4 — What's his/her name?",
       "titleIt": "Audio 02-4 — Come si chiama?",
       "lines": [
-        { "speaker": "A", "speakerGender": "female", "zh": "他叫什么名字？", "pinyin": "Tā jiào shénme míngzi?", "en": "What's his name?", "it": "Come si chiama?" },
-        { "speaker": "B", "speakerGender": "male", "zh": "他姓林，叫林木。", "pinyin": "Tā xìng Lín, jiào Lín Mù.", "en": "His surname is Lin, his name is Lin Mu.", "it": "Di cognome fa Lin, si chiama Lin Mu." },
-        { "speaker": "A", "speakerGender": "female", "zh": "他叫什么名字？", "pinyin": "Tā jiào shénme míngzi?", "en": "What's his name?", "it": "Come si chiama?" },
-        { "speaker": "B", "speakerGender": "male", "zh": "他姓李，叫李小龙。", "pinyin": "Tā xìng Lǐ, jiào Lǐ Xiǎolóng.", "en": "His surname is Li, his name is Bruce Lee.", "it": "Di cognome fa Li, si chiama Li Xiaolong (Bruce Lee)." },
-        { "speaker": "A", "speakerGender": "female", "zh": "他叫什么名字？", "pinyin": "Tā jiào shénme míngzi?", "en": "What's his name?", "it": "Come si chiama?" },
-        { "speaker": "B", "speakerGender": "male", "zh": "他姓姚，叫姚明。", "pinyin": "Tā xìng Yáo, jiào Yáo Míng.", "en": "His surname is Yao, his name is Yao Ming.", "it": "Di cognome fa Yao, si chiama Yao Ming." }
+        {
+          "speaker": "A",
+          "speakerGender": "female",
+          "zh": "他叫什么名字？",
+          "pinyin": "Tā jiào shénme míngzi?",
+          "en": "What's his name?",
+          "it": "Come si chiama?"
+        },
+        {
+          "speaker": "B",
+          "speakerGender": "male",
+          "zh": "他姓林，叫林木。",
+          "pinyin": "Tā xìng Lín, jiào Lín Mù.",
+          "en": "His surname is Lin, his name is Lin Mu.",
+          "it": "Di cognome fa Lin, si chiama Lin Mu."
+        },
+        {
+          "speaker": "A",
+          "speakerGender": "female",
+          "zh": "他叫什么名字？",
+          "pinyin": "Tā jiào shénme míngzi?",
+          "en": "What's his name?",
+          "it": "Come si chiama?"
+        },
+        {
+          "speaker": "B",
+          "speakerGender": "male",
+          "zh": "他姓李，叫李小龙。",
+          "pinyin": "Tā xìng Lǐ, jiào Lǐ Xiǎolóng.",
+          "en": "His surname is Li, his name is Bruce Lee.",
+          "it": "Di cognome fa Li, si chiama Li Xiaolong (Bruce Lee)."
+        },
+        {
+          "speaker": "A",
+          "speakerGender": "female",
+          "zh": "他叫什么名字？",
+          "pinyin": "Tā jiào shénme míngzi?",
+          "en": "What's his name?",
+          "it": "Come si chiama?"
+        },
+        {
+          "speaker": "B",
+          "speakerGender": "male",
+          "zh": "他姓姚，叫姚明。",
+          "pinyin": "Tā xìng Yáo, jiào Yáo Míng.",
+          "en": "His surname is Yao, his name is Yao Ming.",
+          "it": "Di cognome fa Yao, si chiama Yao Ming."
+        }
       ]
     }
   ],
@@ -50,18 +99,602 @@
       "instructionsIt": "Scegli la parola corretta dalla banca per completare ogni spazio (p. 5).",
       "grammarRefId": "g01-svo",
       "wordBank": [
-        { "key": "a", "zh": "叫", "pinyin": "jiào", "meaningEn": "be called" },
-        { "key": "b", "zh": "姓", "pinyin": "xìng", "meaningEn": "be surnamed" },
-        { "key": "c", "zh": "什么", "pinyin": "shénme", "meaningEn": "what" },
-        { "key": "d", "zh": "名字", "pinyin": "míngzi", "meaningEn": "name" }
+        {
+          "key": "a",
+          "zh": "叫",
+          "pinyin": "jiào",
+          "meaningEn": "be called"
+        },
+        {
+          "key": "b",
+          "zh": "姓",
+          "pinyin": "xìng",
+          "meaningEn": "be surnamed"
+        },
+        {
+          "key": "c",
+          "zh": "什么",
+          "pinyin": "shénme",
+          "meaningEn": "what"
+        },
+        {
+          "key": "d",
+          "zh": "名字",
+          "pinyin": "míngzi",
+          "meaningEn": "name"
+        }
       ],
       "items": [
-        { "id": "ex02-f1", "zh": "你叫 ____ 名字？", "pinyin": "Nǐ jiào ____ míngzi?", "promptEn": "What is your name?", "promptIt": "Come ti chiami?", "blankAnswer": "c" },
-        { "id": "ex02-f2", "zh": "他姓林，他 ____ 林木。", "pinyin": "Tā xìng Lín, tā ____ Lín Mù.", "promptEn": "His surname is Lin, he is called Lin Mu.", "promptIt": "Fa di cognome Lin, si chiama Lin Mu.", "blankAnswer": "a" },
-        { "id": "ex02-f3", "zh": "她叫 ____？", "pinyin": "Tā jiào ____?", "promptEn": "What is she called?", "promptIt": "Come si chiama lei?", "blankAnswer": "c" },
-        { "id": "ex02-f4", "zh": "她 ____ 王，她叫王方方。", "pinyin": "Tā ____ Wáng, tā jiào Wáng Fāngfāng.", "promptEn": "Her surname is Wang, her name is Wang Fangfang.", "promptIt": "Fa di cognome Wang, si chiama Wang Fangfang.", "blankAnswer": "b" },
-        { "id": "ex02-f5", "zh": "我姓刘，____ 刘大双。", "pinyin": "Wǒ xìng Liú, ____ Liú Dàshuāng.", "promptEn": "My surname is Liu, I'm called Liu Dashuang.", "promptIt": "Faccio di cognome Liu, mi chiamo Liu Dashuang.", "blankAnswer": "a" },
-        { "id": "ex02-f6", "zh": "他 ____ 姚，他叫姚明。", "pinyin": "Tā ____ Yáo, tā jiào Yáo Míng.", "promptEn": "His surname is Yao, his name is Yao Ming.", "promptIt": "Fa di cognome Yao, si chiama Yao Ming.", "blankAnswer": "b" }
+        {
+          "id": "ex02-f1",
+          "zh": "你叫 ____ 名字？",
+          "pinyin": "Nǐ jiào ____ míngzi?",
+          "promptEn": "What is your name?",
+          "promptIt": "Come ti chiami?",
+          "blankAnswer": "c"
+        },
+        {
+          "id": "ex02-f2",
+          "zh": "他姓林，他 ____ 林木。",
+          "pinyin": "Tā xìng Lín, tā ____ Lín Mù.",
+          "promptEn": "His surname is Lin, he is called Lin Mu.",
+          "promptIt": "Fa di cognome Lin, si chiama Lin Mu.",
+          "blankAnswer": "a"
+        },
+        {
+          "id": "ex02-f3",
+          "zh": "她叫 ____？",
+          "pinyin": "Tā jiào ____?",
+          "promptEn": "What is she called?",
+          "promptIt": "Come si chiama lei?",
+          "blankAnswer": "c"
+        },
+        {
+          "id": "ex02-f4",
+          "zh": "她 ____ 王，她叫王方方。",
+          "pinyin": "Tā ____ Wáng, tā jiào Wáng Fāngfāng.",
+          "promptEn": "Her surname is Wang, her name is Wang Fangfang.",
+          "promptIt": "Fa di cognome Wang, si chiama Wang Fangfang.",
+          "blankAnswer": "b"
+        },
+        {
+          "id": "ex02-f5",
+          "zh": "我姓刘，____ 刘大双。",
+          "pinyin": "Wǒ xìng Liú, ____ Liú Dàshuāng.",
+          "promptEn": "My surname is Liu, I'm called Liu Dashuang.",
+          "promptIt": "Faccio di cognome Liu, mi chiamo Liu Dashuang.",
+          "blankAnswer": "a"
+        },
+        {
+          "id": "ex02-f6",
+          "zh": "他 ____ 姚，他叫姚明。",
+          "pinyin": "Tā ____ Yáo, tā jiào Yáo Míng.",
+          "promptEn": "His surname is Yao, his name is Yao Ming.",
+          "promptIt": "Fa di cognome Yao, si chiama Yao Ming.",
+          "blankAnswer": "b"
+        }
+      ]
+    },
+    {
+      "id": "wb02-py",
+      "lesson": 2,
+      "source": "workbook",
+      "kind": "pinyin_from_hanzi",
+      "titleIt": "Workbook L2 · Scrivi il Pinyin dei pronomi",
+      "titleEn": "Workbook L2 · Write pinyin for pronouns",
+      "instructionsIt": "Scrivi il Pinyin esatto con il tono corretto per ogni pronome.",
+      "instructionsEn": "Write the exact pinyin with tone mark for each pronoun.",
+      "items": [
+        {
+          "id": "wb02-py1",
+          "promptMode": "hanzi",
+          "zh": "他",
+          "promptIt": "lui",
+          "promptEn": "he, him",
+          "acceptedPinyin": [
+            "tā"
+          ],
+          "displayAnswerZh": "他",
+          "displayAnswerPinyin": "tā"
+        },
+        {
+          "id": "wb02-py2",
+          "promptMode": "hanzi",
+          "zh": "她",
+          "promptIt": "lei",
+          "promptEn": "she, her",
+          "acceptedPinyin": [
+            "tā"
+          ],
+          "displayAnswerZh": "她",
+          "displayAnswerPinyin": "tā"
+        },
+        {
+          "id": "wb02-py3",
+          "promptMode": "hanzi",
+          "zh": "你",
+          "promptIt": "tu",
+          "promptEn": "you",
+          "acceptedPinyin": [
+            "nǐ"
+          ],
+          "displayAnswerZh": "你",
+          "displayAnswerPinyin": "nǐ"
+        },
+        {
+          "id": "wb02-py4",
+          "promptMode": "hanzi",
+          "zh": "我",
+          "promptIt": "io",
+          "promptEn": "I, me",
+          "acceptedPinyin": [
+            "wǒ"
+          ],
+          "displayAnswerZh": "我",
+          "displayAnswerPinyin": "wǒ"
+        }
+      ]
+    },
+    {
+      "id": "wb02-cat",
+      "lesson": 2,
+      "source": "workbook",
+      "kind": "categorize",
+      "titleIt": "Workbook L2 · Classifica i nomi (他 / 她)",
+      "titleEn": "Workbook L2 · Categorize names (他 / 她)",
+      "instructionsIt": "Smista i 10 nomi del corso tra maschili (他) e femminili (她).",
+      "instructionsEn": "Sort the 10 course names into Male (他) or Female (她).",
+      "categories": [
+        {
+          "id": "male",
+          "labelIt": "他 (maschile)",
+          "labelEn": "他 (male)"
+        },
+        {
+          "id": "female",
+          "labelIt": "她 (femminile)",
+          "labelEn": "她 (female)"
+        }
+      ],
+      "items": [
+        {
+          "id": "wb02-c1",
+          "zh": "王方方",
+          "pinyin": "Wáng Fāngfāng",
+          "promptIt": "Wang Fangfang",
+          "promptEn": "Wang Fangfang",
+          "correctCategory": "female"
+        },
+        {
+          "id": "wb02-c2",
+          "zh": "林木",
+          "pinyin": "Lín Mù",
+          "promptIt": "Lin Mu",
+          "promptEn": "Lin Mu",
+          "correctCategory": "male"
+        },
+        {
+          "id": "wb02-c3",
+          "zh": "刘大双",
+          "pinyin": "Liú Dàshuāng",
+          "promptIt": "Liu Dashuang",
+          "promptEn": "Liu Dashuang",
+          "correctCategory": "male"
+        },
+        {
+          "id": "wb02-c4",
+          "zh": "邓丽君",
+          "pinyin": "Dèng Lìjūn",
+          "promptIt": "Teresa Teng",
+          "promptEn": "Teresa Teng",
+          "correctCategory": "female"
+        },
+        {
+          "id": "wb02-c5",
+          "zh": "李小龙",
+          "pinyin": "Lǐ Xiǎolóng",
+          "promptIt": "Bruce Lee",
+          "promptEn": "Bruce Lee",
+          "correctCategory": "male"
+        },
+        {
+          "id": "wb02-c6",
+          "zh": "姚明",
+          "pinyin": "Yáo Míng",
+          "promptIt": "Yao Ming",
+          "promptEn": "Yao Ming",
+          "correctCategory": "male"
+        },
+        {
+          "id": "wb02-c7",
+          "zh": "丁山",
+          "pinyin": "Dīng Shān",
+          "promptIt": "Ding Shan",
+          "promptEn": "Ding Shan",
+          "correctCategory": "male"
+        },
+        {
+          "id": "wb02-c8",
+          "zh": "吴明玉",
+          "pinyin": "Wú Míngyù",
+          "promptIt": "Wu Mingyu",
+          "promptEn": "Wu Mingyu",
+          "correctCategory": "female"
+        },
+        {
+          "id": "wb02-c9",
+          "zh": "于文乐",
+          "pinyin": "Yú Wénlè",
+          "promptIt": "Yu Wenle",
+          "promptEn": "Yu Wenle",
+          "correctCategory": "female"
+        },
+        {
+          "id": "wb02-c10",
+          "zh": "孙中平",
+          "pinyin": "Sūn Zhōngpíng",
+          "promptIt": "Sun Zhongping",
+          "promptEn": "Sun Zhongping",
+          "correctCategory": "male"
+        }
+      ]
+    },
+    {
+      "id": "wb02-ask",
+      "lesson": 2,
+      "source": "workbook",
+      "kind": "ask_underlined",
+      "titleIt": "Workbook L2 · Domanda sulla parte sottolineata",
+      "titleEn": "Workbook L2 · Ask about underlined part",
+      "instructionsIt": "Formula in Pinyin rigoroso la domanda riferita alla parte sottolineata.",
+      "instructionsEn": "Write the question in exact Pinyin targeting the underlined part.",
+      "grammarRefId": "g01-svo",
+      "items": [
+        {
+          "id": "wb02-a1",
+          "zh": "她叫王方方。",
+          "underlined": "王方方",
+          "pinyin": "Tā jiào Wáng Fāngfāng.",
+          "promptIt": "Chiedi come si chiama lei.",
+          "promptEn": "Ask what her name is.",
+          "acceptedPinyin": [
+            "Tā jiào shénme míngzi?",
+            "Tā jiào shénme?"
+          ],
+          "displayAnswerZh": "她叫什么名字？",
+          "displayAnswerPinyin": "Tā jiào shénme míngzi?"
+        },
+        {
+          "id": "wb02-a2",
+          "zh": "他叫丁山。",
+          "underlined": "丁山",
+          "pinyin": "Tā jiào Dīng Shān.",
+          "promptIt": "Chiedi come si chiama lui.",
+          "promptEn": "Ask what his name is.",
+          "acceptedPinyin": [
+            "Tā jiào shénme míngzi?",
+            "Tā jiào shénme?"
+          ],
+          "displayAnswerZh": "他叫什么名字？",
+          "displayAnswerPinyin": "Tā jiào shénme míngzi?"
+        },
+        {
+          "id": "wb02-a3",
+          "zh": "她叫吴明玉。",
+          "underlined": "她",
+          "pinyin": "Tā jiào Wú Míngyù.",
+          "promptIt": "Chiedi chi si chiama Wu Mingyu.",
+          "promptEn": "Ask who is called Wu Mingyu.",
+          "acceptedPinyin": [
+            "Shéi jiào Wú Míngyù?",
+            "Shuí jiào Wú Míngyù?"
+          ],
+          "displayAnswerZh": "谁叫吴明玉？",
+          "displayAnswerPinyin": "Shéi jiào Wú Míngyù?"
+        },
+        {
+          "id": "wb02-a4",
+          "zh": "他姓马。",
+          "underlined": "马",
+          "pinyin": "Tā xìng Mǎ.",
+          "promptIt": "Chiedi qual è il suo cognome.",
+          "promptEn": "Ask what his family name is.",
+          "acceptedPinyin": [
+            "Tā xìng shénme?"
+          ],
+          "displayAnswerZh": "他姓什么？",
+          "displayAnswerPinyin": "Tā xìng shénme?"
+        },
+        {
+          "id": "wb02-a5",
+          "zh": "她姓于。",
+          "underlined": "于",
+          "pinyin": "Tā xìng Yú.",
+          "promptIt": "Chiedi qual è il suo cognome.",
+          "promptEn": "Ask what her family name is.",
+          "acceptedPinyin": [
+            "Tā xìng shénme?"
+          ],
+          "displayAnswerZh": "她姓什么？",
+          "displayAnswerPinyin": "Tā xìng shénme?"
+        },
+        {
+          "id": "wb02-a6",
+          "zh": "她姓邓。",
+          "underlined": "她",
+          "pinyin": "Tā xìng Dèng.",
+          "promptIt": "Chiedi chi fa Deng di cognome.",
+          "promptEn": "Ask whose surname is Deng.",
+          "acceptedPinyin": [
+            "Shéi xìng Dèng?",
+            "Shuí xìng Dèng?"
+          ],
+          "displayAnswerZh": "谁姓邓？",
+          "displayAnswerPinyin": "Shéi xìng Dèng?"
+        }
+      ]
+    },
+    {
+      "id": "wb02-trans",
+      "lesson": 2,
+      "source": "workbook",
+      "kind": "translate_pinyin",
+      "titleIt": "Workbook L2 · Traduci in Pinyin",
+      "titleEn": "Workbook L2 · Translate into Pinyin",
+      "instructionsIt": "Traduci ciascuna frase in cinese usando Pinyin rigoroso con i toni.",
+      "instructionsEn": "Translate each sentence into exact Pinyin with tone marks.",
+      "items": [
+        {
+          "id": "wb02-t1",
+          "promptIt": "Come ti chiami?",
+          "promptEn": "What's your name?",
+          "acceptedPinyin": [
+            "Nǐ jiào shénme míngzi?",
+            "Nǐ jiào shénme?"
+          ],
+          "displayAnswerZh": "你叫什么名字？",
+          "displayAnswerPinyin": "Nǐ jiào shénme míngzi?"
+        },
+        {
+          "id": "wb02-t2",
+          "promptIt": "Come si chiama lei?",
+          "promptEn": "What's her name?",
+          "acceptedPinyin": [
+            "Tā jiào shénme míngzi?",
+            "Tā jiào shénme?"
+          ],
+          "displayAnswerZh": "她叫什么名字？",
+          "displayAnswerPinyin": "Tā jiào shénme míngzi?"
+        },
+        {
+          "id": "wb02-t3",
+          "promptIt": "Il suo nome è Li Xiaolong (Bruce Lee).",
+          "promptEn": "His name is Li Xiaolong.",
+          "acceptedPinyin": [
+            "Tā de míngzi jiào Lǐ Xiǎolóng.",
+            "Tā jiào Lǐ Xiǎolóng."
+          ],
+          "displayAnswerZh": "他的名字叫李小龙。",
+          "displayAnswerPinyin": "Tā de míngzi jiào Lǐ Xiǎolóng."
+        },
+        {
+          "id": "wb02-t4",
+          "promptIt": "Il suo nome è Deng Lijun (Teresa Teng).",
+          "promptEn": "Her name is Deng Lijun.",
+          "acceptedPinyin": [
+            "Tā de míngzi jiào Dèng Lìjūn.",
+            "Tā jiào Dèng Lìjūn."
+          ],
+          "displayAnswerZh": "她的名字叫邓丽君。",
+          "displayAnswerPinyin": "Tā de míngzi jiào Dèng Lìjūn."
+        },
+        {
+          "id": "wb02-t5",
+          "promptIt": "Il suo cognome (di lui) è Ding.",
+          "promptEn": "His family name is Ding.",
+          "acceptedPinyin": [
+            "Tā xìng Dīng."
+          ],
+          "displayAnswerZh": "他姓丁。",
+          "displayAnswerPinyin": "Tā xìng Dīng."
+        },
+        {
+          "id": "wb02-t6",
+          "promptIt": "Il suo cognome (di lei) è Wu.",
+          "promptEn": "Her family name is Wu.",
+          "acceptedPinyin": [
+            "Tā xìng Wú."
+          ],
+          "displayAnswerZh": "她姓吴。",
+          "displayAnswerPinyin": "Tā xìng Wú."
+        }
+      ]
+    },
+    {
+      "id": "wb02-comm",
+      "lesson": 2,
+      "source": "workbook",
+      "kind": "dialogue_complete",
+      "titleIt": "Workbook L2 · Completa i dialoghi con suggerimenti",
+      "titleEn": "Workbook L2 · Complete dialogues from hints",
+      "instructionsIt": "Completa la battuta mancante in Pinyin seguendo i suggerimenti.",
+      "instructionsEn": "Complete the missing line in exact Pinyin using the hints.",
+      "items": [
+        {
+          "id": "wb02-d1",
+          "promptIt": "Suggerimento: 于文乐 (Yú Wénlè)",
+          "promptEn": "Hint: 于文乐 (Yú Wénlè)",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "她叫什么名字？",
+              "pinyin": "Tā jiào shénme míngzi?",
+              "it": "Come si chiama lei?",
+              "en": "What is her name?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "她叫于文乐。",
+              "pinyin": "Tā jiào Yú Wénlè.",
+              "it": "Si chiama Yu Wenle.",
+              "en": "Her name is Yu Wenle.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā jiào Yú Wénlè."
+          ],
+          "displayAnswerZh": "她叫于文乐。",
+          "displayAnswerPinyin": "Tā jiào Yú Wénlè."
+        },
+        {
+          "id": "wb02-d2",
+          "promptIt": "Suggerimento: 马华 (Mǎ Huá)",
+          "promptEn": "Hint: 马华 (Mǎ Huá)",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "他叫什么？",
+              "pinyin": "Tā jiào shénme?",
+              "it": "Come si chiama lui?",
+              "en": "What is he called?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他叫马华。",
+              "pinyin": "Tā jiào Mǎ Huá.",
+              "it": "Si chiama Ma Hua.",
+              "en": "His name is Ma Hua.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā jiào Mǎ Huá."
+          ],
+          "displayAnswerZh": "他叫马华。",
+          "displayAnswerPinyin": "Tā jiào Mǎ Huá."
+        },
+        {
+          "id": "wb02-d3",
+          "promptIt": "Scrivi la domanda sul cognome di lui.",
+          "promptEn": "Write the question about his surname.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "他姓什么？",
+              "pinyin": "Tā xìng shénme?",
+              "it": "Qual è il suo cognome?",
+              "en": "What is his surname?",
+              "isBlank": true
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他姓孙。",
+              "pinyin": "Tā xìng Sūn.",
+              "it": "Fa di cognome Sun.",
+              "en": "His surname is Sun."
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā xìng shénme?"
+          ],
+          "displayAnswerZh": "他姓什么？",
+          "displayAnswerPinyin": "Tā xìng shénme?"
+        },
+        {
+          "id": "wb02-d4",
+          "promptIt": "Suggerimento: 孙中平 (Sūn Zhōngpíng)",
+          "promptEn": "Hint: 孙中平 (Sūn Zhōngpíng)",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "他叫什么名字？",
+              "pinyin": "Tā jiào shénme míngzi?",
+              "it": "Come si chiama lui?",
+              "en": "What is his name?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他叫孙中平。",
+              "pinyin": "Tā jiào Sūn Zhōngpíng.",
+              "it": "Si chiama Sun Zhongping.",
+              "en": "His name is Sun Zhongping.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā jiào Sūn Zhōngpíng."
+          ],
+          "displayAnswerZh": "他叫孙中平。",
+          "displayAnswerPinyin": "Tā jiào Sūn Zhōngpíng."
+        },
+        {
+          "id": "wb02-d5",
+          "promptIt": "Scrivi la domanda sul nome di lei.",
+          "promptEn": "Write the question about her name.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "她叫什么？",
+              "pinyin": "Tā jiào shénme?",
+              "it": "Come si chiama lei?",
+              "en": "What is she called?",
+              "isBlank": true
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "她叫王玉英。",
+              "pinyin": "Tā jiào Wáng Yùyīng.",
+              "it": "Si chiama Wang Yuying.",
+              "en": "Her name is Wang Yuying."
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā jiào shénme?",
+            "Tā jiào shénme míngzi?"
+          ],
+          "displayAnswerZh": "她叫什么？",
+          "displayAnswerPinyin": "Tā jiào shénme?"
+        },
+        {
+          "id": "wb02-d6",
+          "promptIt": "Suggerimento: 姚 (Yáo)",
+          "promptEn": "Hint: 姚 (Yáo)",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "他姓什么？",
+              "pinyin": "Tā xìng shénme?",
+              "it": "Qual è il suo cognome?",
+              "en": "What is his surname?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他姓姚。",
+              "pinyin": "Tā xìng Yáo.",
+              "it": "Fa di cognome Yao.",
+              "en": "His surname is Yao.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā xìng Yáo."
+          ],
+          "displayAnswerZh": "他姓姚。",
+          "displayAnswerPinyin": "Tā xìng Yáo."
+        }
       ]
     }
   ]

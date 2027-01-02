@@ -10,10 +10,78 @@
   "summaryEn": "Additional nationalities (German, Spanish, South African, American) and practice with 是 / 也 / 哪国人.",
   "slideRefs": [],
   "vocab": [
-    { "id": "v04-deguoren", "hanzi": "德国人", "pinyin": "Déguórén", "pos": "p.n.", "meaningEn": "German (person)", "meaningIt": "tedesco/a", "category": "nationalities", "lesson": 4, "examples": [{ "zh": "贝多芬是德国人。", "pinyin": "Bèiduōfēn shì Déguórén.", "en": "Beethoven is German.", "it": "Beethoven è tedesco." }] },
-    { "id": "v04-xibanyaren", "hanzi": "西班牙人", "pinyin": "Xībānyárén", "pos": "p.n.", "meaningEn": "Spanish (person)", "meaningIt": "spagnolo/a", "category": "nationalities", "lesson": 4, "examples": [{ "zh": "毕加索是西班牙人。", "pinyin": "Bìjiāsuǒ shì Xībānyárén.", "en": "Picasso is Spanish.", "it": "Picasso è spagnolo." }] },
-    { "id": "v04-nanfeiren", "hanzi": "南非人", "pinyin": "Nánfēirén", "pos": "p.n.", "meaningEn": "South African (person)", "meaningIt": "sudafricano/a", "category": "nationalities", "lesson": 4, "examples": [{ "zh": "曼德拉是南非人。", "pinyin": "Màndélā shì Nánfēirén.", "en": "Mandela is South African.", "it": "Mandela è sudafricano." }] },
-    { "id": "v04-meiguoren", "hanzi": "美国人", "pinyin": "Měiguórén", "pos": "p.n.", "meaningEn": "American (person)", "meaningIt": "americano/a", "category": "nationalities", "lesson": 4, "examples": [{ "zh": "梦露是美国人。", "pinyin": "Mènglù shì Měiguórén.", "en": "Monroe is American.", "it": "Monroe è americana." }] }
+    {
+      "id": "v04-deguoren",
+      "hanzi": "德国人",
+      "pinyin": "Déguórén",
+      "pos": "p.n.",
+      "meaningEn": "German (person)",
+      "meaningIt": "tedesco/a",
+      "category": "nationalities",
+      "lesson": 4,
+      "examples": [
+        {
+          "zh": "贝多芬是德国人。",
+          "pinyin": "Bèiduōfēn shì Déguórén.",
+          "en": "Beethoven is German.",
+          "it": "Beethoven è tedesco."
+        }
+      ]
+    },
+    {
+      "id": "v04-xibanyaren",
+      "hanzi": "西班牙人",
+      "pinyin": "Xībānyárén",
+      "pos": "p.n.",
+      "meaningEn": "Spanish (person)",
+      "meaningIt": "spagnolo/a",
+      "category": "nationalities",
+      "lesson": 4,
+      "examples": [
+        {
+          "zh": "毕加索是西班牙人。",
+          "pinyin": "Bìjiāsuǒ shì Xībānyárén.",
+          "en": "Picasso is Spanish.",
+          "it": "Picasso è spagnolo."
+        }
+      ]
+    },
+    {
+      "id": "v04-nanfeiren",
+      "hanzi": "南非人",
+      "pinyin": "Nánfēirén",
+      "pos": "p.n.",
+      "meaningEn": "South African (person)",
+      "meaningIt": "sudafricano/a",
+      "category": "nationalities",
+      "lesson": 4,
+      "examples": [
+        {
+          "zh": "曼德拉是南非人。",
+          "pinyin": "Màndélā shì Nánfēirén.",
+          "en": "Mandela is South African.",
+          "it": "Mandela è sudafricano."
+        }
+      ]
+    },
+    {
+      "id": "v04-meiguoren",
+      "hanzi": "美国人",
+      "pinyin": "Měiguórén",
+      "pos": "p.n.",
+      "meaningEn": "American (person)",
+      "meaningIt": "americano/a",
+      "category": "nationalities",
+      "lesson": 4,
+      "examples": [
+        {
+          "zh": "梦露是美国人。",
+          "pinyin": "Mènglù shì Měiguórén.",
+          "en": "Monroe is American.",
+          "it": "Monroe è americana."
+        }
+      ]
+    }
   ],
   "dialogues": [
     {
@@ -21,10 +89,38 @@
       "titleEn": "Audio 04-2 — Who is he/she?",
       "titleIt": "Audio 04-2 — Chi è e di che nazionalità?",
       "lines": [
-        { "speaker": "A", "speakerGender": "female", "zh": "他是谁？", "pinyin": "Tā shì shéi?", "en": "Who is he?", "it": "Chi è lui?" },
-        { "speaker": "B", "speakerGender": "male", "zh": "他是大卫。", "pinyin": "Tā shì Dàwèi.", "en": "He is David.", "it": "È David." },
-        { "speaker": "A", "speakerGender": "female", "zh": "他是哪国人？", "pinyin": "Tā shì nǎ guó rén?", "en": "What is his nationality?", "it": "Di che nazionalità è?" },
-        { "speaker": "B", "speakerGender": "male", "zh": "他是法国人。", "pinyin": "Tā shì Fǎguórén.", "en": "He is French.", "it": "È francese." }
+        {
+          "speaker": "A",
+          "speakerGender": "female",
+          "zh": "他是谁？",
+          "pinyin": "Tā shì shéi?",
+          "en": "Who is he?",
+          "it": "Chi è lui?"
+        },
+        {
+          "speaker": "B",
+          "speakerGender": "male",
+          "zh": "他是大卫。",
+          "pinyin": "Tā shì Dàwèi.",
+          "en": "He is David.",
+          "it": "È David."
+        },
+        {
+          "speaker": "A",
+          "speakerGender": "female",
+          "zh": "他是哪国人？",
+          "pinyin": "Tā shì nǎ guó rén?",
+          "en": "What is his nationality?",
+          "it": "Di che nazionalità è?"
+        },
+        {
+          "speaker": "B",
+          "speakerGender": "male",
+          "zh": "他是法国人。",
+          "pinyin": "Tā shì Fǎguórén.",
+          "en": "He is French.",
+          "it": "È francese."
+        }
       ]
     }
   ],
@@ -41,17 +137,485 @@
       "instructionsIt": "Scegli la parola corretta dalla banca per completare le frasi.",
       "grammarRefId": "g03-ye",
       "wordBank": [
-        { "key": "a", "zh": "叫", "pinyin": "jiào", "meaningEn": "be called" },
-        { "key": "b", "zh": "姓", "pinyin": "xìng", "meaningEn": "be surnamed" },
-        { "key": "c", "zh": "是", "pinyin": "shì", "meaningEn": "to be" },
-        { "key": "d", "zh": "也", "pinyin": "yě", "meaningEn": "also, too" }
+        {
+          "key": "a",
+          "zh": "叫",
+          "pinyin": "jiào",
+          "meaningEn": "be called"
+        },
+        {
+          "key": "b",
+          "zh": "姓",
+          "pinyin": "xìng",
+          "meaningEn": "be surnamed"
+        },
+        {
+          "key": "c",
+          "zh": "是",
+          "pinyin": "shì",
+          "meaningEn": "to be"
+        },
+        {
+          "key": "d",
+          "zh": "也",
+          "pinyin": "yě",
+          "meaningEn": "also, too"
+        }
       ],
       "items": [
-        { "id": "ex04-f1", "zh": "他 ____ 美国人。", "pinyin": "Tā ____ Měiguórén.", "promptEn": "He is American.", "promptIt": "Lui è americano.", "blankAnswer": "c" },
-        { "id": "ex04-f2", "zh": "她 ____ 是美国人。", "pinyin": "Tā ____ shì Měiguórén.", "promptEn": "She is also American.", "promptIt": "Anche lei è americana.", "blankAnswer": "d" },
-        { "id": "ex04-f3", "zh": "他 ____ 刘，叫刘大双。", "pinyin": "Tā ____ Liú, jiào Liú Dàshuāng.", "promptEn": "His surname is Liu, his name is Liu Dashuang.", "promptIt": "Fa di cognome Liu, si chiama Liu Dashuang.", "blankAnswer": "b" },
-        { "id": "ex04-f4", "zh": "他 ____ 毕加索。", "pinyin": "Tā ____ Bìjiāsuǒ.", "promptEn": "He is called Picasso.", "promptIt": "Si chiama Picasso.", "blankAnswer": "a" },
-        { "id": "ex04-f5", "zh": "他 ____ 德国人。", "pinyin": "Tā ____ Déguórén.", "promptEn": "He (Beethoven) is German.", "promptIt": "Lui (Beethoven) è tedesco.", "blankAnswer": "c" }
+        {
+          "id": "ex04-f1",
+          "zh": "他 ____ 美国人。",
+          "pinyin": "Tā ____ Měiguórén.",
+          "promptEn": "He is American.",
+          "promptIt": "Lui è americano.",
+          "blankAnswer": "c"
+        },
+        {
+          "id": "ex04-f2",
+          "zh": "她 ____ 是美国人。",
+          "pinyin": "Tā ____ shì Měiguórén.",
+          "promptEn": "She is also American.",
+          "promptIt": "Anche lei è americana.",
+          "blankAnswer": "d"
+        },
+        {
+          "id": "ex04-f3",
+          "zh": "他 ____ 刘，叫刘大双。",
+          "pinyin": "Tā ____ Liú, jiào Liú Dàshuāng.",
+          "promptEn": "His surname is Liu, his name is Liu Dashuang.",
+          "promptIt": "Fa di cognome Liu, si chiama Liu Dashuang.",
+          "blankAnswer": "b"
+        },
+        {
+          "id": "ex04-f4",
+          "zh": "他 ____ 毕加索。",
+          "pinyin": "Tā ____ Bìjiāsuǒ.",
+          "promptEn": "He is called Picasso.",
+          "promptIt": "Si chiama Picasso.",
+          "blankAnswer": "a"
+        },
+        {
+          "id": "ex04-f5",
+          "zh": "他 ____ 德国人。",
+          "pinyin": "Tā ____ Déguórén.",
+          "promptEn": "He (Beethoven) is German.",
+          "promptIt": "Lui (Beethoven) è tedesco.",
+          "blankAnswer": "c"
+        }
+      ]
+    },
+    {
+      "id": "wb04-match",
+      "lesson": 4,
+      "source": "workbook",
+      "kind": "matching",
+      "titleIt": "Workbook L4 · Abbina le nazionalità",
+      "titleEn": "Workbook L4 · Match nationalities",
+      "instructionsIt": "Abbina ciascuna nazionalità in cinese al suo significato.",
+      "instructionsEn": "Match each nationality with its meaning.",
+      "items": [
+        {
+          "id": "wb04-m1",
+          "left": "南非人 (Nánfēirén)",
+          "right": "sudafricano (South African)",
+          "promptIt": "sudafricano",
+          "promptEn": "South African"
+        },
+        {
+          "id": "wb04-m2",
+          "left": "德国人 (Déguórén)",
+          "right": "tedesco (German)",
+          "promptIt": "tedesco",
+          "promptEn": "German"
+        },
+        {
+          "id": "wb04-m3",
+          "left": "西班牙人 (Xībānyárén)",
+          "right": "spagnolo (Spanish)",
+          "promptIt": "spagnolo",
+          "promptEn": "Spanish"
+        },
+        {
+          "id": "wb04-m4",
+          "left": "美国人 (Měiguórén)",
+          "right": "americano (American)",
+          "promptIt": "americano",
+          "promptEn": "American"
+        },
+        {
+          "id": "wb04-m5",
+          "left": "中国人 (Zhōngguórén)",
+          "right": "cinese (Chinese)",
+          "promptIt": "cinese",
+          "promptEn": "Chinese"
+        },
+        {
+          "id": "wb04-m6",
+          "left": "法国人 (Fǎguórén)",
+          "right": "francese (French)",
+          "promptIt": "francese",
+          "promptEn": "French"
+        }
+      ]
+    },
+    {
+      "id": "wb04-flags",
+      "lesson": 4,
+      "source": "workbook",
+      "kind": "matching",
+      "titleIt": "Workbook L4 · Abbina paesi e bandiere",
+      "titleEn": "Workbook L4 · Match countries with flags",
+      "instructionsIt": "Scegli la bandiera corrispondente a ciascun paese.",
+      "instructionsEn": "Select the matching flag for each country.",
+      "items": [
+        {
+          "id": "wb04-fl1",
+          "left": "中国 (Zhōngguó)",
+          "right": "🇨🇳 Cina (China)",
+          "promptIt": "Cina",
+          "promptEn": "China"
+        },
+        {
+          "id": "wb04-fl2",
+          "left": "法国 (Fǎguó)",
+          "right": "🇫🇷 Francia (France)",
+          "promptIt": "Francia",
+          "promptEn": "France"
+        },
+        {
+          "id": "wb04-fl3",
+          "left": "德国 (Déguó)",
+          "right": "🇩🇪 Germania (Germany)",
+          "promptIt": "Germania",
+          "promptEn": "Germany"
+        },
+        {
+          "id": "wb04-fl4",
+          "left": "南非 (Nánfēi)",
+          "right": "🇿🇦 Sudafrica (South Africa)",
+          "promptIt": "Sudafrica",
+          "promptEn": "South Africa"
+        },
+        {
+          "id": "wb04-fl5",
+          "left": "西班牙 (Xībānyá)",
+          "right": "🇪🇸 Spagna (Spain)",
+          "promptIt": "Spagna",
+          "promptEn": "Spain"
+        },
+        {
+          "id": "wb04-fl6",
+          "left": "美国 (Měiguó)",
+          "right": "🇺🇸 Stati Uniti (USA)",
+          "promptIt": "USA",
+          "promptEn": "USA"
+        }
+      ]
+    },
+    {
+      "id": "wb04-ask",
+      "lesson": 4,
+      "source": "workbook",
+      "kind": "ask_underlined",
+      "titleIt": "Workbook L4 · Domanda sulla parte sottolineata",
+      "titleEn": "Workbook L4 · Ask about underlined part",
+      "instructionsIt": "Scrivi in Pinyin rigoroso la domanda per la parte sottolineata.",
+      "instructionsEn": "Write the question in exact Pinyin targeting the underlined part.",
+      "items": [
+        {
+          "id": "wb04-a1",
+          "zh": "他是刘大双。",
+          "underlined": "刘大双",
+          "pinyin": "Tā shì Liú Dàshuāng.",
+          "promptIt": "Chiedi chi è lui.",
+          "promptEn": "Ask who he is.",
+          "acceptedPinyin": [
+            "Tā shì shéi?",
+            "Tā shì shuí?"
+          ],
+          "displayAnswerZh": "他是谁？",
+          "displayAnswerPinyin": "Tā shì shéi?"
+        },
+        {
+          "id": "wb04-a2",
+          "zh": "贝多芬是德国人。",
+          "underlined": "德国人",
+          "pinyin": "Bèiduōfēn shì Déguórén.",
+          "promptIt": "Chiedi di che nazionalità è Beethoven.",
+          "promptEn": "Ask Beethoven's nationality.",
+          "acceptedPinyin": [
+            "Bèiduōfēn shì nǎ guó rén?"
+          ],
+          "displayAnswerZh": "贝多芬是哪国人？",
+          "displayAnswerPinyin": "Bèiduōfēn shì nǎ guó rén?"
+        },
+        {
+          "id": "wb04-a3",
+          "zh": "她叫王方方。",
+          "underlined": "王方方",
+          "pinyin": "Tā jiào Wáng Fāngfāng.",
+          "promptIt": "Chiedi come si chiama lei.",
+          "promptEn": "Ask what her name is.",
+          "acceptedPinyin": [
+            "Tā jiào shénme?",
+            "Tā jiào shénme míngzi?"
+          ],
+          "displayAnswerZh": "她叫什么？",
+          "displayAnswerPinyin": "Tā jiào shénme?"
+        },
+        {
+          "id": "wb04-a4",
+          "zh": "他姓林。",
+          "underlined": "林",
+          "pinyin": "Tā xìng Lín.",
+          "promptIt": "Chiedi qual è il suo cognome.",
+          "promptEn": "Ask what his surname is.",
+          "acceptedPinyin": [
+            "Tā xìng shénme?"
+          ],
+          "displayAnswerZh": "他姓什么？",
+          "displayAnswerPinyin": "Tā xìng shénme?"
+        },
+        {
+          "id": "wb04-a5",
+          "zh": "他是林木。",
+          "underlined": "他",
+          "pinyin": "Tā shì Lín Mù.",
+          "promptIt": "Chiedi chi è Lin Mu.",
+          "promptEn": "Ask who is Lin Mu.",
+          "acceptedPinyin": [
+            "Shéi shì Lín Mù?",
+            "Shuí shì Lín Mù?"
+          ],
+          "displayAnswerZh": "谁是林木？",
+          "displayAnswerPinyin": "Shéi shì Lín Mù?"
+        },
+        {
+          "id": "wb04-a6",
+          "zh": "这是林木。",
+          "underlined": "林木",
+          "pinyin": "Zhè shì Lín Mù.",
+          "promptIt": "Chiedi chi è questa persona.",
+          "promptEn": "Ask who this is.",
+          "acceptedPinyin": [
+            "Zhè shì shéi?",
+            "Zhè shì shuí?"
+          ],
+          "displayAnswerZh": "这是谁？",
+          "displayAnswerPinyin": "Zhè shì shéi?"
+        }
+      ]
+    },
+    {
+      "id": "wb04-fill",
+      "lesson": 4,
+      "source": "workbook",
+      "kind": "fill_blank",
+      "titleIt": "Workbook L4 · Completa con 不 / 也 / 很",
+      "titleEn": "Workbook L4 · Fill in with 不 / 也 / 很",
+      "instructionsIt": "Scegli la parola corretta dalla banca (不, 也 o 很).",
+      "instructionsEn": "Choose the right word from the bank (不, 也, or 很).",
+      "wordBank": [
+        {
+          "key": "a",
+          "zh": "不",
+          "pinyin": "bù"
+        },
+        {
+          "key": "b",
+          "zh": "也",
+          "pinyin": "yě"
+        },
+        {
+          "key": "c",
+          "zh": "很",
+          "pinyin": "hěn"
+        }
+      ],
+      "items": [
+        {
+          "id": "wb04-f1",
+          "zh": "我 ____ 是中国人。",
+          "pinyin": "Wǒ ____ shì Zhōngguórén.",
+          "promptIt": "Non sono cinese.",
+          "promptEn": "I am not Chinese.",
+          "blankAnswer": "a"
+        },
+        {
+          "id": "wb04-f2",
+          "zh": "王方方也 ____ 高兴。",
+          "pinyin": "Wáng Fāngfāng yě ____ gāoxìng.",
+          "promptIt": "Anche Wang Fangfang è molto contenta.",
+          "promptEn": "Wang Fangfang is also very happy.",
+          "blankAnswer": "c"
+        },
+        {
+          "id": "wb04-f3",
+          "zh": "他 ____ 姓刘，他姓王。",
+          "pinyin": "Tā ____ xìng Liú, tā xìng Wáng.",
+          "promptIt": "Non fa di cognome Liu, fa di cognome Wang.",
+          "promptEn": "His surname isn't Liu, it's Wang.",
+          "blankAnswer": "a"
+        },
+        {
+          "id": "wb04-f4",
+          "zh": "刘大双是中国人，刘小双 ____ 是中国人。",
+          "pinyin": "Liú Dàshuāng shì Zhōngguórén, Liú Xiǎoshuāng ____ shì Zhōngguórén.",
+          "promptIt": "Liu Dashuang è cinese, anche Liu Xiaoshuang è cinese.",
+          "promptEn": "Liu Dashuang is Chinese, Liu Xiaoshuang is also Chinese.",
+          "blankAnswer": "b"
+        },
+        {
+          "id": "wb04-f5",
+          "zh": "认识您我 ____ 高兴。",
+          "pinyin": "Rènshi nín wǒ ____ gāoxìng.",
+          "promptIt": "Molto lieto di conoscerLa.",
+          "promptEn": "I am very glad to meet you.",
+          "blankAnswer": "c"
+        },
+        {
+          "id": "wb04-f6",
+          "zh": "雨果是法国人，大卫 ____ 是法国人。",
+          "pinyin": "Yǔguǒ shì Fǎguórén, Dàwèi ____ shì Fǎguórén.",
+          "promptIt": "Hugo è francese, anche David è francese.",
+          "promptEn": "Hugo is French, David is also French.",
+          "blankAnswer": "b"
+        }
+      ]
+    },
+    {
+      "id": "wb04-comm",
+      "lesson": 4,
+      "source": "workbook",
+      "kind": "dialogue_complete",
+      "titleIt": "Workbook L4 · Completa i dialoghi (Confucio e Bruce Lee)",
+      "titleEn": "Workbook L4 · Complete dialogues (Confucius & Bruce Lee)",
+      "instructionsIt": "Completa la battuta mancante in Pinyin rigoroso in base all’immagine.",
+      "instructionsEn": "Complete the missing line in exact Pinyin based on the picture.",
+      "items": [
+        {
+          "id": "wb04-c1a",
+          "image": "./photo/workbook/wb04_c1.jpg",
+          "promptIt": "Rispondi che si chiama Confucio (孔子 Kǒngzǐ).",
+          "promptEn": "Answer that his name is Confucius (孔子 Kǒngzǐ).",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "他叫什么名字？",
+              "pinyin": "Tā jiào shénme míngzi?",
+              "it": "Come si chiama?",
+              "en": "What is his name?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他叫孔子。",
+              "pinyin": "Tā jiào Kǒngzǐ.",
+              "it": "Si chiama Confucio.",
+              "en": "His name is Confucius.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā jiào Kǒngzǐ."
+          ],
+          "displayAnswerZh": "他叫孔子。",
+          "displayAnswerPinyin": "Tā jiào Kǒngzǐ."
+        },
+        {
+          "id": "wb04-c1b",
+          "image": "./photo/workbook/wb04_c1.jpg",
+          "promptIt": "Rispondi che è cinese.",
+          "promptEn": "Answer that he is Chinese.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "他是哪国人？",
+              "pinyin": "Tā shì nǎ guó rén?",
+              "it": "Di che nazionalità è?",
+              "en": "What nationality is he?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他是中国人。",
+              "pinyin": "Tā shì Zhōngguórén.",
+              "it": "È cinese.",
+              "en": "He is Chinese.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā shì Zhōngguórén."
+          ],
+          "displayAnswerZh": "他是中国人。",
+          "displayAnswerPinyin": "Tā shì Zhōngguórén."
+        },
+        {
+          "id": "wb04-c2a",
+          "image": "./photo/workbook/wb04_c2.jpg",
+          "promptIt": "Chiedi come si chiama lui.",
+          "promptEn": "Ask what his name is.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "他叫什么？",
+              "pinyin": "Tā jiào shénme?",
+              "it": "Come si chiama?",
+              "en": "What is he called?",
+              "isBlank": true
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他叫李小龙。",
+              "pinyin": "Tā jiào Lǐ Xiǎolóng.",
+              "it": "Si chiama Li Xiaolong (Bruce Lee).",
+              "en": "His name is Bruce Lee."
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā jiào shénme?",
+            "Tā jiào shénme míngzi?"
+          ],
+          "displayAnswerZh": "他叫什么？",
+          "displayAnswerPinyin": "Tā jiào shénme?"
+        },
+        {
+          "id": "wb04-c2b",
+          "image": "./photo/workbook/wb04_c2.jpg",
+          "promptIt": "Chiedi se anche lui è cinese.",
+          "promptEn": "Ask if he is also Chinese.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "他也是中国人吗？",
+              "pinyin": "Tā yě shì Zhōngguórén ma?",
+              "it": "Anche lui è cinese?",
+              "en": "Is he also Chinese?",
+              "isBlank": true
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他也是中国人。",
+              "pinyin": "Tā yě shì Zhōngguórén.",
+              "it": "Sì, anche lui è cinese.",
+              "en": "Yes, he is also Chinese."
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā yě shì Zhōngguórén ma?",
+            "Tā yě shì Zhōngguórén?"
+          ],
+          "displayAnswerZh": "他也是中国人吗？",
+          "displayAnswerPinyin": "Tā yě shì Zhōngguórén ma?"
+        }
       ]
     }
   ]

@@ -366,7 +366,7 @@ export function speakChinese({
 
 /** Plays a sequence of dialogue lines sequentially with alternating speaker voices */
 export function speakDialogue(
-  lines: Array<{ text: string; gender: 'male' | 'female' }>,
+  lines: Array<{ text: string; gender: 'male' | 'female'; pauseAfterMs?: number }>,
   settings: AudioSettings,
   onLineChange?: (index: number) => void,
   onDone?: () => void,
@@ -387,7 +387,8 @@ export function speakDialogue(
       preferredGender: lines[idx].gender,
       onEnd: () => {
         if (!cancelled) {
-          window.setTimeout(() => playIdx(idx + 1), 240);
+          const pauseMs = lines[idx].pauseAfterMs ?? 240;
+          window.setTimeout(() => playIdx(idx + 1), pauseMs);
         }
       },
     });

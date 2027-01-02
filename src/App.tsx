@@ -4,6 +4,7 @@ import type {
   AppState,
   CustomCategory,
   DisplayToggles,
+  ExamSimulationRecord,
   SrsRating,
   SrsRecord,
   VocabItem,
@@ -25,6 +26,7 @@ import { Header } from './components/Header';
 import { LexiconMapView } from './components/LexiconMapView';
 import { FlashcardsView } from './components/FlashcardsView';
 import { ExercisesView } from './components/ExercisesView';
+import { ExamSimulationView } from './components/ExamSimulationView';
 import { ToneGymView } from './components/ToneGymView';
 import { GrammarView } from './components/GrammarView';
 import { DataModal } from './components/DataModal';
@@ -200,6 +202,13 @@ export default function App(): React.ReactElement {
     }));
   };
 
+  const handleSaveSimulation = (record: ExamSimulationRecord) => {
+    setState((prev) => ({
+      ...prev,
+      examSimulations: [record, ...prev.examSimulations].slice(0, 30),
+    }));
+  };
+
   const handleLogError = (key: string, label: string) => {
     setState((prev) => {
       const old = prev.errorLog[key];
@@ -287,6 +296,20 @@ export default function App(): React.ReactElement {
             />
           )}
 
+          {/* Keep ExamSimulationView mounted while switching tabs so in-progress exams persist */}
+          <div className={activeTab === 'exam-sim' ? '' : 'hidden'}>
+            <ExamSimulationView
+              toggles={state.toggles}
+              audioSettings={state.audio}
+              uiLang={state.uiLang}
+              isActive={activeTab === 'exam-sim'}
+              history={state.examSimulations}
+              onSaveSimulation={handleSaveSimulation}
+              onLogError={handleLogError}
+              onModalVisibilityChange={setChildModalOpen}
+            />
+          </div>
+
           {activeTab === 'tone-gym' && (
             <ToneGymView
               allVocab={combinedVocab}
@@ -326,6 +349,7 @@ export default function App(): React.ReactElement {
               ...prev,
               srs: {},
               completedExercises: {},
+              examSimulations: [],
               errorLog: {},
             }))
           }

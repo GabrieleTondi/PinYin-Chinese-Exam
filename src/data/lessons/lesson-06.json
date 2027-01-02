@@ -10,11 +10,98 @@
   "summaryEn": "Forms of address (小姐, 女士, 先生, 老师, 经理, 大夫) and review of 是 / 也 / 不 / 吗 / 的.",
   "slideRefs": [],
   "vocab": [
-    { "id": "v06-xiaojie", "hanzi": "小姐", "pinyin": "xiǎojie", "pos": "n.", "meaningEn": "young lady, miss", "meaningIt": "signorina", "category": "professions", "lesson": 6, "examples": [{ "zh": "她是刘小姐。", "pinyin": "Tā shì Liú xiǎojie.", "en": "She is Miss Liu.", "it": "È la signorina Liu." }] },
-    { "id": "v06-nvshi", "hanzi": "女士", "pinyin": "nǚshì", "pos": "n.", "meaningEn": "lady, madam, Ms.", "meaningIt": "signora (Ms.)", "category": "professions", "lesson": 6, "examples": [{ "zh": "她不是孙女士。", "pinyin": "Tā bú shì Sūn nǚshì.", "en": "She is not Ms. Sun.", "it": "Non è la signora Sun." }] },
-    { "id": "v06-laoshi", "hanzi": "老师", "pinyin": "lǎoshī", "pos": "n.", "meaningEn": "teacher", "meaningIt": "insegnante, professore", "category": "professions", "lesson": 6, "examples": [{ "zh": "他是张老师。", "pinyin": "Tā shì Zhāng lǎoshī.", "en": "He is Teacher Zhang.", "it": "È il prof. Zhang." }] },
-    { "id": "v06-jingli", "hanzi": "经理", "pinyin": "jīnglǐ", "pos": "n.", "meaningEn": "manager", "meaningIt": "direttore, manager", "category": "professions", "lesson": 6, "image": "./photo/textbook/manager.jpg", "examples": [{ "zh": "他是王经理。", "pinyin": "Tā shì Wáng jīnglǐ.", "en": "He is Manager Wang.", "it": "È il direttore Wang." }] },
-    { "id": "v06-daifu", "hanzi": "大夫", "pinyin": "dàifu", "pos": "n.", "meaningEn": "doctor, medical practitioner", "meaningIt": "dottore, medico", "category": "professions", "lesson": 6, "image": "./photo/textbook/doctor.jpg", "examples": [{ "zh": "他是于大夫。", "pinyin": "Tā shì Yú dàifu.", "en": "He is Dr. Yu.", "it": "È il dottor Yu." }] }
+    {
+      "id": "v06-xiaojie",
+      "hanzi": "小姐",
+      "pinyin": "xiǎojie",
+      "pos": "n.",
+      "meaningEn": "young lady, miss",
+      "meaningIt": "signorina",
+      "category": "professions",
+      "lesson": 6,
+      "examples": [
+        {
+          "zh": "她是刘小姐。",
+          "pinyin": "Tā shì Liú xiǎojie.",
+          "en": "She is Miss Liu.",
+          "it": "È la signorina Liu."
+        }
+      ]
+    },
+    {
+      "id": "v06-nvshi",
+      "hanzi": "女士",
+      "pinyin": "nǚshì",
+      "pos": "n.",
+      "meaningEn": "lady, madam, Ms.",
+      "meaningIt": "signora (Ms.)",
+      "category": "professions",
+      "lesson": 6,
+      "examples": [
+        {
+          "zh": "她不是孙女士。",
+          "pinyin": "Tā bú shì Sūn nǚshì.",
+          "en": "She is not Ms. Sun.",
+          "it": "Non è la signora Sun."
+        }
+      ]
+    },
+    {
+      "id": "v06-laoshi",
+      "hanzi": "老师",
+      "pinyin": "lǎoshī",
+      "pos": "n.",
+      "meaningEn": "teacher",
+      "meaningIt": "insegnante, professore",
+      "category": "professions",
+      "lesson": 6,
+      "examples": [
+        {
+          "zh": "他是张老师。",
+          "pinyin": "Tā shì Zhāng lǎoshī.",
+          "en": "He is Teacher Zhang.",
+          "it": "È il prof. Zhang."
+        }
+      ]
+    },
+    {
+      "id": "v06-jingli",
+      "hanzi": "经理",
+      "pinyin": "jīnglǐ",
+      "pos": "n.",
+      "meaningEn": "manager",
+      "meaningIt": "direttore, manager",
+      "category": "professions",
+      "lesson": 6,
+      "image": "./photo/textbook/manager.jpg",
+      "examples": [
+        {
+          "zh": "他是王经理。",
+          "pinyin": "Tā shì Wáng jīnglǐ.",
+          "en": "He is Manager Wang.",
+          "it": "È il direttore Wang."
+        }
+      ]
+    },
+    {
+      "id": "v06-daifu",
+      "hanzi": "大夫",
+      "pinyin": "dàifu",
+      "pos": "n.",
+      "meaningEn": "doctor, medical practitioner",
+      "meaningIt": "dottore, medico",
+      "category": "professions",
+      "lesson": 6,
+      "image": "./photo/textbook/doctor.jpg",
+      "examples": [
+        {
+          "zh": "他是于大夫。",
+          "pinyin": "Tā shì Yú dàifu.",
+          "en": "He is Dr. Yu.",
+          "it": "È il dottor Yu."
+        }
+      ]
+    }
   ],
   "dialogues": [
     {
@@ -22,10 +109,38 @@
       "titleEn": "Audio 06-4 — Polite correction & apology",
       "titleIt": "Audio 06-4 — Correzione cortese e scuse",
       "lines": [
-        { "speaker": "A", "speakerGender": "female", "zh": "您是王先生吗？", "pinyin": "Nín shì Wáng xiānsheng ma?", "en": "Are you Mr. Wang?", "it": "Lei è il signor Wang?" },
-        { "speaker": "B", "speakerGender": "male", "zh": "不是，我姓李。", "pinyin": "Bú shì, wǒ xìng Lǐ.", "en": "No, my surname is Li.", "it": "No, di cognome faccio Li." },
-        { "speaker": "A", "speakerGender": "female", "zh": "对不起。", "pinyin": "Duìbuqǐ.", "en": "Sorry.", "it": "Mi scusi." },
-        { "speaker": "B", "speakerGender": "male", "zh": "没关系。", "pinyin": "Méi guānxi.", "en": "It doesn't matter.", "it": "Non importa." }
+        {
+          "speaker": "A",
+          "speakerGender": "female",
+          "zh": "您是王先生吗？",
+          "pinyin": "Nín shì Wáng xiānsheng ma?",
+          "en": "Are you Mr. Wang?",
+          "it": "Lei è il signor Wang?"
+        },
+        {
+          "speaker": "B",
+          "speakerGender": "male",
+          "zh": "不是，我姓李。",
+          "pinyin": "Bú shì, wǒ xìng Lǐ.",
+          "en": "No, my surname is Li.",
+          "it": "No, di cognome faccio Li."
+        },
+        {
+          "speaker": "A",
+          "speakerGender": "female",
+          "zh": "对不起。",
+          "pinyin": "Duìbuqǐ.",
+          "en": "Sorry.",
+          "it": "Mi scusi."
+        },
+        {
+          "speaker": "B",
+          "speakerGender": "male",
+          "zh": "没关系。",
+          "pinyin": "Méi guānxi.",
+          "en": "It doesn't matter.",
+          "it": "Non importa."
+        }
       ]
     }
   ],
@@ -42,19 +157,81 @@
       "instructionsIt": "Scegli la parola corretta per ciascuna frase.",
       "grammarRefId": "g05-ma",
       "wordBank": [
-        { "key": "a", "zh": "是", "pinyin": "shì" },
-        { "key": "b", "zh": "也", "pinyin": "yě" },
-        { "key": "c", "zh": "不", "pinyin": "bù" },
-        { "key": "d", "zh": "吗", "pinyin": "ma" },
-        { "key": "e", "zh": "没关系", "pinyin": "méi guānxi" }
+        {
+          "key": "a",
+          "zh": "是",
+          "pinyin": "shì"
+        },
+        {
+          "key": "b",
+          "zh": "也",
+          "pinyin": "yě"
+        },
+        {
+          "key": "c",
+          "zh": "不",
+          "pinyin": "bù"
+        },
+        {
+          "key": "d",
+          "zh": "吗",
+          "pinyin": "ma"
+        },
+        {
+          "key": "e",
+          "zh": "没关系",
+          "pinyin": "méi guānxi"
+        }
       ],
       "items": [
-        { "id": "ex06-f1", "zh": "她 ____ 王方方。", "pinyin": "Tā ____ Wáng Fāngfāng.", "promptEn": "She is Wang Fangfang.", "promptIt": "Lei è Wang Fangfang.", "blankAnswer": "a" },
-        { "id": "ex06-f2", "zh": "他是李先生 ____？", "pinyin": "Tā shì Lǐ xiānsheng ____?", "promptEn": "Is he Mr. Li?", "promptIt": "È il signor Li?", "blankAnswer": "d" },
-        { "id": "ex06-f3", "zh": "他 ____ 刘老师吗？", "pinyin": "Tā ____ Liú lǎoshī ma?", "promptEn": "Is he Teacher Liu?", "promptIt": "È il prof. Liu?", "blankAnswer": "a" },
-        { "id": "ex06-f4", "zh": "她 ____ 是张女士。", "pinyin": "Tā ____ shì Zhāng nǚshì.", "promptEn": "She is not Ms. Zhang.", "promptIt": "Non è la signora Zhang.", "blankAnswer": "c" },
-        { "id": "ex06-f5", "zh": "她 ____ 不是刘小姐。", "pinyin": "Tā ____ bú shì Liú xiǎojie.", "promptEn": "She is also not Miss Liu.", "promptIt": "Anche lei non è la signorina Liu.", "blankAnswer": "b" },
-        { "id": "ex06-f6", "zh": "对不起。 — ____。", "pinyin": "Duìbuqǐ. — ____.", "promptEn": "Sorry. — It doesn't matter.", "promptIt": "Scusi. — Non importa.", "blankAnswer": "e" }
+        {
+          "id": "ex06-f1",
+          "zh": "她 ____ 王方方。",
+          "pinyin": "Tā ____ Wáng Fāngfāng.",
+          "promptEn": "She is Wang Fangfang.",
+          "promptIt": "Lei è Wang Fangfang.",
+          "blankAnswer": "a"
+        },
+        {
+          "id": "ex06-f2",
+          "zh": "他是李先生 ____？",
+          "pinyin": "Tā shì Lǐ xiānsheng ____?",
+          "promptEn": "Is he Mr. Li?",
+          "promptIt": "È il signor Li?",
+          "blankAnswer": "d"
+        },
+        {
+          "id": "ex06-f3",
+          "zh": "他 ____ 刘老师吗？",
+          "pinyin": "Tā ____ Liú lǎoshī ma?",
+          "promptEn": "Is he Teacher Liu?",
+          "promptIt": "È il prof. Liu?",
+          "blankAnswer": "a"
+        },
+        {
+          "id": "ex06-f4",
+          "zh": "她 ____ 是张女士。",
+          "pinyin": "Tā ____ shì Zhāng nǚshì.",
+          "promptEn": "She is not Ms. Zhang.",
+          "promptIt": "Non è la signora Zhang.",
+          "blankAnswer": "c"
+        },
+        {
+          "id": "ex06-f5",
+          "zh": "她 ____ 不是刘小姐。",
+          "pinyin": "Tā ____ bú shì Liú xiǎojie.",
+          "promptEn": "She is also not Miss Liu.",
+          "promptIt": "Anche lei non è la signorina Liu.",
+          "blankAnswer": "b"
+        },
+        {
+          "id": "ex06-f6",
+          "zh": "对不起。 — ____。",
+          "pinyin": "Duìbuqǐ. — ____.",
+          "promptEn": "Sorry. — It doesn't matter.",
+          "promptIt": "Scusi. — Non importa.",
+          "blankAnswer": "e"
+        }
       ]
     },
     {
@@ -68,12 +245,138 @@
       "instructionsIt": "Scegli la posizione corretta (A, B o C) per la parola tra parentesi.",
       "grammarRefId": "g05-bu",
       "items": [
-        { "id": "wb06-p1", "promptEn": "David is not American.", "promptIt": "David non è americano.", "sentenceParts": ["大卫", "是", "美国人", "。"], "sentencePartsPinyin": ["Dàwèi", "shì", "Měiguórén", "."], "targetWord": "不", "targetWordPinyin": "bù", "correctSlot": 0, "displayAnswerZh": "大卫不是美国人。", "displayAnswerPinyin": "Dàwèi bú shì Měiguórén." },
-        { "id": "wb06-p2", "promptEn": "Are you Manager Lin?", "promptIt": "Lei è il direttore Lin?", "sentenceParts": ["", "您", "是林经理", "？"], "sentencePartsPinyin": ["", "nín", "shì Lín jīnglǐ", "?"], "targetWord": "吗", "targetWordPinyin": "ma", "correctSlot": 2, "displayAnswerZh": "您是林经理吗？", "displayAnswerPinyin": "Nín shì Lín jīnglǐ ma?" },
-        { "id": "wb06-p3", "promptEn": "Excuse me, what nationality are you?", "promptIt": "Scusi, di che nazionalità è?", "sentenceParts": ["", "，您", "是哪国人", "？"], "sentencePartsPinyin": ["", ", nín", "shì nǎ guó rén", "?"], "targetWord": "请问", "targetWordPinyin": "qǐngwèn", "correctSlot": 0, "displayAnswerZh": "请问，您是哪国人？", "displayAnswerPinyin": "Qǐngwèn, nín shì nǎ guó rén?" },
-        { "id": "wb06-p4", "promptEn": "I don't know Teacher Zhang.", "promptIt": "Non conosco il prof. Zhang.", "sentenceParts": ["我", "认识", "张老师", "。"], "sentencePartsPinyin": ["Wǒ", "rènshi", "Zhāng lǎoshī", "."], "targetWord": "不", "targetWordPinyin": "bù", "correctSlot": 0, "displayAnswerZh": "我不认识张老师。", "displayAnswerPinyin": "Wǒ bú rènshi Zhāng lǎoshī." },
-        { "id": "wb06-p5", "promptEn": "Excuse me, is your surname Ding?", "promptIt": "Scusi, si chiama Ding di cognome?", "sentenceParts": ["", "，您", "姓丁", "？"], "sentencePartsPinyin": ["", ", nín", "xìng Dīng", "?"], "targetWord": "请问", "targetWordPinyin": "qǐngwèn", "correctSlot": 0, "displayAnswerZh": "请问，您姓丁吗？", "displayAnswerPinyin": "Qǐngwèn, nín xìng Dīng ma?" },
-        { "id": "wb06-p6", "promptEn": "Is this Miss Liu's parcel?", "promptIt": "È questo il pacco della signorina Liu?", "sentenceParts": ["这", "是刘小姐", "快递", "？"], "sentencePartsPinyin": ["Zhè", "shì Liú xiǎojie", "kuàidì", "?"], "targetWord": "的", "targetWordPinyin": "de", "correctSlot": 1, "displayAnswerZh": "这是刘小姐的快递吗？", "displayAnswerPinyin": "Zhè shì Liú xiǎojie de kuàidì ma?" }
+        {
+          "id": "wb06-p1",
+          "promptEn": "David is not American.",
+          "promptIt": "David non è americano.",
+          "sentenceParts": [
+            "大卫",
+            "是",
+            "美国人",
+            "。"
+          ],
+          "sentencePartsPinyin": [
+            "Dàwèi",
+            "shì",
+            "Měiguórén",
+            "."
+          ],
+          "targetWord": "不",
+          "targetWordPinyin": "bù",
+          "correctSlot": 0,
+          "displayAnswerZh": "大卫不是美国人。",
+          "displayAnswerPinyin": "Dàwèi bú shì Měiguórén."
+        },
+        {
+          "id": "wb06-p2",
+          "promptEn": "Are you Manager Lin?",
+          "promptIt": "Lei è il direttore Lin?",
+          "sentenceParts": [
+            "",
+            "您",
+            "是林经理",
+            "？"
+          ],
+          "sentencePartsPinyin": [
+            "",
+            "nín",
+            "shì Lín jīnglǐ",
+            "?"
+          ],
+          "targetWord": "吗",
+          "targetWordPinyin": "ma",
+          "correctSlot": 2,
+          "displayAnswerZh": "您是林经理吗？",
+          "displayAnswerPinyin": "Nín shì Lín jīnglǐ ma?"
+        },
+        {
+          "id": "wb06-p3",
+          "promptEn": "Excuse me, what nationality are you?",
+          "promptIt": "Scusi, di che nazionalità è?",
+          "sentenceParts": [
+            "",
+            "，您",
+            "是哪国人",
+            "？"
+          ],
+          "sentencePartsPinyin": [
+            "",
+            ", nín",
+            "shì nǎ guó rén",
+            "?"
+          ],
+          "targetWord": "请问",
+          "targetWordPinyin": "qǐngwèn",
+          "correctSlot": 0,
+          "displayAnswerZh": "请问，您是哪国人？",
+          "displayAnswerPinyin": "Qǐngwèn, nín shì nǎ guó rén?"
+        },
+        {
+          "id": "wb06-p4",
+          "promptEn": "I don't know Teacher Zhang.",
+          "promptIt": "Non conosco il prof. Zhang.",
+          "sentenceParts": [
+            "我",
+            "认识",
+            "张老师",
+            "。"
+          ],
+          "sentencePartsPinyin": [
+            "Wǒ",
+            "rènshi",
+            "Zhāng lǎoshī",
+            "."
+          ],
+          "targetWord": "不",
+          "targetWordPinyin": "bù",
+          "correctSlot": 0,
+          "displayAnswerZh": "我不认识张老师。",
+          "displayAnswerPinyin": "Wǒ bú rènshi Zhāng lǎoshī."
+        },
+        {
+          "id": "wb06-p5",
+          "promptEn": "Excuse me, is your surname Ding?",
+          "promptIt": "Scusi, si chiama Ding di cognome?",
+          "sentenceParts": [
+            "",
+            "，您",
+            "姓丁",
+            "？"
+          ],
+          "sentencePartsPinyin": [
+            "",
+            ", nín",
+            "xìng Dīng",
+            "?"
+          ],
+          "targetWord": "请问",
+          "targetWordPinyin": "qǐngwèn",
+          "correctSlot": 0,
+          "displayAnswerZh": "请问，您姓丁吗？",
+          "displayAnswerPinyin": "Qǐngwèn, nín xìng Dīng ma?"
+        },
+        {
+          "id": "wb06-p6",
+          "promptEn": "Is this Miss Liu's parcel?",
+          "promptIt": "È questo il pacco della signorina Liu?",
+          "sentenceParts": [
+            "这",
+            "是刘小姐",
+            "快递",
+            "？"
+          ],
+          "sentencePartsPinyin": [
+            "Zhè",
+            "shì Liú xiǎojie",
+            "kuàidì",
+            "?"
+          ],
+          "targetWord": "的",
+          "targetWordPinyin": "de",
+          "correctSlot": 1,
+          "displayAnswerZh": "这是刘小姐的快递吗？",
+          "displayAnswerPinyin": "Zhè shì Liú xiǎojie de kuàidì ma?"
+        }
       ]
     },
     {
@@ -87,12 +390,511 @@
       "instructionsIt": "Clicca i blocchi nell'ordine corretto per comporre la frase.",
       "grammarRefId": "g05-de",
       "items": [
-        { "id": "wb06-u1", "promptEn": "This is not Miss Liu's express mail.", "promptIt": "Questo non è il pacco della signorina Liu.", "tokens": [{ "zh": "这", "pinyin": "Zhè" }, { "zh": "刘小姐", "pinyin": "Liú xiǎojie" }, { "zh": "快递", "pinyin": "kuàidì" }, { "zh": "的", "pinyin": "de" }, { "zh": "是", "pinyin": "shì" }, { "zh": "不", "pinyin": "bú" }], "correctOrder": [0, 5, 4, 1, 3, 2], "displayAnswerZh": "这不是刘小姐的快递。", "displayAnswerPinyin": "Zhè bú shì Liú xiǎojie de kuàidì." },
-        { "id": "wb06-u2", "promptEn": "She is not Ms. Wang.", "promptIt": "Lei non è la signora Wang.", "tokens": [{ "zh": "不", "pinyin": "bú" }, { "zh": "王女士", "pinyin": "Wáng nǚshì" }, { "zh": "她", "pinyin": "Tā" }, { "zh": "是", "pinyin": "shì" }], "correctOrder": [2, 0, 3, 1], "displayAnswerZh": "她不是王女士。", "displayAnswerPinyin": "Tā bú shì Wáng nǚshì." },
-        { "id": "wb06-u3", "promptEn": "David is not Chinese.", "promptIt": "David non è cinese.", "tokens": [{ "zh": "不", "pinyin": "bú" }, { "zh": "大卫", "pinyin": "Dàwèi" }, { "zh": "中国人", "pinyin": "Zhōngguórén" }, { "zh": "是", "pinyin": "shì" }], "correctOrder": [1, 0, 3, 2], "displayAnswerZh": "大卫不是中国人。", "displayAnswerPinyin": "Dàwèi bú shì Zhōngguórén." },
-        { "id": "wb06-u4", "promptEn": "Is this Dr. Zhang's express mail?", "promptIt": "È questo il pacco del dottor Zhang?", "tokens": [{ "zh": "这", "pinyin": "Zhè" }, { "zh": "快递", "pinyin": "kuàidì" }, { "zh": "的", "pinyin": "de" }, { "zh": "吗", "pinyin": "ma" }, { "zh": "张大夫", "pinyin": "Zhāng dàifu" }, { "zh": "是", "pinyin": "shì" }], "correctOrder": [0, 5, 4, 2, 1, 3], "displayAnswerZh": "这是张大夫的快递吗？", "displayAnswerPinyin": "Zhè shì Zhāng dàifu de kuàidì ma?" },
-        { "id": "wb06-u5", "promptEn": "She is not called Wang Fangfang.", "promptIt": "Lei non si chiama Wang Fangfang.", "tokens": [{ "zh": "不", "pinyin": "bú" }, { "zh": "王方方", "pinyin": "Wáng Fāngfāng" }, { "zh": "叫", "pinyin": "jiào" }, { "zh": "她", "pinyin": "Tā" }], "correctOrder": [3, 0, 2, 1], "displayAnswerZh": "她不叫王方方。", "displayAnswerPinyin": "Tā bú jiào Wáng Fāngfāng." },
-        { "id": "wb06-u6", "promptEn": "Is David also American?", "promptIt": "Anche David è americano?", "tokens": [{ "zh": "也", "pinyin": "yě" }, { "zh": "大卫", "pinyin": "Dàwèi" }, { "zh": "美国人", "pinyin": "Měiguórén" }, { "zh": "吗", "pinyin": "ma" }, { "zh": "是", "pinyin": "shì" }], "correctOrder": [1, 0, 4, 2, 3], "displayAnswerZh": "大卫也是美国人吗？", "displayAnswerPinyin": "Dàwèi yě shì Měiguórén ma?" }
+        {
+          "id": "wb06-u1",
+          "promptEn": "This is not Miss Liu's express mail.",
+          "promptIt": "Questo non è il pacco della signorina Liu.",
+          "tokens": [
+            {
+              "zh": "这",
+              "pinyin": "Zhè"
+            },
+            {
+              "zh": "刘小姐",
+              "pinyin": "Liú xiǎojie"
+            },
+            {
+              "zh": "快递",
+              "pinyin": "kuàidì"
+            },
+            {
+              "zh": "的",
+              "pinyin": "de"
+            },
+            {
+              "zh": "是",
+              "pinyin": "shì"
+            },
+            {
+              "zh": "不",
+              "pinyin": "bú"
+            }
+          ],
+          "correctOrder": [
+            0,
+            5,
+            4,
+            1,
+            3,
+            2
+          ],
+          "displayAnswerZh": "这不是刘小姐的快递。",
+          "displayAnswerPinyin": "Zhè bú shì Liú xiǎojie de kuàidì."
+        },
+        {
+          "id": "wb06-u2",
+          "promptEn": "She is not Ms. Wang.",
+          "promptIt": "Lei non è la signora Wang.",
+          "tokens": [
+            {
+              "zh": "不",
+              "pinyin": "bú"
+            },
+            {
+              "zh": "王女士",
+              "pinyin": "Wáng nǚshì"
+            },
+            {
+              "zh": "她",
+              "pinyin": "Tā"
+            },
+            {
+              "zh": "是",
+              "pinyin": "shì"
+            }
+          ],
+          "correctOrder": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "displayAnswerZh": "她不是王女士。",
+          "displayAnswerPinyin": "Tā bú shì Wáng nǚshì."
+        },
+        {
+          "id": "wb06-u3",
+          "promptEn": "David is not Chinese.",
+          "promptIt": "David non è cinese.",
+          "tokens": [
+            {
+              "zh": "不",
+              "pinyin": "bú"
+            },
+            {
+              "zh": "大卫",
+              "pinyin": "Dàwèi"
+            },
+            {
+              "zh": "中国人",
+              "pinyin": "Zhōngguórén"
+            },
+            {
+              "zh": "是",
+              "pinyin": "shì"
+            }
+          ],
+          "correctOrder": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "displayAnswerZh": "大卫不是中国人。",
+          "displayAnswerPinyin": "Dàwèi bú shì Zhōngguórén."
+        },
+        {
+          "id": "wb06-u4",
+          "promptEn": "Is this Dr. Zhang's express mail?",
+          "promptIt": "È questo il pacco del dottor Zhang?",
+          "tokens": [
+            {
+              "zh": "这",
+              "pinyin": "Zhè"
+            },
+            {
+              "zh": "快递",
+              "pinyin": "kuàidì"
+            },
+            {
+              "zh": "的",
+              "pinyin": "de"
+            },
+            {
+              "zh": "吗",
+              "pinyin": "ma"
+            },
+            {
+              "zh": "张大夫",
+              "pinyin": "Zhāng dàifu"
+            },
+            {
+              "zh": "是",
+              "pinyin": "shì"
+            }
+          ],
+          "correctOrder": [
+            0,
+            5,
+            4,
+            2,
+            1,
+            3
+          ],
+          "displayAnswerZh": "这是张大夫的快递吗？",
+          "displayAnswerPinyin": "Zhè shì Zhāng dàifu de kuàidì ma?"
+        },
+        {
+          "id": "wb06-u5",
+          "promptEn": "She is not called Wang Fangfang.",
+          "promptIt": "Lei non si chiama Wang Fangfang.",
+          "tokens": [
+            {
+              "zh": "不",
+              "pinyin": "bú"
+            },
+            {
+              "zh": "王方方",
+              "pinyin": "Wáng Fāngfāng"
+            },
+            {
+              "zh": "叫",
+              "pinyin": "jiào"
+            },
+            {
+              "zh": "她",
+              "pinyin": "Tā"
+            }
+          ],
+          "correctOrder": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "displayAnswerZh": "她不叫王方方。",
+          "displayAnswerPinyin": "Tā bú jiào Wáng Fāngfāng."
+        },
+        {
+          "id": "wb06-u6",
+          "promptEn": "Is David also American?",
+          "promptIt": "Anche David è americano?",
+          "tokens": [
+            {
+              "zh": "也",
+              "pinyin": "yě"
+            },
+            {
+              "zh": "大卫",
+              "pinyin": "Dàwèi"
+            },
+            {
+              "zh": "美国人",
+              "pinyin": "Měiguórén"
+            },
+            {
+              "zh": "吗",
+              "pinyin": "ma"
+            },
+            {
+              "zh": "是",
+              "pinyin": "shì"
+            }
+          ],
+          "correctOrder": [
+            1,
+            0,
+            4,
+            2,
+            3
+          ],
+          "displayAnswerZh": "大卫也是美国人吗？",
+          "displayAnswerPinyin": "Dàwèi yě shì Měiguórén ma?"
+        }
+      ]
+    },
+    {
+      "id": "wb06-match",
+      "lesson": 6,
+      "source": "workbook",
+      "kind": "matching",
+      "titleIt": "Workbook L6 · Abbina avverbi e particelle",
+      "titleEn": "Workbook L6 · Match adverbs & particles",
+      "instructionsIt": "Abbina ogni parola grammaticale alla sua funzione.",
+      "instructionsEn": "Match each word with its grammatical meaning.",
+      "items": [
+        {
+          "id": "wb06-m1",
+          "left": "也 (yě)",
+          "right": "anche (also, too)",
+          "promptIt": "anche",
+          "promptEn": "also, too"
+        },
+        {
+          "id": "wb06-m2",
+          "left": "不 (bù)",
+          "right": "no, non (no, not)",
+          "promptIt": "non",
+          "promptEn": "no, not"
+        },
+        {
+          "id": "wb06-m3",
+          "left": "吗 (ma)",
+          "right": "particella interrogativa sì/no (yes/no particle)",
+          "promptIt": "particella ?",
+          "promptEn": "yes/no question particle"
+        },
+        {
+          "id": "wb06-m4",
+          "left": "很 (hěn)",
+          "right": "molto (very, quite)",
+          "promptIt": "molto",
+          "promptEn": "very, quite"
+        },
+        {
+          "id": "wb06-m5",
+          "left": "的 (de)",
+          "right": "particella possessiva/attributiva (attribute particle)",
+          "promptIt": "di / particella",
+          "promptEn": "attribute particle"
+        }
+      ]
+    },
+    {
+      "id": "wb06-titles",
+      "lesson": 6,
+      "source": "workbook",
+      "kind": "pinyin_from_hanzi",
+      "titleIt": "Workbook L6 · Scrivi i titoli di cortesia in Pinyin",
+      "titleEn": "Workbook L6 · Write forms of address in Pinyin",
+      "instructionsIt": "Scrivi in Pinyin rigoroso l’appellativo corrispondente al suggerimento.",
+      "instructionsEn": "Write the exact pinyin for each form of address from the hint.",
+      "items": [
+        {
+          "id": "wb06-ti1",
+          "promptMode": "meaning",
+          "zh": "小姐",
+          "promptIt": "signorina (Lǐ …)",
+          "promptEn": "miss (Lǐ …)",
+          "acceptedPinyin": [
+            "xiǎojie",
+            "xiǎojiě"
+          ],
+          "displayAnswerZh": "小姐",
+          "displayAnswerPinyin": "xiǎojie"
+        },
+        {
+          "id": "wb06-ti2",
+          "promptMode": "meaning",
+          "zh": "女士",
+          "promptIt": "signora (Wáng …)",
+          "promptEn": "Ms. (Wáng …)",
+          "acceptedPinyin": [
+            "nǚshì"
+          ],
+          "displayAnswerZh": "女士",
+          "displayAnswerPinyin": "nǚshì"
+        },
+        {
+          "id": "wb06-ti3",
+          "promptMode": "meaning",
+          "zh": "先生",
+          "promptIt": "signore (Liú …)",
+          "promptEn": "Mr. (Liú …)",
+          "acceptedPinyin": [
+            "xiānsheng",
+            "xiānshēng"
+          ],
+          "displayAnswerZh": "先生",
+          "displayAnswerPinyin": "xiānsheng"
+        },
+        {
+          "id": "wb06-ti4",
+          "promptMode": "meaning",
+          "zh": "经理",
+          "promptIt": "direttore/manager (Zhāng …)",
+          "promptEn": "manager (Zhāng …)",
+          "acceptedPinyin": [
+            "jīnglǐ"
+          ],
+          "displayAnswerZh": "经理",
+          "displayAnswerPinyin": "jīnglǐ"
+        },
+        {
+          "id": "wb06-ti5",
+          "promptMode": "meaning",
+          "zh": "大夫",
+          "promptIt": "dottore/medico (Mǎ …)",
+          "promptEn": "doctor (Mǎ …)",
+          "acceptedPinyin": [
+            "dàifu",
+            "dàifū"
+          ],
+          "displayAnswerZh": "大夫",
+          "displayAnswerPinyin": "dàifu"
+        },
+        {
+          "id": "wb06-ti6",
+          "promptMode": "meaning",
+          "zh": "老师",
+          "promptIt": "insegnante/professore (Dīng …)",
+          "promptEn": "teacher (Dīng …)",
+          "acceptedPinyin": [
+            "lǎoshī"
+          ],
+          "displayAnswerZh": "老师",
+          "displayAnswerPinyin": "lǎoshī"
+        }
+      ]
+    },
+    {
+      "id": "wb06-comm",
+      "lesson": 6,
+      "source": "workbook",
+      "kind": "dialogue_complete",
+      "titleIt": "Workbook L6 · Completa i dialoghi (illustrato)",
+      "titleEn": "Workbook L6 · Complete dialogues (illustrated)",
+      "instructionsIt": "Completa le battute mancanti in Pinyin osservando le immagini.",
+      "instructionsEn": "Complete the missing lines in exact Pinyin based on the pictures.",
+      "items": [
+        {
+          "id": "wb06-c1a",
+          "image": "./photo/workbook/wb06_c1.jpg",
+          "promptIt": "Chiedi cortesemente se Lei è il prof. Wang.",
+          "promptEn": "Politely ask if she is Teacher Wang.",
+          "dialogueTurns": [
+            {
+              "speaker": "大卫",
+              "gender": "male",
+              "zh": "请问，您是王老师吗？",
+              "pinyin": "Qǐngwèn, nín shì Wáng lǎoshī ma?",
+              "it": "Scusi, Lei è la prof. Wang?",
+              "en": "Excuse me, are you Teacher Wang?",
+              "isBlank": true
+            },
+            {
+              "speaker": "吴明玉",
+              "gender": "female",
+              "zh": "我不姓王，我姓吴。",
+              "pinyin": "Wǒ bú xìng Wáng, wǒ xìng Wú.",
+              "it": "Non faccio Wang, faccio Wu.",
+              "en": "My surname isn't Wang, it's Wu."
+            }
+          ],
+          "acceptedPinyin": [
+            "Qǐngwèn, nín shì Wáng lǎoshī ma?",
+            "Nín shì Wáng lǎoshī ma?"
+          ],
+          "displayAnswerZh": "请问，您是王老师吗？",
+          "displayAnswerPinyin": "Qǐngwèn, nín shì Wáng lǎoshī ma?"
+        },
+        {
+          "id": "wb06-c1b",
+          "image": "./photo/workbook/wb06_c1.jpg",
+          "promptIt": "Chiedi scusa per l'errore.",
+          "promptEn": "Apologize for the mistake.",
+          "dialogueTurns": [
+            {
+              "speaker": "吴明玉",
+              "gender": "female",
+              "zh": "我不姓王，我姓吴。",
+              "pinyin": "Wǒ bú xìng Wáng, wǒ xìng Wú.",
+              "it": "Non faccio Wang, faccio Wu.",
+              "en": "My surname isn't Wang, it's Wu."
+            },
+            {
+              "speaker": "大卫",
+              "gender": "male",
+              "zh": "对不起。",
+              "pinyin": "Duìbuqǐ.",
+              "it": "Mi scusi.",
+              "en": "Sorry.",
+              "isBlank": true
+            },
+            {
+              "speaker": "吴明玉",
+              "gender": "female",
+              "zh": "没关系。",
+              "pinyin": "Méi guānxi.",
+              "it": "Non importa.",
+              "en": "It doesn't matter."
+            }
+          ],
+          "acceptedPinyin": [
+            "Duìbuqǐ.",
+            "Duìbùqǐ."
+          ],
+          "displayAnswerZh": "对不起。",
+          "displayAnswerPinyin": "Duìbuqǐ."
+        },
+        {
+          "id": "wb06-c2a",
+          "image": "./photo/workbook/wb06_c2.jpg",
+          "promptIt": "Chiedi cortesemente se Lei è Wang Yuying.",
+          "promptEn": "Politely ask if she is Wang Yuying.",
+          "dialogueTurns": [
+            {
+              "speaker": "大卫",
+              "gender": "male",
+              "zh": "请问，您是王玉英吗？",
+              "pinyin": "Qǐngwèn, nín shì Wáng Yùyīng ma?",
+              "it": "Scusi, Lei è Wang Yuying?",
+              "en": "Excuse me, are you Wang Yuying?",
+              "isBlank": true
+            },
+            {
+              "speaker": "王玉英",
+              "gender": "female",
+              "zh": "我是王玉英。",
+              "pinyin": "Wǒ shì Wáng Yùyīng.",
+              "it": "Sono Wang Yuying.",
+              "en": "I am Wang Yuying."
+            },
+            {
+              "speaker": "大卫",
+              "gender": "male",
+              "zh": "您好，我叫大卫。",
+              "pinyin": "Nín hǎo, wǒ jiào Dàwèi.",
+              "it": "Salve, mi chiamo David.",
+              "en": "Hello, my name is David."
+            }
+          ],
+          "acceptedPinyin": [
+            "Qǐngwèn, nín shì Wáng Yùyīng ma?",
+            "Nín shì Wáng Yùyīng ma?"
+          ],
+          "displayAnswerZh": "请问，您是王玉英吗？",
+          "displayAnswerPinyin": "Qǐngwèn, nín shì Wáng Yùyīng ma?"
+        },
+        {
+          "id": "wb06-c2b",
+          "image": "./photo/workbook/wb06_c2.jpg",
+          "promptIt": "Rispondi che anche tu sei lieto di conoscerla.",
+          "promptEn": "Reply that you are also glad to meet her.",
+          "dialogueTurns": [
+            {
+              "speaker": "大卫",
+              "gender": "male",
+              "zh": "我是法国人。",
+              "pinyin": "Wǒ shì Fǎguórén.",
+              "it": "Sono francese.",
+              "en": "I am French."
+            },
+            {
+              "speaker": "王玉英",
+              "gender": "female",
+              "zh": "认识你很高兴。",
+              "pinyin": "Rènshi nǐ hěn gāoxìng.",
+              "it": "Piacere di conoscerti.",
+              "en": "Nice to meet you."
+            },
+            {
+              "speaker": "大卫",
+              "gender": "male",
+              "zh": "认识你我也很高兴。",
+              "pinyin": "Rènshi nǐ wǒ yě hěn gāoxìng.",
+              "it": "Piacere anche per me.",
+              "en": "Nice to meet you too.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Rènshi nǐ wǒ yě hěn gāoxìng.",
+            "Wǒ yě hěn gāoxìng."
+          ],
+          "displayAnswerZh": "认识你我也很高兴。",
+          "displayAnswerPinyin": "Rènshi nǐ wǒ yě hěn gāoxìng."
+        }
       ]
     }
   ]

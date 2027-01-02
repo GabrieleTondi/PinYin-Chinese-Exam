@@ -16,17 +16,188 @@
     "./photo/slides/slide_21_ye.jpg"
   ],
   "vocab": [
-    { "id": "v03-zhe", "hanzi": "这", "pinyin": "zhè", "pos": "pron.", "meaningEn": "this", "meaningIt": "questo/a", "category": "pronouns", "lesson": 3, "examples": [{ "zh": "这是林木。", "pinyin": "Zhè shì Lín Mù.", "en": "This is Lin Mu.", "it": "Questo è Lin Mu." }] },
-    { "id": "v03-shi", "hanzi": "是", "pinyin": "shì", "pos": "v.", "meaningEn": "to be", "meaningIt": "essere", "category": "verbs", "lesson": 3, "examples": [{ "zh": "他是中国人。", "pinyin": "Tā shì Zhōngguórén.", "en": "He is Chinese.", "it": "Lui è cinese." }] },
-    { "id": "v03-zhongguoren", "hanzi": "中国人", "pinyin": "Zhōngguórén", "pos": "p.n.", "meaningEn": "Chinese (person)", "meaningIt": "cinese (persona)", "category": "nationalities", "lesson": 3, "examples": [{ "zh": "他是中国人。", "pinyin": "Tā shì Zhōngguórén.", "en": "He is Chinese.", "it": "È cinese." }] },
-    { "id": "v03-ren", "hanzi": "人", "pinyin": "rén", "pos": "n.", "meaningEn": "person, people", "meaningIt": "persona, gente", "category": "pronouns", "lesson": 3, "examples": [{ "zh": "他家有五口人。", "pinyin": "Tā jiā yǒu wǔ kǒu rén.", "en": "There are 5 people in his family.", "it": "Nella sua famiglia ci sono 5 persone." }] },
-    { "id": "v03-faguoren", "hanzi": "法国人", "pinyin": "Fǎguórén", "pos": "p.n.", "meaningEn": "French (person)", "meaningIt": "francese (persona)", "category": "nationalities", "lesson": 3, "examples": [{ "zh": "大卫是法国人。", "pinyin": "Dàwèi shì Fǎguórén.", "en": "David is French.", "it": "David è francese." }] },
-    { "id": "v03-nin", "hanzi": "您", "pinyin": "nín", "pos": "pron.", "meaningEn": "you (polite singular)", "meaningIt": "Lei (cortese)", "category": "pronouns", "lesson": 3, "examples": [{ "zh": "您好！认识您很高兴。", "pinyin": "Nín hǎo! Rènshi nín hěn gāoxìng.", "en": "Hello! Glad to meet you.", "it": "Salve! Piacere di conoscerLa." }] },
-    { "id": "v03-renshi", "hanzi": "认识", "pinyin": "rènshi", "pos": "v.", "meaningEn": "to know, to meet", "meaningIt": "conoscere", "category": "verbs", "lesson": 3, "examples": [{ "zh": "认识您很高兴。", "pinyin": "Rènshi nín hěn gāoxìng.", "en": "Nice to meet you.", "it": "Piacere di conoscerLa." }] },
-    { "id": "v03-hen", "hanzi": "很", "pinyin": "hěn", "pos": "adv.", "meaningEn": "very, quite", "meaningIt": "molto", "category": "grammar_numbers", "lesson": 3, "examples": [{ "zh": "她很忙。", "pinyin": "Tā hěn máng.", "en": "She is very busy.", "it": "Lei è molto occupata." }] },
-    { "id": "v03-gaoxing", "hanzi": "高兴", "pinyin": "gāoxìng", "pos": "adj.", "meaningEn": "happy, glad", "meaningIt": "felice, contento", "category": "adjectives", "lesson": 3, "examples": [{ "zh": "我也很高兴。", "pinyin": "Wǒ yě hěn gāoxìng.", "en": "I'm glad too.", "it": "Anch'io sono contento." }] },
-    { "id": "v03-ye", "hanzi": "也", "pinyin": "yě", "pos": "adv.", "meaningEn": "also, too", "meaningIt": "anche", "category": "grammar_numbers", "lesson": 3, "examples": [{ "zh": "我也是中国人。", "pinyin": "Wǒ yě shì Zhōngguórén.", "en": "I am also Chinese.", "it": "Anch'io sono cinese." }] },
-    { "id": "v03-na-that",
+    {
+      "id": "v03-zhe",
+      "hanzi": "这",
+      "pinyin": "zhè",
+      "pos": "pron.",
+      "meaningEn": "this",
+      "meaningIt": "questo/a",
+      "category": "pronouns",
+      "lesson": 3,
+      "examples": [
+        {
+          "zh": "这是林木。",
+          "pinyin": "Zhè shì Lín Mù.",
+          "en": "This is Lin Mu.",
+          "it": "Questo è Lin Mu."
+        }
+      ]
+    },
+    {
+      "id": "v03-shi",
+      "hanzi": "是",
+      "pinyin": "shì",
+      "pos": "v.",
+      "meaningEn": "to be",
+      "meaningIt": "essere",
+      "category": "verbs",
+      "lesson": 3,
+      "examples": [
+        {
+          "zh": "他是中国人。",
+          "pinyin": "Tā shì Zhōngguórén.",
+          "en": "He is Chinese.",
+          "it": "Lui è cinese."
+        }
+      ]
+    },
+    {
+      "id": "v03-zhongguoren",
+      "hanzi": "中国人",
+      "pinyin": "Zhōngguórén",
+      "pos": "p.n.",
+      "meaningEn": "Chinese (person)",
+      "meaningIt": "cinese (persona)",
+      "category": "nationalities",
+      "lesson": 3,
+      "examples": [
+        {
+          "zh": "他是中国人。",
+          "pinyin": "Tā shì Zhōngguórén.",
+          "en": "He is Chinese.",
+          "it": "È cinese."
+        }
+      ]
+    },
+    {
+      "id": "v03-ren",
+      "hanzi": "人",
+      "pinyin": "rén",
+      "pos": "n.",
+      "meaningEn": "person, people",
+      "meaningIt": "persona, gente",
+      "category": "pronouns",
+      "lesson": 3,
+      "examples": [
+        {
+          "zh": "他家有五口人。",
+          "pinyin": "Tā jiā yǒu wǔ kǒu rén.",
+          "en": "There are 5 people in his family.",
+          "it": "Nella sua famiglia ci sono 5 persone."
+        }
+      ]
+    },
+    {
+      "id": "v03-faguoren",
+      "hanzi": "法国人",
+      "pinyin": "Fǎguórén",
+      "pos": "p.n.",
+      "meaningEn": "French (person)",
+      "meaningIt": "francese (persona)",
+      "category": "nationalities",
+      "lesson": 3,
+      "examples": [
+        {
+          "zh": "大卫是法国人。",
+          "pinyin": "Dàwèi shì Fǎguórén.",
+          "en": "David is French.",
+          "it": "David è francese."
+        }
+      ]
+    },
+    {
+      "id": "v03-nin",
+      "hanzi": "您",
+      "pinyin": "nín",
+      "pos": "pron.",
+      "meaningEn": "you (polite singular)",
+      "meaningIt": "Lei (cortese)",
+      "category": "pronouns",
+      "lesson": 3,
+      "examples": [
+        {
+          "zh": "您好！认识您很高兴。",
+          "pinyin": "Nín hǎo! Rènshi nín hěn gāoxìng.",
+          "en": "Hello! Glad to meet you.",
+          "it": "Salve! Piacere di conoscerLa."
+        }
+      ]
+    },
+    {
+      "id": "v03-renshi",
+      "hanzi": "认识",
+      "pinyin": "rènshi",
+      "pos": "v.",
+      "meaningEn": "to know, to meet",
+      "meaningIt": "conoscere",
+      "category": "verbs",
+      "lesson": 3,
+      "examples": [
+        {
+          "zh": "认识您很高兴。",
+          "pinyin": "Rènshi nín hěn gāoxìng.",
+          "en": "Nice to meet you.",
+          "it": "Piacere di conoscerLa."
+        }
+      ]
+    },
+    {
+      "id": "v03-hen",
+      "hanzi": "很",
+      "pinyin": "hěn",
+      "pos": "adv.",
+      "meaningEn": "very, quite",
+      "meaningIt": "molto",
+      "category": "grammar_numbers",
+      "lesson": 3,
+      "examples": [
+        {
+          "zh": "她很忙。",
+          "pinyin": "Tā hěn máng.",
+          "en": "She is very busy.",
+          "it": "Lei è molto occupata."
+        }
+      ]
+    },
+    {
+      "id": "v03-gaoxing",
+      "hanzi": "高兴",
+      "pinyin": "gāoxìng",
+      "pos": "adj.",
+      "meaningEn": "happy, glad",
+      "meaningIt": "felice, contento",
+      "category": "adjectives",
+      "lesson": 3,
+      "examples": [
+        {
+          "zh": "我也很高兴。",
+          "pinyin": "Wǒ yě hěn gāoxìng.",
+          "en": "I'm glad too.",
+          "it": "Anch'io sono contento."
+        }
+      ]
+    },
+    {
+      "id": "v03-ye",
+      "hanzi": "也",
+      "pinyin": "yě",
+      "pos": "adv.",
+      "meaningEn": "also, too",
+      "meaningIt": "anche",
+      "category": "grammar_numbers",
+      "lesson": 3,
+      "examples": [
+        {
+          "zh": "我也是中国人。",
+          "pinyin": "Wǒ yě shì Zhōngguórén.",
+          "en": "I am also Chinese.",
+          "it": "Anch'io sono cinese."
+        }
+      ]
+    },
+    {
+      "id": "v03-na-that",
       "hanzi": "那",
       "pinyin": "nà",
       "pos": "pron.",
@@ -34,11 +205,69 @@
       "meaningIt": "quello/a",
       "category": "pronouns",
       "lesson": 3,
-      "examples": [{ "zh": "那是谁？", "pinyin": "Nà shì shéi?", "en": "Who is that?", "it": "Chi è quello/a?" }]
+      "examples": [
+        {
+          "zh": "那是谁？",
+          "pinyin": "Nà shì shéi?",
+          "en": "Who is that?",
+          "it": "Chi è quello/a?"
+        }
+      ]
     },
-    { "id": "v03-shei", "hanzi": "谁", "pinyin": "shéi", "pos": "pron.", "meaningEn": "who, whom", "meaningIt": "chi", "category": "pronouns", "lesson": 3, "examples": [{ "zh": "他是谁？", "pinyin": "Tā shì shéi?", "en": "Who is he?", "it": "Chi è lui?" }] },
-    { "id": "v03-naguoren", "hanzi": "哪国人", "pinyin": "nǎ guó rén", "pos": "expr.", "meaningEn": "what nationality", "meaningIt": "di quale nazionalità", "category": "nationalities", "lesson": 3, "examples": [{ "zh": "你是哪国人？", "pinyin": "Nǐ shì nǎ guó rén?", "en": "What is your nationality?", "it": "Di che nazionalità sei?" }] },
-    { "id": "v03-na-which", "hanzi": "哪", "pinyin": "nǎ", "pos": "pron.", "meaningEn": "which", "meaningIt": "quale", "category": "pronouns", "lesson": 3, "examples": [{ "zh": "他是哪国人？", "pinyin": "Tā shì nǎ guó rén?", "en": "Which country is he from?", "it": "Di che paese è lui?" }] }
+    {
+      "id": "v03-shei",
+      "hanzi": "谁",
+      "pinyin": "shéi",
+      "pos": "pron.",
+      "meaningEn": "who, whom",
+      "meaningIt": "chi",
+      "category": "pronouns",
+      "lesson": 3,
+      "examples": [
+        {
+          "zh": "他是谁？",
+          "pinyin": "Tā shì shéi?",
+          "en": "Who is he?",
+          "it": "Chi è lui?"
+        }
+      ]
+    },
+    {
+      "id": "v03-naguoren",
+      "hanzi": "哪国人",
+      "pinyin": "nǎ guó rén",
+      "pos": "expr.",
+      "meaningEn": "what nationality",
+      "meaningIt": "di quale nazionalità",
+      "category": "nationalities",
+      "lesson": 3,
+      "examples": [
+        {
+          "zh": "你是哪国人？",
+          "pinyin": "Nǐ shì nǎ guó rén?",
+          "en": "What is your nationality?",
+          "it": "Di che nazionalità sei?"
+        }
+      ]
+    },
+    {
+      "id": "v03-na-which",
+      "hanzi": "哪",
+      "pinyin": "nǎ",
+      "pos": "pron.",
+      "meaningEn": "which",
+      "meaningIt": "quale",
+      "category": "pronouns",
+      "lesson": 3,
+      "examples": [
+        {
+          "zh": "他是哪国人？",
+          "pinyin": "Tā shì nǎ guó rén?",
+          "en": "Which country is he from?",
+          "it": "Di che paese è lui?"
+        }
+      ]
+    }
   ],
   "dialogues": [
     {
@@ -46,13 +275,62 @@
       "titleEn": "What are their nationalities?",
       "titleIt": "Di che nazionalità sono?",
       "lines": [
-        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "这是林木，他是中国人。这是大卫，他是法国人。", "pinyin": "Zhè shì Lín Mù, tā shì Zhōngguórén. Zhè shì Dàwèi, tā shì Fǎguórén.", "en": "This is Lin Mu. He is Chinese. This is David. He is French.", "it": "Questo è Lin Mu, è cinese. Questo è David, è francese." },
-        { "speaker": "Dàwèi", "speakerGender": "male", "zh": "您好！认识您很高兴。", "pinyin": "Nín hǎo! Rènshi nín hěn gāoxìng.", "en": "Hello! Glad to meet you.", "it": "Salve! Piacere di conoscerLa." },
-        { "speaker": "Lín Mù", "speakerGender": "male", "zh": "您好！认识您我也很高兴。", "pinyin": "Nín hǎo! Rènshi nín wǒ yě hěn gāoxìng.", "en": "I'm glad to meet you, too.", "it": "Salve! Piacere mio di conoscerLa." },
-        { "speaker": "Dàwèi", "speakerGender": "male", "zh": "那是谁？", "pinyin": "Nà shì shéi?", "en": "Who's that?", "it": "Chi è quello?" },
-        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "他是刘大双。", "pinyin": "Tā shì Liú Dàshuāng.", "en": "That is Liu Dashuang.", "it": "È Liu Dashuang." },
-        { "speaker": "Dàwèi", "speakerGender": "male", "zh": "他是哪国人？", "pinyin": "Tā shì nǎ guó rén?", "en": "What's his nationality?", "it": "Di che nazionalità è?" },
-        { "speaker": "Wáng Fāngfāng", "speakerGender": "female", "zh": "他是中国人。", "pinyin": "Tā shì Zhōngguórén.", "en": "He is Chinese.", "it": "È cinese." }
+        {
+          "speaker": "Wáng Fāngfāng",
+          "speakerGender": "female",
+          "zh": "这是林木，他是中国人。这是大卫，他是法国人。",
+          "pinyin": "Zhè shì Lín Mù, tā shì Zhōngguórén. Zhè shì Dàwèi, tā shì Fǎguórén.",
+          "en": "This is Lin Mu. He is Chinese. This is David. He is French.",
+          "it": "Questo è Lin Mu, è cinese. Questo è David, è francese."
+        },
+        {
+          "speaker": "Dàwèi",
+          "speakerGender": "male",
+          "zh": "您好！认识您很高兴。",
+          "pinyin": "Nín hǎo! Rènshi nín hěn gāoxìng.",
+          "en": "Hello! Glad to meet you.",
+          "it": "Salve! Piacere di conoscerLa."
+        },
+        {
+          "speaker": "Lín Mù",
+          "speakerGender": "male",
+          "zh": "您好！认识您我也很高兴。",
+          "pinyin": "Nín hǎo! Rènshi nín wǒ yě hěn gāoxìng.",
+          "en": "I'm glad to meet you, too.",
+          "it": "Salve! Piacere mio di conoscerLa."
+        },
+        {
+          "speaker": "Dàwèi",
+          "speakerGender": "male",
+          "zh": "那是谁？",
+          "pinyin": "Nà shì shéi?",
+          "en": "Who's that?",
+          "it": "Chi è quello?"
+        },
+        {
+          "speaker": "Wáng Fāngfāng",
+          "speakerGender": "female",
+          "zh": "他是刘大双。",
+          "pinyin": "Tā shì Liú Dàshuāng.",
+          "en": "That is Liu Dashuang.",
+          "it": "È Liu Dashuang."
+        },
+        {
+          "speaker": "Dàwèi",
+          "speakerGender": "male",
+          "zh": "他是哪国人？",
+          "pinyin": "Tā shì nǎ guó rén?",
+          "en": "What's his nationality?",
+          "it": "Di che nazionalità è?"
+        },
+        {
+          "speaker": "Wáng Fāngfāng",
+          "speakerGender": "female",
+          "zh": "他是中国人。",
+          "pinyin": "Tā shì Zhōngguórén.",
+          "en": "He is Chinese.",
+          "it": "È cinese."
+        }
       ]
     }
   ],
@@ -66,10 +344,24 @@
       "explanationEn": "Use 是 to link a subject with a noun (nationality, identity, profession). 您 (nín) is the respectful form of 你 for elders, teachers, or seniors.",
       "explanationIt": "是 collega il soggetto a un sostantivo (identità, nazionalità, professione). 您 (nín) è la forma di cortesia di 你 per anziani, insegnanti o superiori.",
       "examples": [
-        { "zh": "我是老师。", "pinyin": "Wǒ shì lǎoshī.", "en": "I am a teacher.", "it": "Sono un insegnante.", "highlight": "是" },
-        { "zh": "我们是学生。", "pinyin": "Wǒmen shì xuésheng.", "en": "We are students.", "it": "Siamo studenti.", "highlight": "是" }
+        {
+          "zh": "我是老师。",
+          "pinyin": "Wǒ shì lǎoshī.",
+          "en": "I am a teacher.",
+          "it": "Sono un insegnante.",
+          "highlight": "是"
+        },
+        {
+          "zh": "我们是学生。",
+          "pinyin": "Wǒmen shì xuésheng.",
+          "en": "We are students.",
+          "it": "Siamo studenti.",
+          "highlight": "是"
+        }
       ],
-      "slideRefs": ["./photo/slides/slide_09_shi.jpg"]
+      "slideRefs": [
+        "./photo/slides/slide_09_shi.jpg"
+      ]
     },
     {
       "id": "g03-ye",
@@ -80,10 +372,24 @@
       "explanationEn": "也 is placed strictly AFTER the subject and BEFORE the verb or adjective (never at the end of the sentence like English 'too').",
       "explanationIt": "也 si mette sempre DOPO il soggetto e PRIMA del verbo o dell'aggettivo (mai a fine frase).",
       "examples": [
-        { "zh": "认识您我也很高兴。", "pinyin": "Rènshi nín wǒ yě hěn gāoxìng.", "en": "I am glad to meet you too.", "it": "Anch'io sono felice di conoscerLa.", "highlight": "也" },
-        { "zh": "我也是中国人。", "pinyin": "Wǒ yě shì Zhōngguórén.", "en": "I am Chinese too.", "it": "Anch'io sono cinese.", "highlight": "也" }
+        {
+          "zh": "认识您我也很高兴。",
+          "pinyin": "Rènshi nín wǒ yě hěn gāoxìng.",
+          "en": "I am glad to meet you too.",
+          "it": "Anch'io sono felice di conoscerLa.",
+          "highlight": "也"
+        },
+        {
+          "zh": "我也是中国人。",
+          "pinyin": "Wǒ yě shì Zhōngguórén.",
+          "en": "I am Chinese too.",
+          "it": "Anch'io sono cinese.",
+          "highlight": "也"
+        }
       ],
-      "slideRefs": ["./photo/slides/slide_21_ye.jpg"]
+      "slideRefs": [
+        "./photo/slides/slide_21_ye.jpg"
+      ]
     },
     {
       "id": "g03-special-q",
@@ -94,11 +400,534 @@
       "explanationEn": "Special questions keep the same word order as statements: replace the unknown part with 谁 or 哪国人. Never invert subject and verb.",
       "explanationIt": "Le domande speciali mantengono lo stesso ordine delle frasi affermative: basta sostituire la parte ignota con 谁 o 哪国人.",
       "examples": [
-        { "zh": "他是谁？", "pinyin": "Tā shì shéi?", "en": "Who is he?", "it": "Chi è lui?", "highlight": "谁" },
-        { "zh": "你是哪国人？", "pinyin": "Nǐ shì nǎ guó rén?", "en": "What's your nationality?", "it": "Di che nazionalità sei?", "highlight": "哪国人" }
+        {
+          "zh": "他是谁？",
+          "pinyin": "Tā shì shéi?",
+          "en": "Who is he?",
+          "it": "Chi è lui?",
+          "highlight": "谁"
+        },
+        {
+          "zh": "你是哪国人？",
+          "pinyin": "Nǐ shì nǎ guó rén?",
+          "en": "What's your nationality?",
+          "it": "Di che nazionalità sei?",
+          "highlight": "哪国人"
+        }
       ],
-      "slideRefs": ["./photo/slides/slide_10_shei.jpg", "./photo/slides/slide_13_na.jpg"]
+      "slideRefs": [
+        "./photo/slides/slide_10_shei.jpg",
+        "./photo/slides/slide_13_na.jpg"
+      ]
     }
   ],
-  "exercises": []
+  "exercises": [
+    {
+      "id": "wb03-match",
+      "lesson": 3,
+      "source": "workbook",
+      "kind": "matching",
+      "titleIt": "Workbook L3 · Abbina parole e significati",
+      "titleEn": "Workbook L3 · Match words with meanings",
+      "instructionsIt": "Abbina ogni parola cinese al suo significato corretto.",
+      "instructionsEn": "Match each Chinese word with its correct meaning.",
+      "items": [
+        {
+          "id": "wb03-m1",
+          "left": "是 (shì)",
+          "right": "essere (to be)",
+          "promptIt": "essere",
+          "promptEn": "to be"
+        },
+        {
+          "id": "wb03-m2",
+          "left": "中国人 (Zhōngguórén)",
+          "right": "cinese (Chinese)",
+          "promptIt": "cinese",
+          "promptEn": "Chinese (people)"
+        },
+        {
+          "id": "wb03-m3",
+          "left": "认识 (rènshi)",
+          "right": "conoscere (to know)",
+          "promptIt": "conoscere",
+          "promptEn": "to know"
+        },
+        {
+          "id": "wb03-m4",
+          "left": "法国人 (Fǎguórén)",
+          "right": "francese (French)",
+          "promptIt": "francese",
+          "promptEn": "French (people)"
+        },
+        {
+          "id": "wb03-m5",
+          "left": "高兴 (gāoxìng)",
+          "right": "contento, felice (happy)",
+          "promptIt": "contento",
+          "promptEn": "happy, glad"
+        },
+        {
+          "id": "wb03-m6",
+          "left": "很 (hěn)",
+          "right": "molto (very, quite)",
+          "promptIt": "molto",
+          "promptEn": "very, quite"
+        }
+      ]
+    },
+    {
+      "id": "wb03-fill",
+      "lesson": 3,
+      "source": "workbook",
+      "kind": "fill_blank",
+      "titleIt": "Workbook L3 · Completa gli spazi",
+      "titleEn": "Workbook L3 · Fill in the blanks",
+      "instructionsIt": "Scegli la parola corretta dalla banca per completare ogni frase.",
+      "instructionsEn": "Choose the right word from the bank to fill in each blank.",
+      "wordBank": [
+        {
+          "key": "a",
+          "zh": "叫",
+          "pinyin": "jiào"
+        },
+        {
+          "key": "b",
+          "zh": "是",
+          "pinyin": "shì"
+        },
+        {
+          "key": "c",
+          "zh": "不",
+          "pinyin": "bù"
+        },
+        {
+          "key": "d",
+          "zh": "认识",
+          "pinyin": "rènshi"
+        },
+        {
+          "key": "e",
+          "zh": "也",
+          "pinyin": "yě"
+        }
+      ],
+      "items": [
+        {
+          "id": "wb03-f1",
+          "zh": "那 ____ 谁？",
+          "pinyin": "Nà ____ shéi?",
+          "promptIt": "Chi è quello?",
+          "promptEn": "Who is that?",
+          "blankAnswer": "b"
+        },
+        {
+          "id": "wb03-f2",
+          "zh": "你 ____ 什么名字？",
+          "pinyin": "Nǐ ____ shénme míngzi?",
+          "promptIt": "Come ti chiami?",
+          "promptEn": "What is your name?",
+          "blankAnswer": "a"
+        },
+        {
+          "id": "wb03-f3",
+          "zh": "林木 ____ 哪国人？",
+          "pinyin": "Lín Mù ____ nǎ guó rén?",
+          "promptIt": "Di che nazionalità è Lin Mu?",
+          "promptEn": "What nationality is Lin Mu?",
+          "blankAnswer": "b"
+        },
+        {
+          "id": "wb03-f4",
+          "zh": "刘大双 ____ 是美国人。",
+          "pinyin": "Liú Dàshuāng ____ shì Měiguórén.",
+          "promptIt": "Liu Dashuang non è americano.",
+          "promptEn": "Liu Dashuang is not American.",
+          "blankAnswer": "c"
+        },
+        {
+          "id": "wb03-f5",
+          "zh": "____ 您很高兴。",
+          "pinyin": "____ nín hěn gāoxìng.",
+          "promptIt": "Piacere di conoscerLa.",
+          "promptEn": "Nice to meet you.",
+          "blankAnswer": "d"
+        },
+        {
+          "id": "wb03-f6",
+          "zh": "王方方是中国人，刘小双 ____ 是中国人。",
+          "pinyin": "Wáng Fāngfāng shì Zhōngguórén, Liú Xiǎoshuāng ____ shì Zhōngguórén.",
+          "promptIt": "Wang Fangfang è cinese, anche Liu Xiaoshuang è cinese.",
+          "promptEn": "Wang Fangfang is Chinese, Liu Xiaoshuang is also Chinese.",
+          "blankAnswer": "e"
+        }
+      ]
+    },
+    {
+      "id": "wb03-neg",
+      "lesson": 3,
+      "source": "workbook",
+      "kind": "transform",
+      "titleIt": "Workbook L3 · Trasforma in frase negativa (不)",
+      "titleEn": "Workbook L3 · Turn into negative sentences",
+      "instructionsIt": "Riscrivi in Pinyin rigoroso ciascuna frase alla forma negativa (attenzione al sandhi bú davanti al 4° tono!).",
+      "instructionsEn": "Rewrite each sentence in exact negative Pinyin (watch sandhi: bú before 4th tone!).",
+      "grammarRefId": "g05-bu",
+      "items": [
+        {
+          "id": "wb03-n1",
+          "zh": "她是美国人。",
+          "pinyin": "Tā shì Měiguórén.",
+          "promptIt": "Trasforma in negativa.",
+          "promptEn": "Make negative.",
+          "acceptedPinyin": [
+            "Tā bú shì Měiguórén."
+          ],
+          "displayAnswerZh": "她不是美国人。",
+          "displayAnswerPinyin": "Tā bú shì Měiguórén.",
+          "sandhiNoteIt": "不 diventa bú davanti al 4° tono shì.",
+          "sandhiNoteEn": "不 becomes bú before 4th tone shì."
+        },
+        {
+          "id": "wb03-n2",
+          "zh": "他是林木。",
+          "pinyin": "Tā shì Lín Mù.",
+          "promptIt": "Trasforma in negativa.",
+          "promptEn": "Make negative.",
+          "acceptedPinyin": [
+            "Tā bú shì Lín Mù."
+          ],
+          "displayAnswerZh": "他不是林木。",
+          "displayAnswerPinyin": "Tā bú shì Lín Mù."
+        },
+        {
+          "id": "wb03-n3",
+          "zh": "那是王方方。",
+          "pinyin": "Nà shì Wáng Fāngfāng.",
+          "promptIt": "Trasforma in negativa.",
+          "promptEn": "Make negative.",
+          "acceptedPinyin": [
+            "Nà bú shì Wáng Fāngfāng."
+          ],
+          "displayAnswerZh": "那不是王方方。",
+          "displayAnswerPinyin": "Nà bú shì Wáng Fāngfāng."
+        },
+        {
+          "id": "wb03-n4",
+          "zh": "他叫刘小双。",
+          "pinyin": "Tā jiào Liú Xiǎoshuāng.",
+          "promptIt": "Trasforma in negativa.",
+          "promptEn": "Make negative.",
+          "acceptedPinyin": [
+            "Tā bú jiào Liú Xiǎoshuāng."
+          ],
+          "displayAnswerZh": "他不叫刘小双。",
+          "displayAnswerPinyin": "Tā bú jiào Liú Xiǎoshuāng."
+        },
+        {
+          "id": "wb03-n5",
+          "zh": "大卫是法国人。",
+          "pinyin": "Dàwèi shì Fǎguórén.",
+          "promptIt": "Trasforma in negativa.",
+          "promptEn": "Make negative.",
+          "acceptedPinyin": [
+            "Dàwèi bú shì Fǎguórén."
+          ],
+          "displayAnswerZh": "大卫不是法国人。",
+          "displayAnswerPinyin": "Dàwèi bú shì Fǎguórén."
+        },
+        {
+          "id": "wb03-n6",
+          "zh": "这是丁山，他是中国人。",
+          "pinyin": "Zhè shì Dīng Shān, tā shì Zhōngguórén.",
+          "promptIt": "Trasforma entrambe le frasi in negativa.",
+          "promptEn": "Make both clauses negative.",
+          "acceptedPinyin": [
+            "Zhè bú shì Dīng Shān, tā yě bú shì Zhōngguórén.",
+            "Zhè bú shì Dīng Shān, tā bú shì Zhōngguórén."
+          ],
+          "displayAnswerZh": "这不是丁山，他也不是中国人。",
+          "displayAnswerPinyin": "Zhè bú shì Dīng Shān, tā yě bú shì Zhōngguórén."
+        }
+      ]
+    },
+    {
+      "id": "wb03-q",
+      "lesson": 3,
+      "source": "workbook",
+      "kind": "transform",
+      "titleIt": "Workbook L3 · Trasforma in domanda sì/no (？ / 吗)",
+      "titleEn": "Workbook L3 · Turn into yes/no questions",
+      "instructionsIt": "Trasforma ciascuna frase in domanda in Pinyin (con intonazione o con 吗).",
+      "instructionsEn": "Turn each sentence into a question in exact Pinyin (intonation or 吗).",
+      "items": [
+        {
+          "id": "wb03-q1",
+          "zh": "她是美国人。",
+          "pinyin": "Tā shì Měiguórén.",
+          "promptIt": "Trasforma in domanda.",
+          "promptEn": "Make a question.",
+          "acceptedPinyin": [
+            "Tā shì Měiguórén?",
+            "Tā shì Měiguórén ma?"
+          ],
+          "displayAnswerZh": "她是美国人吗？",
+          "displayAnswerPinyin": "Tā shì Měiguórén ma?"
+        },
+        {
+          "id": "wb03-q2",
+          "zh": "他是林木。",
+          "pinyin": "Tā shì Lín Mù.",
+          "promptIt": "Trasforma in domanda.",
+          "promptEn": "Make a question.",
+          "acceptedPinyin": [
+            "Tā shì Lín Mù?",
+            "Tā shì Lín Mù ma?"
+          ],
+          "displayAnswerZh": "他是林木吗？",
+          "displayAnswerPinyin": "Tā shì Lín Mù ma?"
+        },
+        {
+          "id": "wb03-q3",
+          "zh": "那是王方方。",
+          "pinyin": "Nà shì Wáng Fāngfāng.",
+          "promptIt": "Trasforma in domanda.",
+          "promptEn": "Make a question.",
+          "acceptedPinyin": [
+            "Nà shì Wáng Fāngfāng?",
+            "Nà shì Wáng Fāngfāng ma?"
+          ],
+          "displayAnswerZh": "那是王方方吗？",
+          "displayAnswerPinyin": "Nà shì Wáng Fāngfāng ma?"
+        },
+        {
+          "id": "wb03-q4",
+          "zh": "他叫刘小双。",
+          "pinyin": "Tā jiào Liú Xiǎoshuāng.",
+          "promptIt": "Trasforma in domanda.",
+          "promptEn": "Make a question.",
+          "acceptedPinyin": [
+            "Tā jiào Liú Xiǎoshuāng?",
+            "Tā jiào Liú Xiǎoshuāng ma?"
+          ],
+          "displayAnswerZh": "他叫刘小双吗？",
+          "displayAnswerPinyin": "Tā jiào Liú Xiǎoshuāng ma?"
+        },
+        {
+          "id": "wb03-q5",
+          "zh": "大卫是法国人。",
+          "pinyin": "Dàwèi shì Fǎguórén.",
+          "promptIt": "Trasforma in domanda.",
+          "promptEn": "Make a question.",
+          "acceptedPinyin": [
+            "Dàwèi shì Fǎguórén?",
+            "Dàwèi shì Fǎguórén ma?"
+          ],
+          "displayAnswerZh": "大卫是法国人吗？",
+          "displayAnswerPinyin": "Dàwèi shì Fǎguórén ma?"
+        },
+        {
+          "id": "wb03-q6",
+          "zh": "这是丁山，他是中国人。",
+          "pinyin": "Zhè shì Dīng Shān, tā shì Zhōngguórén.",
+          "promptIt": "Trasforma entrambe in domanda.",
+          "promptEn": "Turn both into questions.",
+          "acceptedPinyin": [
+            "Zhè shì Dīng Shān? Tā shì Zhōngguórén?",
+            "Zhè shì Dīng Shān ma? Tā shì Zhōngguórén ma?"
+          ],
+          "displayAnswerZh": "这是丁山吗？他是中国人吗？",
+          "displayAnswerPinyin": "Zhè shì Dīng Shān ma? Tā shì Zhōngguórén ma?"
+        }
+      ]
+    },
+    {
+      "id": "wb03-unsc",
+      "lesson": 3,
+      "source": "workbook",
+      "kind": "unscramble",
+      "titleIt": "Workbook L3 · Riordina le frasi",
+      "titleEn": "Workbook L3 · Unscramble sentences",
+      "instructionsIt": "Componi ciascuna frase cliccando le parole nell’ordine giusto.",
+      "instructionsEn": "Build each sentence by clicking the words in order.",
+      "items": [
+        {
+          "id": "wb03-u1",
+          "promptIt": "Chi è quello?",
+          "promptEn": "Who is that?",
+          "tokens": [
+            {
+              "zh": "谁",
+              "pinyin": "shéi"
+            },
+            {
+              "zh": "那",
+              "pinyin": "nà"
+            },
+            {
+              "zh": "是",
+              "pinyin": "shì"
+            }
+          ],
+          "correctOrder": [
+            1,
+            2,
+            0
+          ],
+          "displayAnswerZh": "那是谁？",
+          "displayAnswerPinyin": "Nà shì shéi?"
+        },
+        {
+          "id": "wb03-u2",
+          "promptIt": "Wang Fangfang non è francese.",
+          "promptEn": "Wang Fangfang is not French.",
+          "tokens": [
+            {
+              "zh": "王方方",
+              "pinyin": "Wáng Fāngfāng"
+            },
+            {
+              "zh": "法国人",
+              "pinyin": "Fǎguórén"
+            },
+            {
+              "zh": "是",
+              "pinyin": "shì"
+            },
+            {
+              "zh": "不",
+              "pinyin": "bú"
+            }
+          ],
+          "correctOrder": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "displayAnswerZh": "王方方不是法国人。",
+          "displayAnswerPinyin": "Wáng Fāngfāng bú shì Fǎguórén."
+        },
+        {
+          "id": "wb03-u3",
+          "promptIt": "Molto lieto di conoscerLa.",
+          "promptEn": "Nice to meet you.",
+          "tokens": [
+            {
+              "zh": "您",
+              "pinyin": "nín"
+            },
+            {
+              "zh": "认识",
+              "pinyin": "rènshi"
+            },
+            {
+              "zh": "很",
+              "pinyin": "hěn"
+            },
+            {
+              "zh": "高兴",
+              "pinyin": "gāoxìng"
+            }
+          ],
+          "correctOrder": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "displayAnswerZh": "认识您很高兴。",
+          "displayAnswerPinyin": "Rènshi nín hěn gāoxìng."
+        },
+        {
+          "id": "wb03-u4",
+          "promptIt": "Anche io sono molto lieto.",
+          "promptEn": "I am also very glad.",
+          "tokens": [
+            {
+              "zh": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "zh": "高兴",
+              "pinyin": "gāoxìng"
+            },
+            {
+              "zh": "很",
+              "pinyin": "hěn"
+            },
+            {
+              "zh": "也",
+              "pinyin": "yě"
+            }
+          ],
+          "correctOrder": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "displayAnswerZh": "我也很高兴。",
+          "displayAnswerPinyin": "Wǒ yě hěn gāoxìng."
+        },
+        {
+          "id": "wb03-u5",
+          "promptIt": "Di che nazionalità è lui?",
+          "promptEn": "What nationality is he?",
+          "tokens": [
+            {
+              "zh": "他",
+              "pinyin": "tā"
+            },
+            {
+              "zh": "哪国人",
+              "pinyin": "nǎ guó rén"
+            },
+            {
+              "zh": "是",
+              "pinyin": "shì"
+            }
+          ],
+          "correctOrder": [
+            0,
+            2,
+            1
+          ],
+          "displayAnswerZh": "他是哪国人？",
+          "displayAnswerPinyin": "Tā shì nǎ guó rén?"
+        },
+        {
+          "id": "wb03-u6",
+          "promptIt": "Anche lui è cinese.",
+          "promptEn": "He is also Chinese.",
+          "tokens": [
+            {
+              "zh": "他",
+              "pinyin": "tā"
+            },
+            {
+              "zh": "中国人",
+              "pinyin": "Zhōngguórén"
+            },
+            {
+              "zh": "是",
+              "pinyin": "shì"
+            },
+            {
+              "zh": "也",
+              "pinyin": "yě"
+            }
+          ],
+          "correctOrder": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "displayAnswerZh": "他也是中国人。",
+          "displayAnswerPinyin": "Tā yě shì Zhōngguórén."
+        }
+      ]
+    }
+  ]
 }

@@ -10,14 +10,156 @@
   "summaryEn": "Numbers 0–99, 两 (before measure words), 口 for family members, and questions with 几 / 有没有.",
   "slideRefs": [],
   "vocab": [
-    { "id": "v12-ji", "hanzi": "几", "pinyin": "jǐ", "pos": "num.", "meaningEn": "how many (usually <10)", "meaningIt": "quanti/e", "category": "grammar_numbers", "lesson": 12, "examples": [{ "zh": "他家有几口人？", "pinyin": "Tā jiā yǒu jǐ kǒu rén?", "en": "How many people in his family?", "it": "Quante persone nella sua famiglia?" }] },
-    { "id": "v12-didi", "hanzi": "弟弟", "pinyin": "dìdi", "pos": "n.", "meaningEn": "younger brother", "meaningIt": "fratello minore", "category": "family", "lesson": 12, "image": "./photo/textbook/younger_brother.jpg", "examples": [{ "zh": "他有一个弟弟。", "pinyin": "Tā yǒu yí ge dìdi.", "en": "He has a younger brother.", "it": "Ha un fratello minore." }] },
-    { "id": "v12-liang", "hanzi": "两", "pinyin": "liǎng", "pos": "num.", "meaningEn": "two (used before measure words)", "meaningIt": "due (davanti a classificatori)", "category": "grammar_numbers", "lesson": 12, "mnemonicHintIt": "Si usa 两 (mai 二!) davanti a 个, 口 ecc.: 两个, 两口.", "mnemonicHintEn": "Use 两 (never 二!) before measure words: 两个, 两口.", "examples": [{ "zh": "他有两个妹妹。", "pinyin": "Tā yǒu liǎng ge mèimei.", "en": "He has two younger sisters.", "it": "Ha due sorelle minori." }] },
-    { "id": "v12-meimei", "hanzi": "妹妹", "pinyin": "mèimei", "pos": "n.", "meaningEn": "younger sister", "meaningIt": "sorella minore", "category": "family", "lesson": 12, "image": "./photo/textbook/two_sisters.jpg", "examples": [{ "zh": "他有两个妹妹。", "pinyin": "Tā yǒu liǎng ge mèimei.", "en": "He has two younger sisters.", "it": "Ha due sorelle minori." }] },
-    { "id": "v12-jia", "hanzi": "家", "pinyin": "jiā", "pos": "n.", "meaningEn": "family, home", "meaningIt": "famiglia, casa", "category": "family", "lesson": 12, "image": "./photo/textbook/family_5.jpg", "examples": [{ "zh": "他家有五口人。", "pinyin": "Tā jiā yǒu wǔ kǒu rén.", "en": "There are 5 people in his family.", "it": "Nella sua famiglia ci sono 5 persone." }] },
-    { "id": "v12-wu", "hanzi": "五", "pinyin": "wǔ", "pos": "num.", "meaningEn": "five", "meaningIt": "cinque", "category": "grammar_numbers", "lesson": 12, "examples": [{ "zh": "他家有五口人。", "pinyin": "Tā jiā yǒu wǔ kǒu rén.", "en": "His family has five people.", "it": "La sua famiglia ha 5 persone." }] },
-    { "id": "v12-kou", "hanzi": "口", "pinyin": "kǒu", "pos": "m.", "meaningEn": "measure word for family members", "meaningIt": "classificatore per membri della famiglia", "category": "grammar_numbers", "lesson": 12, "examples": [{ "zh": "你家有几口人？", "pinyin": "Nǐ jiā yǒu jǐ kǒu rén?", "en": "How many people in your family?", "it": "Quante persone in famiglia?" }] },
-    { "id": "v12-san", "hanzi": "三", "pinyin": "sān", "pos": "num.", "meaningEn": "three", "meaningIt": "tre", "category": "grammar_numbers", "lesson": 12, "image": "./photo/textbook/family_3.jpg", "examples": [{ "zh": "她家有三口人。", "pinyin": "Tā jiā yǒu sān kǒu rén.", "en": "Her family has three people.", "it": "Nella sua famiglia ci sono 3 persone." }] }
+    {
+      "id": "v12-ji",
+      "hanzi": "几",
+      "pinyin": "jǐ",
+      "pos": "num.",
+      "meaningEn": "how many (usually <10)",
+      "meaningIt": "quanti/e",
+      "category": "grammar_numbers",
+      "lesson": 12,
+      "examples": [
+        {
+          "zh": "他家有几口人？",
+          "pinyin": "Tā jiā yǒu jǐ kǒu rén?",
+          "en": "How many people in his family?",
+          "it": "Quante persone nella sua famiglia?"
+        }
+      ]
+    },
+    {
+      "id": "v12-didi",
+      "hanzi": "弟弟",
+      "pinyin": "dìdi",
+      "pos": "n.",
+      "meaningEn": "younger brother",
+      "meaningIt": "fratello minore",
+      "category": "family",
+      "lesson": 12,
+      "image": "./photo/textbook/younger_brother.jpg",
+      "examples": [
+        {
+          "zh": "他有一个弟弟。",
+          "pinyin": "Tā yǒu yí ge dìdi.",
+          "en": "He has a younger brother.",
+          "it": "Ha un fratello minore."
+        }
+      ]
+    },
+    {
+      "id": "v12-liang",
+      "hanzi": "两",
+      "pinyin": "liǎng",
+      "pos": "num.",
+      "meaningEn": "two (used before measure words)",
+      "meaningIt": "due (davanti a classificatori)",
+      "category": "grammar_numbers",
+      "lesson": 12,
+      "mnemonicHintIt": "Si usa 两 (mai 二!) davanti a 个, 口 ecc.: 两个, 两口.",
+      "mnemonicHintEn": "Use 两 (never 二!) before measure words: 两个, 两口.",
+      "examples": [
+        {
+          "zh": "他有两个妹妹。",
+          "pinyin": "Tā yǒu liǎng ge mèimei.",
+          "en": "He has two younger sisters.",
+          "it": "Ha due sorelle minori."
+        }
+      ]
+    },
+    {
+      "id": "v12-meimei",
+      "hanzi": "妹妹",
+      "pinyin": "mèimei",
+      "pos": "n.",
+      "meaningEn": "younger sister",
+      "meaningIt": "sorella minore",
+      "category": "family",
+      "lesson": 12,
+      "image": "./photo/textbook/two_sisters.jpg",
+      "examples": [
+        {
+          "zh": "他有两个妹妹。",
+          "pinyin": "Tā yǒu liǎng ge mèimei.",
+          "en": "He has two younger sisters.",
+          "it": "Ha due sorelle minori."
+        }
+      ]
+    },
+    {
+      "id": "v12-jia",
+      "hanzi": "家",
+      "pinyin": "jiā",
+      "pos": "n.",
+      "meaningEn": "family, home",
+      "meaningIt": "famiglia, casa",
+      "category": "family",
+      "lesson": 12,
+      "image": "./photo/textbook/family_5.jpg",
+      "examples": [
+        {
+          "zh": "他家有五口人。",
+          "pinyin": "Tā jiā yǒu wǔ kǒu rén.",
+          "en": "There are 5 people in his family.",
+          "it": "Nella sua famiglia ci sono 5 persone."
+        }
+      ]
+    },
+    {
+      "id": "v12-wu",
+      "hanzi": "五",
+      "pinyin": "wǔ",
+      "pos": "num.",
+      "meaningEn": "five",
+      "meaningIt": "cinque",
+      "category": "grammar_numbers",
+      "lesson": 12,
+      "examples": [
+        {
+          "zh": "他家有五口人。",
+          "pinyin": "Tā jiā yǒu wǔ kǒu rén.",
+          "en": "His family has five people.",
+          "it": "La sua famiglia ha 5 persone."
+        }
+      ]
+    },
+    {
+      "id": "v12-kou",
+      "hanzi": "口",
+      "pinyin": "kǒu",
+      "pos": "m.",
+      "meaningEn": "measure word for family members",
+      "meaningIt": "classificatore per membri della famiglia",
+      "category": "grammar_numbers",
+      "lesson": 12,
+      "examples": [
+        {
+          "zh": "你家有几口人？",
+          "pinyin": "Nǐ jiā yǒu jǐ kǒu rén?",
+          "en": "How many people in your family?",
+          "it": "Quante persone in famiglia?"
+        }
+      ]
+    },
+    {
+      "id": "v12-san",
+      "hanzi": "三",
+      "pinyin": "sān",
+      "pos": "num.",
+      "meaningEn": "three",
+      "meaningIt": "tre",
+      "category": "grammar_numbers",
+      "lesson": 12,
+      "image": "./photo/textbook/family_3.jpg",
+      "examples": [
+        {
+          "zh": "她家有三口人。",
+          "pinyin": "Tā jiā yǒu sān kǒu rén.",
+          "en": "Her family has three people.",
+          "it": "Nella sua famiglia ci sono 3 persone."
+        }
+      ]
+    }
   ],
   "dialogues": [
     {
@@ -25,12 +167,54 @@
       "titleEn": "Audio 12-2 — Family & siblings",
       "titleIt": "Audio 12-2 — Famiglia e fratelli",
       "lines": [
-        { "speaker": "A", "speakerGender": "female", "zh": "她有几个姐姐？", "pinyin": "Tā yǒu jǐ ge jiějie?", "en": "How many elder sisters does she have?", "it": "Quante sorelle maggiori ha lei?" },
-        { "speaker": "B", "speakerGender": "male", "zh": "她有一个姐姐。", "pinyin": "Tā yǒu yí ge jiějie.", "en": "She has one elder sister.", "it": "Ha una sorella maggiore." },
-        { "speaker": "A", "speakerGender": "female", "zh": "他有没有妹妹？", "pinyin": "Tā yǒu méiyǒu mèimei?", "en": "Does he have a younger sister?", "it": "Ha sorelle minori?" },
-        { "speaker": "B", "speakerGender": "male", "zh": "他有两个妹妹。", "pinyin": "Tā yǒu liǎng ge mèimei.", "en": "He has two younger sisters.", "it": "Ha due sorelle minori." },
-        { "speaker": "A", "speakerGender": "female", "zh": "他家有几口人？", "pinyin": "Tā jiā yǒu jǐ kǒu rén?", "en": "How many people are in his family?", "it": "Quante persone ci sono nella sua famiglia?" },
-        { "speaker": "B", "speakerGender": "male", "zh": "他家有五口人。", "pinyin": "Tā jiā yǒu wǔ kǒu rén.", "en": "There are five people in his family.", "it": "Ci sono cinque persone." }
+        {
+          "speaker": "A",
+          "speakerGender": "female",
+          "zh": "她有几个姐姐？",
+          "pinyin": "Tā yǒu jǐ ge jiějie?",
+          "en": "How many elder sisters does she have?",
+          "it": "Quante sorelle maggiori ha lei?"
+        },
+        {
+          "speaker": "B",
+          "speakerGender": "male",
+          "zh": "她有一个姐姐。",
+          "pinyin": "Tā yǒu yí ge jiějie.",
+          "en": "She has one elder sister.",
+          "it": "Ha una sorella maggiore."
+        },
+        {
+          "speaker": "A",
+          "speakerGender": "female",
+          "zh": "他有没有妹妹？",
+          "pinyin": "Tā yǒu méiyǒu mèimei?",
+          "en": "Does he have a younger sister?",
+          "it": "Ha sorelle minori?"
+        },
+        {
+          "speaker": "B",
+          "speakerGender": "male",
+          "zh": "他有两个妹妹。",
+          "pinyin": "Tā yǒu liǎng ge mèimei.",
+          "en": "He has two younger sisters.",
+          "it": "Ha due sorelle minori."
+        },
+        {
+          "speaker": "A",
+          "speakerGender": "female",
+          "zh": "他家有几口人？",
+          "pinyin": "Tā jiā yǒu jǐ kǒu rén?",
+          "en": "How many people are in his family?",
+          "it": "Quante persone ci sono nella sua famiglia?"
+        },
+        {
+          "speaker": "B",
+          "speakerGender": "male",
+          "zh": "他家有五口人。",
+          "pinyin": "Tā jiā yǒu wǔ kǒu rén.",
+          "en": "There are five people in his family.",
+          "it": "Ci sono cinque persone."
+        }
       ]
     }
   ],
@@ -44,9 +228,27 @@
       "explanationEn": "Use 几 (jǐ) before a measure word to ask 'how many'. Use 口 for counting family members. Always use 两 (liǎng) instead of 二 before measure words like 个 and 口.",
       "explanationIt": "Usa 几 prima di un classificatore per chiedere 'quanti'. Usa 口 per contare i membri della famiglia. Davanti ai classificatori usa SEMPRE 两 (liǎng), mai 二!",
       "examples": [
-        { "zh": "他家有几口人？", "pinyin": "Tā jiā yǒu jǐ kǒu rén?", "en": "How many people in his family?", "it": "Quante persone nella sua famiglia?", "highlight": "几口" },
-        { "zh": "他有两个妹妹。", "pinyin": "Tā yǒu liǎng ge mèimei.", "en": "He has two younger sisters.", "it": "Ha due sorelle minori.", "highlight": "两个" },
-        { "zh": "你有没有哥哥？", "pinyin": "Nǐ yǒu méiyǒu gēge?", "en": "Do you have an elder brother?", "it": "Hai fratelli maggiori?", "highlight": "有没有" }
+        {
+          "zh": "他家有几口人？",
+          "pinyin": "Tā jiā yǒu jǐ kǒu rén?",
+          "en": "How many people in his family?",
+          "it": "Quante persone nella sua famiglia?",
+          "highlight": "几口"
+        },
+        {
+          "zh": "他有两个妹妹。",
+          "pinyin": "Tā yǒu liǎng ge mèimei.",
+          "en": "He has two younger sisters.",
+          "it": "Ha due sorelle minori.",
+          "highlight": "两个"
+        },
+        {
+          "zh": "你有没有哥哥？",
+          "pinyin": "Nǐ yǒu méiyǒu gēge?",
+          "en": "Do you have an elder brother?",
+          "it": "Hai fratelli maggiori?",
+          "highlight": "有没有"
+        }
       ]
     }
   ],
@@ -61,20 +263,98 @@
       "instructionsEn": "Sort each noun into Family members or Occupations.",
       "instructionsIt": "Smista ciascun sostantivo tra Famiglia e Professioni.",
       "categories": [
-        { "id": "fam", "labelEn": "Family members", "labelIt": "Membri della famiglia" },
-        { "id": "occ", "labelEn": "Occupations", "labelIt": "Professioni" }
+        {
+          "id": "fam",
+          "labelEn": "Family members",
+          "labelIt": "Membri della famiglia"
+        },
+        {
+          "id": "occ",
+          "labelEn": "Occupations",
+          "labelIt": "Professioni"
+        }
       ],
       "items": [
-        { "id": "wb12-c1", "zh": "爸爸", "pinyin": "bàba", "promptEn": "dad", "promptIt": "papà", "correctCategory": "fam" },
-        { "id": "wb12-c2", "zh": "大夫", "pinyin": "dàifu", "promptEn": "doctor", "promptIt": "dottore", "correctCategory": "occ" },
-        { "id": "wb12-c3", "zh": "经理", "pinyin": "jīnglǐ", "promptEn": "manager", "promptIt": "direttore", "correctCategory": "occ" },
-        { "id": "wb12-c4", "zh": "哥哥", "pinyin": "gēge", "promptEn": "elder brother", "promptIt": "fratello maggiore", "correctCategory": "fam" },
-        { "id": "wb12-c5", "zh": "秘书", "pinyin": "mìshū", "promptEn": "secretary", "promptIt": "segretario/a", "correctCategory": "occ" },
-        { "id": "wb12-c6", "zh": "妈妈", "pinyin": "māma", "promptEn": "mom", "promptIt": "mamma", "correctCategory": "fam" },
-        { "id": "wb12-c7", "zh": "司机", "pinyin": "sījī", "promptEn": "driver", "promptIt": "autista", "correctCategory": "occ" },
-        { "id": "wb12-c8", "zh": "姐姐", "pinyin": "jiějie", "promptEn": "elder sister", "promptIt": "sorella maggiore", "correctCategory": "fam" },
-        { "id": "wb12-c9", "zh": "妹妹", "pinyin": "mèimei", "promptEn": "younger sister", "promptIt": "sorella minore", "correctCategory": "fam" },
-        { "id": "wb12-c10", "zh": "律师", "pinyin": "lǜshī", "promptEn": "lawyer", "promptIt": "avvocato", "correctCategory": "occ" }
+        {
+          "id": "wb12-c1",
+          "zh": "爸爸",
+          "pinyin": "bàba",
+          "promptEn": "dad",
+          "promptIt": "papà",
+          "correctCategory": "fam"
+        },
+        {
+          "id": "wb12-c2",
+          "zh": "大夫",
+          "pinyin": "dàifu",
+          "promptEn": "doctor",
+          "promptIt": "dottore",
+          "correctCategory": "occ"
+        },
+        {
+          "id": "wb12-c3",
+          "zh": "经理",
+          "pinyin": "jīnglǐ",
+          "promptEn": "manager",
+          "promptIt": "direttore",
+          "correctCategory": "occ"
+        },
+        {
+          "id": "wb12-c4",
+          "zh": "哥哥",
+          "pinyin": "gēge",
+          "promptEn": "elder brother",
+          "promptIt": "fratello maggiore",
+          "correctCategory": "fam"
+        },
+        {
+          "id": "wb12-c5",
+          "zh": "秘书",
+          "pinyin": "mìshū",
+          "promptEn": "secretary",
+          "promptIt": "segretario/a",
+          "correctCategory": "occ"
+        },
+        {
+          "id": "wb12-c6",
+          "zh": "妈妈",
+          "pinyin": "māma",
+          "promptEn": "mom",
+          "promptIt": "mamma",
+          "correctCategory": "fam"
+        },
+        {
+          "id": "wb12-c7",
+          "zh": "司机",
+          "pinyin": "sījī",
+          "promptEn": "driver",
+          "promptIt": "autista",
+          "correctCategory": "occ"
+        },
+        {
+          "id": "wb12-c8",
+          "zh": "姐姐",
+          "pinyin": "jiějie",
+          "promptEn": "elder sister",
+          "promptIt": "sorella maggiore",
+          "correctCategory": "fam"
+        },
+        {
+          "id": "wb12-c9",
+          "zh": "妹妹",
+          "pinyin": "mèimei",
+          "promptEn": "younger sister",
+          "promptIt": "sorella minore",
+          "correctCategory": "fam"
+        },
+        {
+          "id": "wb12-c10",
+          "zh": "律师",
+          "pinyin": "lǜshī",
+          "promptEn": "lawyer",
+          "promptIt": "avvocato",
+          "correctCategory": "occ"
+        }
       ]
     },
     {
@@ -88,11 +368,87 @@
       "instructionsIt": "Formula in Pinyin la domanda per la parte sottolineata.",
       "grammarRefId": "g12-ji-liang-kou",
       "items": [
-        { "id": "wb12-a1", "zh": "于文乐有哥哥。", "underlined": "有", "pinyin": "Yú Wénlè yǒu gēge.", "promptEn": "Ask whether Yu Wenle has an elder brother.", "promptIt": "Chiedi se Yu Wenle ha un fratello maggiore.", "acceptedPinyin": ["Yú Wénlè yǒu méiyǒu gēge?", "Yú Wénlè yǒu gēge ma?"], "displayAnswerZh": "于文乐有没有哥哥？", "displayAnswerPinyin": "Yú Wénlè yǒu méiyǒu gēge?" },
-        { "id": "wb12-a2", "zh": "刘大双有一个弟弟。", "underlined": "一个", "pinyin": "Liú Dàshuāng yǒu yí ge dìdi.", "promptEn": "Ask how many younger brothers he has.", "promptIt": "Chiedi quanti fratelli minori ha.", "acceptedPinyin": ["Liú Dàshuāng yǒu jǐ ge dìdi?"], "displayAnswerZh": "刘大双有几个弟弟？", "displayAnswerPinyin": "Liú Dàshuāng yǒu jǐ ge dìdi?" },
-        { "id": "wb12-a3", "zh": "吴明玉没有妹妹。", "underlined": "没有", "pinyin": "Wú Míngyù méiyǒu mèimei.", "promptEn": "Ask whether Wu Mingyu has a younger sister.", "promptIt": "Chiedi se Wu Mingyu ha una sorella minore.", "acceptedPinyin": ["Wú Míngyù yǒu méiyǒu mèimei?", "Wú Míngyù yǒu mèimei ma?"], "displayAnswerZh": "吴明玉有没有妹妹？", "displayAnswerPinyin": "Wú Míngyù yǒu méiyǒu mèimei?" },
-        { "id": "wb12-a4", "zh": "马华有两个弟弟。", "underlined": "两个", "pinyin": "Mǎ Huá yǒu liǎng ge dìdi.", "promptEn": "Ask how many younger brothers Ma Hua has.", "promptIt": "Chiedi quanti fratelli minori ha Ma Hua.", "acceptedPinyin": ["Mǎ Huá yǒu jǐ ge dìdi?"], "displayAnswerZh": "马华有几个弟弟？", "displayAnswerPinyin": "Mǎ Huá yǒu jǐ ge dìdi?" },
-        { "id": "wb12-a5", "zh": "马华家有五口人。", "underlined": "五口", "pinyin": "Mǎ Huá jiā yǒu wǔ kǒu rén.", "promptEn": "Ask how many people are in Ma Hua's family.", "promptIt": "Chiedi quante persone ci sono in casa di Ma Hua.", "acceptedPinyin": ["Mǎ Huá jiā yǒu jǐ kǒu rén?"], "displayAnswerZh": "马华家有几口人？", "displayAnswerPinyin": "Mǎ Huá jiā yǒu jǐ kǒu rén?" }
+        {
+          "id": "wb12-a0",
+          "zh": "王方方有姐姐。",
+          "underlined": "有",
+          "pinyin": "Wáng Fāngfāng yǒu jiějie.",
+          "promptIt": "Chiedi se Wang Fangfang ha una sorella maggiore.",
+          "promptEn": "Ask whether Wang Fangfang has an elder sister.",
+          "acceptedPinyin": [
+            "Wáng Fāngfāng yǒu méiyǒu jiějie?",
+            "Wáng Fāngfāng yǒu jiějie ma?"
+          ],
+          "displayAnswerZh": "王方方有没有姐姐？",
+          "displayAnswerPinyin": "Wáng Fāngfāng yǒu méiyǒu jiějie?"
+        },
+        {
+          "id": "wb12-a1",
+          "zh": "于文乐有哥哥。",
+          "underlined": "有",
+          "pinyin": "Yú Wénlè yǒu gēge.",
+          "promptEn": "Ask whether Yu Wenle has an elder brother.",
+          "promptIt": "Chiedi se Yu Wenle ha un fratello maggiore.",
+          "acceptedPinyin": [
+            "Yú Wénlè yǒu méiyǒu gēge?",
+            "Yú Wénlè yǒu gēge ma?"
+          ],
+          "displayAnswerZh": "于文乐有没有哥哥？",
+          "displayAnswerPinyin": "Yú Wénlè yǒu méiyǒu gēge?"
+        },
+        {
+          "id": "wb12-a2",
+          "zh": "刘大双有一个弟弟。",
+          "underlined": "一个",
+          "pinyin": "Liú Dàshuāng yǒu yí ge dìdi.",
+          "promptEn": "Ask how many younger brothers he has.",
+          "promptIt": "Chiedi quanti fratelli minori ha.",
+          "acceptedPinyin": [
+            "Liú Dàshuāng yǒu jǐ ge dìdi?"
+          ],
+          "displayAnswerZh": "刘大双有几个弟弟？",
+          "displayAnswerPinyin": "Liú Dàshuāng yǒu jǐ ge dìdi?"
+        },
+        {
+          "id": "wb12-a3",
+          "zh": "吴明玉没有妹妹。",
+          "underlined": "没有",
+          "pinyin": "Wú Míngyù méiyǒu mèimei.",
+          "promptEn": "Ask whether Wu Mingyu has a younger sister.",
+          "promptIt": "Chiedi se Wu Mingyu ha una sorella minore.",
+          "acceptedPinyin": [
+            "Wú Míngyù yǒu méiyǒu mèimei?",
+            "Wú Míngyù yǒu mèimei ma?"
+          ],
+          "displayAnswerZh": "吴明玉有没有妹妹？",
+          "displayAnswerPinyin": "Wú Míngyù yǒu méiyǒu mèimei?"
+        },
+        {
+          "id": "wb12-a4",
+          "zh": "马华有两个弟弟。",
+          "underlined": "两个",
+          "pinyin": "Mǎ Huá yǒu liǎng ge dìdi.",
+          "promptEn": "Ask how many younger brothers Ma Hua has.",
+          "promptIt": "Chiedi quanti fratelli minori ha Ma Hua.",
+          "acceptedPinyin": [
+            "Mǎ Huá yǒu jǐ ge dìdi?"
+          ],
+          "displayAnswerZh": "马华有几个弟弟？",
+          "displayAnswerPinyin": "Mǎ Huá yǒu jǐ ge dìdi?"
+        },
+        {
+          "id": "wb12-a5",
+          "zh": "马华家有五口人。",
+          "underlined": "五口",
+          "pinyin": "Mǎ Huá jiā yǒu wǔ kǒu rén.",
+          "promptEn": "Ask how many people are in Ma Hua's family.",
+          "promptIt": "Chiedi quante persone ci sono in casa di Ma Hua.",
+          "acceptedPinyin": [
+            "Mǎ Huá jiā yǒu jǐ kǒu rén?"
+          ],
+          "displayAnswerZh": "马华家有几口人？",
+          "displayAnswerPinyin": "Mǎ Huá jiā yǒu jǐ kǒu rén?"
+        }
       ]
     },
     {
@@ -106,11 +462,376 @@
       "instructionsIt": "Scegli lo slot A, B o C per inserire la parola tra parentesi.",
       "grammarRefId": "g11-you-ge",
       "items": [
-        { "id": "wb12-p1", "promptEn": "I don't have a younger sister.", "promptIt": "Non ho una sorella minore.", "sentenceParts": ["", "我", "妹妹", "。"], "sentencePartsPinyin": ["", "wǒ", "mèimei", "."], "targetWord": "没有", "targetWordPinyin": "méiyǒu", "correctSlot": 1, "displayAnswerZh": "我没有妹妹。", "displayAnswerPinyin": "Wǒ méiyǒu mèimei." },
-        { "id": "wb12-p2", "promptEn": "He has a younger brother.", "promptIt": "Ha un fratello minore.", "sentenceParts": ["", "他", "一个", "弟弟。"], "sentencePartsPinyin": ["", "tā", "yí ge", "dìdi."], "targetWord": "有", "targetWordPinyin": "yǒu", "correctSlot": 1, "displayAnswerZh": "他有一个弟弟。", "displayAnswerPinyin": "Tā yǒu yí ge dìdi." },
-        { "id": "wb12-p3", "promptEn": "Does Ding Shan have how many elder brothers?", "promptIt": "Quanti fratelli maggiori ha Ding Shan?", "sentenceParts": ["", "丁山", "有", "哥哥？"], "sentencePartsPinyin": ["", "Dīng Shān", "yǒu", "gēge?"], "targetWord": "几个", "targetWordPinyin": "jǐ ge", "correctSlot": 2, "displayAnswerZh": "丁山有几个哥哥？", "displayAnswerPinyin": "Dīng Shān yǒu jǐ ge gēge?" },
-        { "id": "wb12-p4", "promptEn": "Ma Hua has two elder sisters.", "promptIt": "Ma Hua ha due sorelle maggiori.", "sentenceParts": ["", "马华", "有", "姐姐。"], "sentencePartsPinyin": ["", "Mǎ Huá", "yǒu", "jiějie."], "targetWord": "两个", "targetWordPinyin": "liǎng ge", "correctSlot": 2, "displayAnswerZh": "马华有两个姐姐。", "displayAnswerPinyin": "Mǎ Huá yǒu liǎng ge jiějie." },
-        { "id": "wb12-p5", "promptEn": "How many people are in your family?", "promptIt": "Quante persone nella tua famiglia?", "sentenceParts": ["", "你家", "有", "人？"], "sentencePartsPinyin": ["", "nǐ jiā", "yǒu", "rén?"], "targetWord": "几口", "targetWordPinyin": "jǐ kǒu", "correctSlot": 2, "displayAnswerZh": "你家有几口人？", "displayAnswerPinyin": "Nǐ jiā yǒu jǐ kǒu rén?" }
+        {
+          "id": "wb12-p1",
+          "promptEn": "I don't have a younger sister.",
+          "promptIt": "Non ho una sorella minore.",
+          "sentenceParts": [
+            "",
+            "我",
+            "妹妹",
+            "。"
+          ],
+          "sentencePartsPinyin": [
+            "",
+            "wǒ",
+            "mèimei",
+            "."
+          ],
+          "targetWord": "没有",
+          "targetWordPinyin": "méiyǒu",
+          "correctSlot": 1,
+          "displayAnswerZh": "我没有妹妹。",
+          "displayAnswerPinyin": "Wǒ méiyǒu mèimei."
+        },
+        {
+          "id": "wb12-p2",
+          "promptEn": "He has a younger brother.",
+          "promptIt": "Ha un fratello minore.",
+          "sentenceParts": [
+            "",
+            "他",
+            "一个",
+            "弟弟。"
+          ],
+          "sentencePartsPinyin": [
+            "",
+            "tā",
+            "yí ge",
+            "dìdi."
+          ],
+          "targetWord": "有",
+          "targetWordPinyin": "yǒu",
+          "correctSlot": 1,
+          "displayAnswerZh": "他有一个弟弟。",
+          "displayAnswerPinyin": "Tā yǒu yí ge dìdi."
+        },
+        {
+          "id": "wb12-p3",
+          "promptEn": "Does Ding Shan have how many elder brothers?",
+          "promptIt": "Quanti fratelli maggiori ha Ding Shan?",
+          "sentenceParts": [
+            "",
+            "丁山",
+            "有",
+            "哥哥？"
+          ],
+          "sentencePartsPinyin": [
+            "",
+            "Dīng Shān",
+            "yǒu",
+            "gēge?"
+          ],
+          "targetWord": "几个",
+          "targetWordPinyin": "jǐ ge",
+          "correctSlot": 2,
+          "displayAnswerZh": "丁山有几个哥哥？",
+          "displayAnswerPinyin": "Dīng Shān yǒu jǐ ge gēge?"
+        },
+        {
+          "id": "wb12-p4",
+          "promptEn": "Ma Hua has two elder sisters.",
+          "promptIt": "Ma Hua ha due sorelle maggiori.",
+          "sentenceParts": [
+            "",
+            "马华",
+            "有",
+            "姐姐。"
+          ],
+          "sentencePartsPinyin": [
+            "",
+            "Mǎ Huá",
+            "yǒu",
+            "jiějie."
+          ],
+          "targetWord": "两个",
+          "targetWordPinyin": "liǎng ge",
+          "correctSlot": 2,
+          "displayAnswerZh": "马华有两个姐姐。",
+          "displayAnswerPinyin": "Mǎ Huá yǒu liǎng ge jiějie."
+        },
+        {
+          "id": "wb12-p5",
+          "promptEn": "How many people are in your family?",
+          "promptIt": "Quante persone nella tua famiglia?",
+          "sentenceParts": [
+            "",
+            "你家",
+            "有",
+            "人？"
+          ],
+          "sentencePartsPinyin": [
+            "",
+            "nǐ jiā",
+            "yǒu",
+            "rén?"
+          ],
+          "targetWord": "几口",
+          "targetWordPinyin": "jǐ kǒu",
+          "correctSlot": 2,
+          "displayAnswerZh": "你家有几口人？",
+          "displayAnswerPinyin": "Nǐ jiā yǒu jǐ kǒu rén?"
+        }
+      ]
+    },
+    {
+      "id": "wb12-py",
+      "lesson": 12,
+      "source": "workbook",
+      "kind": "pinyin_from_hanzi",
+      "titleIt": "Workbook L12 · Scrivi il Pinyin (famiglia e classificatori)",
+      "titleEn": "Workbook L12 · Write pinyin (family & measure words)",
+      "instructionsIt": "Scrivi il Pinyin esatto con il tono corretto per ogni carattere.",
+      "instructionsEn": "Write the exact pinyin with tone mark for each character.",
+      "items": [
+        {
+          "id": "wb12-py1",
+          "promptMode": "hanzi",
+          "zh": "几",
+          "promptIt": "quanti",
+          "promptEn": "how many",
+          "acceptedPinyin": [
+            "jǐ"
+          ],
+          "displayAnswerZh": "几",
+          "displayAnswerPinyin": "jǐ"
+        },
+        {
+          "id": "wb12-py2",
+          "promptMode": "hanzi",
+          "zh": "家",
+          "promptIt": "famiglia, casa",
+          "promptEn": "family, home",
+          "acceptedPinyin": [
+            "jiā"
+          ],
+          "displayAnswerZh": "家",
+          "displayAnswerPinyin": "jiā"
+        },
+        {
+          "id": "wb12-py3",
+          "promptMode": "hanzi",
+          "zh": "口",
+          "promptIt": "classificatore per familiari",
+          "promptEn": "measure word for family members",
+          "acceptedPinyin": [
+            "kǒu"
+          ],
+          "displayAnswerZh": "口",
+          "displayAnswerPinyin": "kǒu"
+        },
+        {
+          "id": "wb12-py4",
+          "promptMode": "hanzi",
+          "zh": "个",
+          "promptIt": "classificatore generico",
+          "promptEn": "general measure word",
+          "acceptedPinyin": [
+            "gè",
+            "ge"
+          ],
+          "displayAnswerZh": "个",
+          "displayAnswerPinyin": "gè"
+        }
+      ]
+    },
+    {
+      "id": "wb12-comm",
+      "lesson": 12,
+      "source": "workbook",
+      "kind": "dialogue_complete",
+      "titleIt": "Workbook L12 · Completa i dialoghi (illustrato)",
+      "titleEn": "Workbook L12 · Complete dialogues (illustrated)",
+      "instructionsIt": "Osserva la vignetta e scrivi la risposta con la quantità corretta in Pinyin (ricorda 两 davanti a 个!).",
+      "instructionsEn": "Look at the picture and answer with the right count in exact Pinyin (use 两 before 个!).",
+      "items": [
+        {
+          "id": "wb12-c1",
+          "image": "./photo/workbook/wb12_c1.jpg",
+          "promptIt": "Rispondi che ha tre sorelle maggiori.",
+          "promptEn": "Reply that he has three elder sisters.",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "林先生有没有姐姐？",
+              "pinyin": "Lín xiānsheng yǒu méiyǒu jiějie?",
+              "it": "Il sig. Lin ha sorelle maggiori?",
+              "en": "Does Mr. Lin have elder sisters?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "林先生有姐姐。",
+              "pinyin": "Lín xiānsheng yǒu jiějie.",
+              "it": "Sì, ha sorelle maggiori.",
+              "en": "Yes, he has elder sisters."
+            },
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "他有几个姐姐？",
+              "pinyin": "Tā yǒu jǐ ge jiějie?",
+              "it": "Quante sorelle maggiori ha?",
+              "en": "How many elder sisters does he have?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他有三个姐姐。",
+              "pinyin": "Tā yǒu sān ge jiějie.",
+              "it": "Ha tre sorelle maggiori.",
+              "en": "He has three elder sisters.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā yǒu sān ge jiějie.",
+            "Tā yǒu sāngè jiějie."
+          ],
+          "displayAnswerZh": "他有三个姐姐。",
+          "displayAnswerPinyin": "Tā yǒu sān ge jiějie."
+        },
+        {
+          "id": "wb12-c2",
+          "image": "./photo/workbook/wb12_c2.jpg",
+          "promptIt": "Rispondi che ha due fratelli minori (两!).",
+          "promptEn": "Reply that she has two younger brothers (两!).",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "刘小姐有没有弟弟？",
+              "pinyin": "Liú xiǎojie yǒu méiyǒu dìdi?",
+              "it": "La sig.na Liu ha fratelli minori?",
+              "en": "Does Miss Liu have younger brothers?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "刘小姐有弟弟。",
+              "pinyin": "Liú xiǎojie yǒu dìdi.",
+              "it": "Sì, ha fratelli minori.",
+              "en": "Yes, she has younger brothers."
+            },
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "她有几个弟弟？",
+              "pinyin": "Tā yǒu jǐ ge dìdi?",
+              "it": "Quanti fratelli minori ha?",
+              "en": "How many younger brothers does she have?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "她有两个弟弟。",
+              "pinyin": "Tā yǒu liǎng ge dìdi.",
+              "it": "Ha due fratelli minori.",
+              "en": "She has two younger brothers.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā yǒu liǎng ge dìdi.",
+            "Tā yǒu liǎnggè dìdi."
+          ],
+          "displayAnswerZh": "她有两个弟弟。",
+          "displayAnswerPinyin": "Tā yǒu liǎng ge dìdi."
+        },
+        {
+          "id": "wb12-c3",
+          "image": "./photo/workbook/wb12_c3.jpg",
+          "promptIt": "Rispondi che ha una segretaria (一 → yí ge).",
+          "promptEn": "Reply that he has one secretary (一 → yí ge).",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "张经理有没有秘书？",
+              "pinyin": "Zhāng jīnglǐ yǒu méiyǒu mìshū?",
+              "it": "Il direttore Zhang ha una segretaria?",
+              "en": "Does Manager Zhang have a secretary?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "张经理有秘书。",
+              "pinyin": "Zhāng jīnglǐ yǒu mìshū.",
+              "it": "Sì, ce l'ha.",
+              "en": "Yes, he does."
+            },
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "他有几个秘书？",
+              "pinyin": "Tā yǒu jǐ ge mìshū?",
+              "it": "Quante segretarie ha?",
+              "en": "How many secretaries does he have?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他有一个秘书。",
+              "pinyin": "Tā yǒu yí ge mìshū.",
+              "it": "Ha una segretaria.",
+              "en": "He has one secretary.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā yǒu yí ge mìshū.",
+            "Tā yǒu yígè mìshū."
+          ],
+          "displayAnswerZh": "他有一个秘书。",
+          "displayAnswerPinyin": "Tā yǒu yí ge mìshū."
+        },
+        {
+          "id": "wb12-c4",
+          "image": "./photo/workbook/wb12_c4.jpg",
+          "promptIt": "Rispondi che ha molti palloni da basket (很多).",
+          "promptEn": "Reply that he has many basketballs (很多).",
+          "dialogueTurns": [
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "大卫有没有篮球？",
+              "pinyin": "Dàwèi yǒu méiyǒu lánqiú?",
+              "it": "David ha palloni da basket?",
+              "en": "Does David have basketballs?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "大卫有篮球。",
+              "pinyin": "Dàwèi yǒu lánqiú.",
+              "it": "Sì, li ha.",
+              "en": "Yes, he does."
+            },
+            {
+              "speaker": "A",
+              "gender": "female",
+              "zh": "他有几个篮球？",
+              "pinyin": "Tā yǒu jǐ ge lánqiú?",
+              "it": "Quanti palloni ha?",
+              "en": "How many basketballs does he have?"
+            },
+            {
+              "speaker": "B",
+              "gender": "male",
+              "zh": "他有很多篮球。",
+              "pinyin": "Tā yǒu hěn duō lánqiú.",
+              "it": "Ha molti palloni da basket.",
+              "en": "He has many basketballs.",
+              "isBlank": true
+            }
+          ],
+          "acceptedPinyin": [
+            "Tā yǒu hěn duō lánqiú."
+          ],
+          "displayAnswerZh": "他有很多篮球。",
+          "displayAnswerPinyin": "Tā yǒu hěn duō lánqiú."
+        }
       ]
     }
   ]

@@ -1,11 +1,14 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
   CheckCircle2,
+  Eye,
+  EyeOff,
   Headphones,
   Play,
   RotateCcw,
+  Square,
   Volume2,
   XCircle,
 } from 'lucide-react';
@@ -13,9 +16,11 @@ import type {
   AudioSettings,
   DisplayToggles,
   Exercise,
+  TextbookListeningTrack,
   UiLang,
 } from '../data/types';
 import { ALL_EXERCISES, getGrammarById } from '../data/lessons';
+import { TEXTBOOK_LISTENING_TRACKS } from '../data/textbookListening';
 import {
   EXAM_SEC_1_WORD_3IMG,
   EXAM_SEC_2_SENT_5IMG,
@@ -59,6 +64,7 @@ type RunnerMode =
   | { kind: 'listen2' }
   | { kind: 'listen3'; setIdx: number }
   | { kind: 'listen4' }
+  | { kind: 'bookAudio'; track: TextbookListeningTrack }
   | { kind: 'course'; exercise: Exercise };
 
 export const ExercisesView: React.FC<ExercisesViewProps> = ({
@@ -93,10 +99,44 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
   const [matchMap, setMatchMap] = useState<Record<string, string>>({});
   const [activeMatchLeft, setActiveMatchLeft] = useState<string | null>(null);
   const [catSelections, setCatSelections] = useState<Record<string, string>>({});
+  const [collocSelections, setCollocSelections] = useState<Record<string, string[]>>({});
   const [playingLine, setPlayingLine] = useState(-1);
 
+  // Textbook listening audio player state (L1–L14)
+  const [bookLessonFilter, setBookLessonFilter] = useState<number | 'all'>('all');
+  const [bookQuestionOnly, setBookQuestionOnly] = useState(false);
+  const [bookShowAllText, setBookShowAllText] = useState(false);
+  const [bookRevealed, setBookRevealed] = useState<Record<string, boolean>>({});
+  const [bookShowCompAnswer, setBookShowCompAnswer] = useState(false);
+  const [bookActiveItemIdx, setBookActiveItemIdx] = useState(-1);
+  const [bookActiveLineIdx, setBookActiveLineIdx] = useState(-1);
+  const [bookPlayScope, setBookPlayScope] = useState<'none' | 'all' | 'item' | 'line'>('none');
+  const bookCancelRef = useRef<(() => void) | null>(null);
+
+  const stopBookAudio = () => {
+    if (bookCancelRef.current) {
+      bookCancelRef.current();
+      bookCancelRef.current = null;
+    } else {
+      stopAudio();
+    }
+    setBookActiveItemIdx(-1);
+    setBookActiveLineIdx(-1);
+    setBookPlayScope('none');
+  };
+
+  useEffect(() => {
+    return () => {
+      if (bookCancelRef.current) {
+        bookCancelRef.current();
+        bookCancelRef.current = null;
+      }
+      stopAudio();
+    };
+  }, []);
+
   const resetItemState = () => {
-    stopAudio();
+    stopBookAudio();
     setPlayingLine(-1);
     setChecked(false);
     setIsCorrect(false);
@@ -118,6 +158,11 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     setMatchMap({});
     setActiveMatchLeft(null);
     setCatSelections({});
+    setCollocSelections({});
+    setBookQuestionOnly(false);
+    setBookShowAllText(false);
+    setBookRevealed({});
+    setBookShowCompAnswer(false);
     setRunner(mode);
   };
 
@@ -125,6 +170,14 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     setDone(true);
     onComplete(id, finalScore, total);
   };
+
+  const filteredBookTracks = useMemo(
+    () =>
+      bookLessonFilter === 'all'
+        ? TEXTBOOK_LISTENING_TRACKS
+        : TEXTBOOK_LISTENING_TRACKS.filter((t) => t.lesson === bookLessonFilter),
+    [bookLessonFilter],
+  );
 
   const filteredCourseEx = useMemo(
     () =>
@@ -290,8 +343,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                   )}
                 </div>
                 <div className="space-y-0.5">
-                  <div className="text-sm font-semibold leading-snug">{c.titleEn}</div>
-                  <div className="text-xs text-[var(--ink-muted)] leading-snug">{c.titleIt}</div>
+                  <div className="text-sm font-semibold leading-snug">
+                    {uiLang === 'it' ? c.titleIt : c.titleEn}
+                  </div>
                 </div>
                 <div className="flex w-full items-center justify-between border-t border-[var(--border)] pt-2.5 text-xs">
                   <span className="font-mono-ui tabular-nums text-[var(--ink-muted)]">{c.meta}</span>
@@ -390,8 +444,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                   )}
                 </div>
                 <div className="space-y-0.5">
-                  <div className="text-sm font-semibold leading-snug">{c.titleEn}</div>
-                  <div className="text-xs text-[var(--ink-muted)] leading-snug">{c.titleIt}</div>
+                  <div className="text-sm font-semibold leading-snug">
+                    {uiLang === 'it' ? c.titleIt : c.titleEn}
+                  </div>
                 </div>
                 <div className="flex w-full items-center justify-between border-t border-[var(--border)] pt-2.5 text-xs">
                   <span className="font-mono-ui tabular-nums text-[var(--ink-muted)]">{c.meta}</span>
@@ -401,6 +456,86 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                 </div>
               </button>
             ))}
+          </div>
+        </section>
+
+        {/* Section 1C: Official Textbook Listening Audio Tracks (L1–L14) */}
+        <section className="space-y-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+                {uiLang === 'it'
+                  ? 'Audio degli Esercizi di Ascolto del Libro (L1–L14)'
+                  : 'Textbook Listening Exercises Audio (L1–L14)'}
+              </h2>
+              <p className="text-sm text-[var(--ink-muted)] mt-0.5 max-w-2xl">
+                {uiLang === 'it'
+                  ? 'Tutte le 22 tracce audio di New Concept Chinese 1 (capitoli 1–14, incluse 01-1…14-4 e i numeri 12-4) con voci F/M offline, modalità solo domande e trascrizione a scomparsa.'
+                  : 'All 22 official audio tracks from New Concept Chinese 1 (Lessons 1–14, including 01-1…14-4 and numbers 12-4) with offline M/F voices, question-only practice, and toggleable transcripts.'}
+              </p>
+            </div>
+            <select
+              value={bookLessonFilter}
+              onChange={(e) =>
+                setBookLessonFilter(e.target.value === 'all' ? 'all' : Number(e.target.value))
+              }
+              className="h-10 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3 text-sm"
+            >
+              <option value="all">{uiLang === 'it' ? 'Tutte (L1–14)' : 'All (L1–14)'}</option>
+              {Array.from({ length: 14 }, (_, i) => i + 1).map((n) => (
+                <option key={n} value={n}>
+                  {uiLang === 'it' ? `Lezione ${n}` : `Lesson ${n}`}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredBookTracks.map((track) => {
+              const comp = completedExercises[track.id];
+              return (
+                <button
+                  key={track.id}
+                  type="button"
+                  onClick={() => launch({ kind: 'bookAudio', track })}
+                  className="surface-card card-interactive flex flex-col items-start justify-between gap-3 p-4 text-left cursor-pointer"
+                >
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="font-mono-ui rounded-md bg-[var(--ink)] px-2 py-0.5 text-[11px] font-bold text-[var(--bg)]">
+                        {track.trackCode}
+                      </span>
+                      <span className="font-mono-ui rounded-md border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-[11px] font-medium">
+                        L{track.lesson}
+                      </span>
+                      <span className="font-mono-ui text-[10px] text-[var(--ink-muted)]">
+                        p. {track.page}
+                      </span>
+                    </div>
+                    {comp && (
+                      <span className="font-mono-ui rounded-md bg-[var(--status-known-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--status-known)]">
+                        ✓
+                      </span>
+                    )}
+                  </div>
+                  <div className="space-y-0.5">
+                    <div className="font-hanzi text-sm font-bold leading-snug">{track.titleZh}</div>
+                    <div className="text-xs text-[var(--ink-muted)] leading-snug">
+                      {uiLang === 'it' ? track.titleIt : track.titleEn}
+                    </div>
+                  </div>
+                  <div className="flex w-full items-center justify-between border-t border-[var(--border)] pt-2.5 text-xs">
+                    <span className="font-mono-ui tabular-nums text-[var(--ink-muted)] inline-flex items-center gap-1">
+                      <Headphones className="h-3 w-3" />
+                      {track.items.length} {track.kind === 'numbers' ? 'seq.' : 'items'}
+                    </span>
+                    <span className="font-semibold text-[var(--accent)]">
+                      {uiLang === 'it' ? 'Ascolta →' : 'Listen →'}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </section>
 
@@ -419,9 +554,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
               className="h-10 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3 text-sm"
             >
               <option value="all">{s.exercises.allLessons}</option>
-              {[2, 4, 5, 6, 8, 10, 11, 12, 14].map((n) => (
+              {Array.from({ length: 14 }, (_, i) => i + 1).map((n) => (
                 <option key={n} value={n}>
-                  Lesson {n}
+                  {uiLang === 'it' ? `Lezione ${n}` : `Lesson ${n}`}
                 </option>
               ))}
             </select>
@@ -453,12 +588,27 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                     )}
                   </div>
                   <div className="space-y-0.5">
-                    <div className="text-sm font-semibold">{ex.titleEn}</div>
-                    <div className="text-xs text-[var(--ink-muted)]">{ex.titleIt}</div>
+                    <div className="text-sm font-semibold leading-snug">
+                      {uiLang === 'it' ? ex.titleIt : ex.titleEn}
+                    </div>
                   </div>
                   <div className="flex w-full items-center justify-between border-t border-[var(--border)] pt-2.5 text-xs">
                     <span className="font-mono-ui text-[var(--ink-muted)]">
-                      {ex.items.length} items · {ex.kind.replace('_', ' ')}
+                      {ex.items.length} items ·{' '}
+                      {({
+                        fill_blank: uiLang === 'it' ? 'Spazi vuoti' : 'Fill blank',
+                        word_position: uiLang === 'it' ? 'Posizione' : 'Word position',
+                        unscramble: uiLang === 'it' ? 'Riordino' : 'Unscramble',
+                        transform: uiLang === 'it' ? 'Trasformazione' : 'Transform',
+                        ask_underlined: uiLang === 'it' ? 'Domanda' : 'Ask underlined',
+                        translate_pinyin: uiLang === 'it' ? 'Traduzione' : 'Translate',
+                        matching: uiLang === 'it' ? 'Abbinamento' : 'Matching',
+                        categorize: uiLang === 'it' ? 'Classifica' : 'Categorize',
+                        pinyin_from_hanzi: uiLang === 'it' ? 'Scrivi Pinyin' : 'Write Pinyin',
+                        multi_collocation: uiLang === 'it' ? 'Collocazioni' : 'Collocations',
+                        dialogue_complete: uiLang === 'it' ? 'Completa dialogo' : 'Complete dialogue',
+                        picture_describe: uiLang === 'it' ? 'Descrivi immagine' : 'Describe picture',
+                      } as Record<string, string>)[ex.kind] ?? ex.kind.replace('_', ' ')}
                     </span>
                     <span className="font-semibold text-[var(--accent)]">
                       {comp ? s.exercises.retry : s.exercises.start} →
@@ -469,6 +619,478 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
             })}
           </div>
         </section>
+      </div>
+    );
+  }
+
+  // TEXTBOOK LISTENING AUDIO PLAYER (L1–L14)
+  if (runner.kind === 'bookAudio') {
+    const { track } = runner;
+    const isCompleted = Boolean(completedExercises[track.id]);
+    const isPlayingAll = bookPlayScope === 'all';
+
+    const getVisibleLines = (item: TextbookListeningTrack['items'][number]) => {
+      if (bookQuestionOnly && track.supportsQuestionOnly) {
+        const qs = item.lines.filter((l) => l.role === 'question');
+        return qs.length > 0 ? qs : item.lines;
+      }
+      return item.lines;
+    };
+
+    const playFullTrack = () => {
+      if (isPlayingAll) {
+        stopBookAudio();
+        return;
+      }
+      stopBookAudio();
+      const seq: Array<{
+        text: string;
+        gender: 'male' | 'female';
+        pauseAfterMs?: number;
+        itemIdx: number;
+        lineIdx: number;
+      }> = [];
+      track.items.forEach((it, itIdx) => {
+        const lines = getVisibleLines(it);
+        lines.forEach((l, lIdx) => {
+          const isLastOfItem = lIdx === lines.length - 1;
+          seq.push({
+            text: l.zh,
+            gender: l.gender,
+            pauseAfterMs: isLastOfItem ? (bookQuestionOnly ? 1500 : 800) : 280,
+            itemIdx: itIdx,
+            lineIdx: lIdx,
+          });
+        });
+      });
+      if (seq.length === 0) return;
+      setBookPlayScope('all');
+      bookCancelRef.current = speakDialogue(
+        seq,
+        audioSettings,
+        (idxNow) => {
+          if (idxNow >= 0 && seq[idxNow]) {
+            setBookActiveItemIdx(seq[idxNow].itemIdx);
+            setBookActiveLineIdx(seq[idxNow].lineIdx);
+          } else {
+            setBookActiveItemIdx(-1);
+            setBookActiveLineIdx(-1);
+          }
+        },
+        () => {
+          bookCancelRef.current = null;
+          setBookActiveItemIdx(-1);
+          setBookActiveLineIdx(-1);
+          setBookPlayScope('none');
+        },
+      );
+    };
+
+    const playSingleItem = (itIdx: number) => {
+      if (bookPlayScope === 'item' && bookActiveItemIdx === itIdx) {
+        stopBookAudio();
+        return;
+      }
+      stopBookAudio();
+      const lines = getVisibleLines(track.items[itIdx]);
+      const seq = lines.map((l, lIdx) => ({
+        text: l.zh,
+        gender: l.gender,
+        pauseAfterMs: lIdx === lines.length - 1 ? 0 : bookQuestionOnly ? 1000 : 280,
+      }));
+      setBookPlayScope('item');
+      setBookActiveItemIdx(itIdx);
+      bookCancelRef.current = speakDialogue(
+        seq,
+        audioSettings,
+        (lIdx) => setBookActiveLineIdx(lIdx),
+        () => {
+          bookCancelRef.current = null;
+          setBookActiveItemIdx(-1);
+          setBookActiveLineIdx(-1);
+          setBookPlayScope('none');
+        },
+      );
+    };
+
+    const playSingleLine = (itIdx: number, lIdx: number, zh: string, gender: 'male' | 'female') => {
+      if (bookPlayScope === 'line' && bookActiveItemIdx === itIdx && bookActiveLineIdx === lIdx) {
+        stopBookAudio();
+        return;
+      }
+      stopBookAudio();
+      setBookPlayScope('line');
+      setBookActiveItemIdx(itIdx);
+      setBookActiveLineIdx(lIdx);
+      bookCancelRef.current = speakDialogue(
+        [{ text: zh, gender, pauseAfterMs: 0 }],
+        audioSettings,
+        () => {},
+        () => {
+          bookCancelRef.current = null;
+          setBookActiveItemIdx(-1);
+          setBookActiveLineIdx(-1);
+          setBookPlayScope('none');
+        },
+      );
+    };
+
+    return (
+      <div className="mx-auto max-w-3xl space-y-5">
+        {/* Top bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => launch({ kind: 'hub' })}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            {s.exercises.backToHub}
+          </button>
+
+          <div className="flex items-center gap-2">
+            <span className="font-mono-ui rounded-md bg-[var(--ink)] px-2 py-0.5 text-xs font-bold text-[var(--bg)]">
+              {track.trackCode}
+            </span>
+            <span className="font-mono-ui rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-xs">
+              L{track.lesson} · p. {track.page}
+            </span>
+            {isCompleted && (
+              <span className="font-mono-ui rounded-md bg-[var(--status-known-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--status-known)]">
+                ✓ {s.exercises.completed}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Track header & master controls */}
+        <div className="surface-card p-5 space-y-4">
+          <div className="space-y-1">
+            <h1 className="font-hanzi text-xl sm:text-2xl font-bold">{track.titleZh}</h1>
+            <div className="text-sm font-semibold">
+              {uiLang === 'it' ? track.titleIt : track.titleEn}
+            </div>
+            <p className="text-xs text-[var(--ink-muted)]">
+              {uiLang === 'it' ? track.instructionsIt : track.instructionsEn}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <button
+              type="button"
+              onClick={playFullTrack}
+              className="btn-primary inline-flex items-center gap-2 px-5 text-sm"
+            >
+              {isPlayingAll ? <Square className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4" />}
+              {isPlayingAll
+                ? uiLang === 'it'
+                  ? 'Ferma traccia'
+                  : 'Stop track'
+                : uiLang === 'it'
+                ? 'Riproduci tutta la traccia'
+                : 'Play full track'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setBookShowAllText((v) => !v)}
+              className={`btn-secondary inline-flex items-center gap-1.5 px-3.5 text-xs sm:text-sm ${
+                bookShowAllText ? 'border-[var(--accent)] bg-[var(--accent-soft)]' : ''
+              }`}
+            >
+              {bookShowAllText ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              {bookShowAllText
+                ? uiLang === 'it'
+                  ? 'Nascondi testo (solo ascolto)'
+                  : 'Hide text (audio only)'
+                : uiLang === 'it'
+                ? 'Mostra trascrizione'
+                : 'Show transcript'}
+            </button>
+          </div>
+
+          {track.supportsQuestionOnly && (
+            <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--border)] pt-3">
+              <button
+                type="button"
+                onClick={() => {
+                  stopBookAudio();
+                  setBookQuestionOnly(false);
+                }}
+                className={`pressable h-9 rounded-lg border px-3 text-xs font-semibold cursor-pointer ${
+                  !bookQuestionOnly
+                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                }`}
+              >
+                {uiLang === 'it' ? 'Domanda + Risposta (M/F)' : 'Question + Answer (M/F)'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  stopBookAudio();
+                  setBookQuestionOnly(true);
+                }}
+                className={`pressable h-9 rounded-lg border px-3 text-xs font-semibold cursor-pointer ${
+                  bookQuestionOnly
+                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
+                }`}
+              >
+                {uiLang === 'it' ? 'Solo domande (pratica)' : 'Questions only (practice)'}
+              </button>
+            </div>
+          )}
+
+          {track.comprehensionQ && (
+            <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-3.5 space-y-2">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="space-y-0.5">
+                  <div className="font-mono-ui text-[10px] uppercase text-[var(--ink-muted)]">
+                    {uiLang === 'it' ? 'Domanda di comprensione' : 'Comprehension question'}
+                  </div>
+                  <div className="text-sm font-bold">
+                    {toggles.showHanzi && (
+                      <span className="font-hanzi mr-2">{track.comprehensionQ.zh}</span>
+                    )}
+                    {showPy && (
+                      <TonePinyin
+                        pinyin={track.comprehensionQ.pinyin}
+                        colorTones={toggles.colorTones}
+                      />
+                    )}
+                  </div>
+                  {toggles.showTranslation && (
+                    <div className="text-xs text-[var(--ink-muted)]">
+                      {uiLang === 'it' ? track.comprehensionQ.it : track.comprehensionQ.en}
+                    </div>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setBookShowCompAnswer((v) => !v)}
+                  className="btn-secondary inline-flex min-h-[34px] items-center gap-1.5 px-3 text-xs"
+                >
+                  {bookShowCompAnswer ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                  {bookShowCompAnswer
+                    ? uiLang === 'it'
+                      ? 'Nascondi risposta'
+                      : 'Hide answer'
+                    : uiLang === 'it'
+                    ? 'Vedi risposta'
+                    : 'Show answer'}
+                </button>
+              </div>
+              {bookShowCompAnswer && (
+                <div className="border-t border-[var(--border)] pt-2 space-y-0.5 text-sm">
+                  {toggles.showHanzi && (
+                    <div className="font-hanzi font-semibold">{track.comprehensionQ.answerZh}</div>
+                  )}
+                  {showPy && (
+                    <div className="font-semibold">
+                      <TonePinyin
+                        pinyin={track.comprehensionQ.answerPinyin}
+                        colorTones={toggles.colorTones}
+                      />
+                    </div>
+                  )}
+                  {toggles.showTranslation && (
+                    <div className="text-xs text-[var(--ink-muted)]">
+                      {uiLang === 'it'
+                        ? track.comprehensionQ.answerIt
+                        : track.comprehensionQ.answerEn}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Track items */}
+        <div className="space-y-3">
+          {track.items.map((it, itIdx) => {
+            const visibleLines = getVisibleLines(it);
+            const isItemActive = bookActiveItemIdx === itIdx;
+            const isRevealed = bookShowAllText || Boolean(bookRevealed[it.id]);
+
+            return (
+              <div
+                key={it.id}
+                className={`surface-card p-4 space-y-3 transition-colors ${
+                  isItemActive ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]/40' : ''
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="font-mono-ui flex h-8 min-w-[2rem] items-center justify-center rounded-lg bg-[var(--surface)] border border-[var(--border)] px-2 text-xs font-bold">
+                      {it.label}
+                    </span>
+                    {it.image && (
+                      <div className="h-14 w-16 shrink-0 overflow-hidden rounded-lg border border-[var(--border)] bg-white p-0.5">
+                        <img
+                          src={it.image}
+                          alt={it.label}
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                    )}
+                    {it.hints && it.hints.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {it.hints.map((h, hIdx) => (
+                          <span
+                            key={hIdx}
+                            className="inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-2 py-0.5 text-xs font-semibold"
+                          >
+                            {showPy && (
+                              <TonePinyin pinyin={h.pinyin} colorTones={toggles.colorTones} />
+                            )}
+                            {toggles.showHanzi && (
+                              <span className="font-hanzi text-[var(--ink-muted)]">{h.zh}</span>
+                            )}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => playSingleItem(itIdx)}
+                      className={`pressable inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold cursor-pointer ${
+                        bookPlayScope === 'item' && isItemActive
+                          ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                          : 'border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)]'
+                      }`}
+                    >
+                      {bookPlayScope === 'item' && isItemActive ? (
+                        <Square className="h-3 w-3 fill-current" />
+                      ) : (
+                        <Play className="h-3 w-3" />
+                      )}
+                      {bookPlayScope === 'item' && isItemActive
+                        ? uiLang === 'it'
+                          ? 'Stop'
+                          : 'Stop'
+                        : s.audio.listen}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={isRevealed ? 'Nascondi testo' : 'Mostra testo'}
+                      onClick={() =>
+                        setBookRevealed((prev) => ({ ...prev, [it.id]: !prev[it.id] }))
+                      }
+                      className="pressable inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+                    >
+                      {isRevealed ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                {isRevealed && (
+                  <div className="space-y-2 border-t border-[var(--border)] pt-3">
+                    {visibleLines.map((line, lIdx) => {
+                      const isLineActive = isItemActive && bookActiveLineIdx === lIdx;
+                      return (
+                        <div
+                          key={lIdx}
+                          className={`flex items-start justify-between gap-3 rounded-xl border px-3 py-2.5 ${
+                            isLineActive
+                              ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+                              : 'border-[var(--border)] bg-[var(--surface)]/70'
+                          }`}
+                        >
+                          <div className="space-y-0.5 min-w-0 flex-1">
+                            <div className="flex items-center gap-2">
+                              <span className="font-mono-ui text-[10px] font-bold uppercase text-[var(--ink-muted)]">
+                                {line.speaker} · {line.gender === 'female' ? 'F' : 'M'}
+                              </span>
+                              {line.role === 'question' && (
+                                <span className="font-mono-ui rounded bg-[var(--surface-elevated)] border border-[var(--border)] px-1.5 text-[10px] text-[var(--accent)] font-semibold">
+                                  Q
+                                </span>
+                              )}
+                              {line.role === 'answer' && (
+                                <span className="font-mono-ui rounded bg-[var(--status-known-bg)] px-1.5 text-[10px] text-[var(--status-known)] font-semibold">
+                                  A
+                                </span>
+                              )}
+                            </div>
+                            {showPy && (
+                              <div className="text-sm font-bold leading-snug">
+                                <TonePinyin
+                                  pinyin={line.pinyin}
+                                  colorTones={toggles.colorTones}
+                                />
+                              </div>
+                            )}
+                            <InteractiveSentence
+                              zh={line.zh}
+                              pinyin={line.pinyin}
+                              toggles={toggles}
+                              audioSettings={audioSettings}
+                              uiLang={uiLang}
+                              size="sm"
+                            />
+                            {toggles.showTranslation && (
+                              <div className="text-xs text-[var(--ink-muted)]">
+                                {uiLang === 'it' ? line.it : line.en}
+                              </div>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            aria-label={s.audio.listen}
+                            onClick={() => playSingleLine(itIdx, lIdx, line.zh, line.gender)}
+                            className={`pressable mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border cursor-pointer ${
+                              isLineActive && bookPlayScope === 'line'
+                                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                                : 'border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--border-strong)]'
+                            }`}
+                          >
+                            {isLineActive && bookPlayScope === 'line' ? (
+                              <Square className="h-3 w-3 fill-current" />
+                            ) : (
+                              <Volume2 className="h-3.5 w-3.5" />
+                            )}
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Bottom completion CTA */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button
+            type="button"
+            onClick={() => launch({ kind: 'hub' })}
+            className="btn-secondary px-5 text-sm"
+          >
+            {s.exercises.backToHub}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              onComplete(track.id, track.items.length, track.items.length);
+            }}
+            className="btn-primary inline-flex items-center gap-2 px-6 text-sm"
+          >
+            <CheckCircle2 className="h-4 w-4" />
+            {isCompleted
+              ? uiLang === 'it'
+                ? 'Traccia già completata ✓'
+                : 'Track completed ✓'
+              : uiLang === 'it'
+              ? 'Segna traccia come completata'
+              : 'Mark track as completed'}
+          </button>
+        </div>
       </div>
     );
   }
@@ -591,7 +1213,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     };
 
     return renderRunnerShell(
-      'Section 一 · Listening (1 word → 3 pictures)',
+      uiLang === 'it'
+        ? 'Sezione 一 · Ascolto (1 parola → 3 immagini)'
+        : 'Section 一 · Listening (1 word → 3 pictures)',
       items.length,
       idx,
       <div className="space-y-5">
@@ -710,7 +1334,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     };
 
     return renderRunnerShell(
-      `Section 二 · ${set.titleEn}`,
+      uiLang === 'it' ? `Sezione 二 · ${set.titleIt}` : `Section 二 · ${set.titleEn}`,
       set.items.length,
       checked ? set.items.length : Object.keys(matchMap).length,
       <div className="space-y-5">
@@ -829,7 +1453,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     };
 
     return renderRunnerShell(
-      'Section 三 · Listening Dialogue (M/F voices)',
+      uiLang === 'it'
+        ? 'Sezione 三 · Ascolto dialogo (voci M/F)'
+        : 'Section 三 · Listening Dialogue (M/F voices)',
       items.length,
       idx,
       <div className="space-y-5">
@@ -939,7 +1565,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     };
 
     return renderRunnerShell(
-      `Section 六 · ${set.titleEn}`,
+      uiLang === 'it' ? `Sezione 六 · ${set.titleIt}` : `Section 六 · ${set.titleEn}`,
       set.questions.length,
       checked ? set.questions.length : Object.keys(matchMap).length,
       <div className="space-y-4">
@@ -1042,7 +1668,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     };
 
     return renderRunnerShell(
-      'Section 八 · Write a sentence from picture & words (Pinyin)',
+      uiLang === 'it'
+        ? 'Sezione 八 · Scrivi una frase dall’immagine (Pinyin)'
+        : 'Section 八 · Write a sentence from picture & words (Pinyin)',
       items.length,
       idx,
       <div className="space-y-4">
@@ -1129,7 +1757,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     };
 
     return renderRunnerShell(
-      '听力.pdf Part 1 · Picture + Audio (√ / ×)',
+      uiLang === 'it'
+        ? '听力.pdf Parte 1 · Immagine + Audio (√ / ×)'
+        : '听力.pdf Part 1 · Picture + Audio (√ / ×)',
       items.length,
       idx,
       <div className="space-y-5">
@@ -1236,7 +1866,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     };
 
     return renderRunnerShell(
-      `听力.pdf Part 2 · ${item.kind === 'number' ? 'Numbers' : 'Tone Triplets'}`,
+      uiLang === 'it'
+        ? `听力.pdf Parte 2 · ${item.kind === 'number' ? 'Numeri' : 'Triplette tonali'}`
+        : `听力.pdf Part 2 · ${item.kind === 'number' ? 'Numbers' : 'Tone Triplets'}`,
       items.length,
       idx,
       <div className="space-y-5">
@@ -1328,7 +1960,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     };
 
     return renderRunnerShell(
-      `听力.pdf Part 3 · ${set.titleEn}`,
+      uiLang === 'it' ? `听力.pdf Parte 3 · ${set.titleIt}` : `听力.pdf Part 3 · ${set.titleEn}`,
       set.items.length,
       checked ? set.items.length : Object.keys(matchMap).length,
       <div className="space-y-5">
@@ -1463,7 +2095,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     };
 
     return renderRunnerShell(
-      '听力.pdf Part 4 · Listen to Sentence & Question',
+      uiLang === 'it'
+        ? '听力.pdf Parte 4 · Ascolta frase e domanda'
+        : '听力.pdf Part 4 · Listen to Sentence & Question',
       items.length,
       idx,
       <div className="space-y-5">
@@ -1583,11 +2217,13 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     };
 
     return renderRunnerShell(
-      ex.titleEn,
+      uiLang === 'it' ? ex.titleIt : ex.titleEn,
       ex.items.length,
       checked ? ex.items.length : Object.keys(catSelections).length,
       <div className="space-y-4">
-        <p className="text-sm text-[var(--ink-muted)]">{ex.instructionsEn} · {ex.instructionsIt}</p>
+        <p className="text-sm text-[var(--ink-muted)]">
+          {uiLang === 'it' ? ex.instructionsIt : ex.instructionsEn}
+        </p>
         <div className="space-y-2">
           {ex.items.map((it) => {
             const val = catSelections[it.id];
@@ -1647,6 +2283,141 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     );
   }
 
+  // Multi-collocation (e.g. L10 V2: verb -> multiple valid objects)
+  if (ex.kind === 'multi_collocation' && ex.wordBank) {
+    const isSetEqual = (picked: string[], expected: string[]) => {
+      if (picked.length !== expected.length) return false;
+      const exp = new Set(expected);
+      return picked.every((k) => exp.has(k));
+    };
+
+    const toggleKey = (itemId: string, key: string) => {
+      setCollocSelections((prev) => {
+        const cur = prev[itemId] ?? [];
+        const next = cur.includes(key) ? cur.filter((k) => k !== key) : [...cur, key];
+        return { ...prev, [itemId]: next };
+      });
+    };
+
+    const checkAll = () => {
+      let ok = 0;
+      for (const it of ex.items) {
+        const picked = collocSelections[it.id] ?? [];
+        const expected = it.acceptedCollocations ?? [];
+        if (isSetEqual(picked, expected)) ok++;
+        else onLogError(it.id, it.pinyin || it.zh || '');
+      }
+      setScore(ok);
+      setChecked(true);
+    };
+
+    return renderRunnerShell(
+      uiLang === 'it' ? ex.titleIt : ex.titleEn,
+      ex.items.length,
+      checked ? ex.items.length : Object.keys(collocSelections).length,
+      <div className="space-y-4">
+        <p className="text-sm text-[var(--ink-muted)]">
+          {uiLang === 'it' ? ex.instructionsIt : ex.instructionsEn}
+        </p>
+        <div className="space-y-3">
+          {ex.items.map((it) => {
+            const picked = collocSelections[it.id] ?? [];
+            const expected = it.acceptedCollocations ?? [];
+            const ok = checked && isSetEqual(picked, expected);
+            const bad = checked && !isSetEqual(picked, expected);
+            return (
+              <div
+                key={it.id}
+                className={`rounded-xl border p-4 space-y-3 ${
+                  ok
+                    ? 'border-[var(--status-known)] bg-[var(--status-known-bg)]/35'
+                    : bad
+                    ? 'border-[var(--status-forget)] bg-[var(--status-forget-bg)]/35'
+                    : 'border-[var(--border)] bg-[var(--surface)]'
+                }`}
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className="flex items-baseline gap-2">
+                    {showPy && (
+                      <span className="text-lg font-bold">
+                        <TonePinyin pinyin={it.pinyin || ''} colorTones={toggles.colorTones} />
+                      </span>
+                    )}
+                    {toggles.showHanzi && (
+                      <span className="font-hanzi text-lg font-bold">{it.zh}</span>
+                    )}
+                    {toggles.showTranslation && (
+                      <span className="text-xs text-[var(--ink-muted)]">
+                        ({uiLang === 'it' ? it.promptIt : it.promptEn})
+                      </span>
+                    )}
+                  </div>
+                  <span className="font-mono-ui text-xs text-[var(--ink-muted)]">
+                    {picked.length} {uiLang === 'it' ? 'selez.' : 'selected'}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {ex.wordBank!.map((wb) => {
+                    const isPicked = picked.includes(wb.key);
+                    const isExpected = expected.includes(wb.key);
+                    let cls =
+                      'border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:border-[var(--accent)]';
+                    if (checked) {
+                      if (isPicked && isExpected) {
+                        cls =
+                          'border-[var(--status-known)] bg-[var(--status-known-bg)] text-[var(--status-known)] font-bold';
+                      } else if (isPicked && !isExpected) {
+                        cls =
+                          'border-[var(--status-forget)] bg-[var(--status-forget-bg)] text-[var(--status-forget)] line-through';
+                      } else if (!isPicked && isExpected) {
+                        cls =
+                          'border-dashed border-[var(--status-known)] bg-[var(--surface-elevated)] text-[var(--status-known)]';
+                      } else {
+                        cls = 'opacity-45 border-[var(--border)] bg-[var(--surface)]';
+                      }
+                    } else if (isPicked) {
+                      cls = 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]';
+                    }
+                    return (
+                      <button
+                        key={wb.key}
+                        type="button"
+                        disabled={checked}
+                        onClick={() => toggleKey(it.id, wb.key)}
+                        className={`pressable inline-flex h-10 items-center gap-1.5 rounded-xl border px-3 text-sm font-medium cursor-pointer ${cls}`}
+                      >
+                        <span className="font-mono-ui text-[11px] opacity-75">{wb.key}.</span>
+                        {showPy && <span>{wb.pinyin}</span>}
+                        {toggles.showHanzi && <span className="font-hanzi">{wb.zh}</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="flex justify-end">
+          {!checked ? (
+            <button type="button" onClick={checkAll} className="btn-primary px-6 text-sm">
+              {s.exercises.check}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => finishRun(ex.id, score, ex.items.length)}
+              className="btn-primary px-6 text-sm"
+            >
+              {s.exercises.finish} →
+            </button>
+          )}
+        </div>
+      </div>,
+      ex.id,
+      ex.grammarRefId,
+    );
+  }
+
   // Matching runs all items together
   if (ex.kind === 'matching') {
     const rightOptions = ex.items.map((it) => it.right || '');
@@ -1661,11 +2432,13 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     };
 
     return renderRunnerShell(
-      ex.titleEn,
+      uiLang === 'it' ? ex.titleIt : ex.titleEn,
       ex.items.length,
       checked ? ex.items.length : Object.keys(matchMap).length,
       <div className="space-y-4">
-        <p className="text-sm text-[var(--ink-muted)]">{ex.instructionsEn}</p>
+        <p className="text-sm text-[var(--ink-muted)]">
+          {uiLang === 'it' ? ex.instructionsIt : ex.instructionsEn}
+        </p>
         <div className="space-y-2">
           {ex.items.map((it) => {
             const val = matchMap[it.id] ?? '';
@@ -1758,7 +2531,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
       : !!pinyinAns.trim();
 
   return renderRunnerShell(
-    ex.titleEn,
+    uiLang === 'it' ? ex.titleIt : ex.titleEn,
     ex.items.length,
     idx,
     <div className="space-y-5">
@@ -1766,10 +2539,18 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
         renderSetBar(EXAM_SEC_4_FILL_SETS.length, runner.setIdx, 'exam-sec-4', (i) =>
           launch({ kind: 'exam4', setIdx: i }),
         )}
-      {ex.kind === 'translate_pinyin' || toggles.showTranslation ? (
-        <div className="space-y-1">
-          <div className="text-sm font-medium">{item.promptEn}</div>
-          <div className="text-xs text-[var(--ink-muted)]">{item.promptIt}</div>
+      {ex.kind === 'pinyin_from_hanzi' ? (
+        <p className="text-xs text-[var(--ink-muted)]">
+          {uiLang === 'it' ? ex.instructionsIt : ex.instructionsEn}
+        </p>
+      ) : ex.kind === 'translate_pinyin' ||
+        ex.kind === 'dialogue_complete' ||
+        ex.kind === 'picture_describe' ||
+        toggles.showTranslation ? (
+        <div className="space-y-0.5">
+          <div className="text-sm font-medium">
+            {uiLang === 'it' ? item.promptIt : item.promptEn}
+          </div>
         </div>
       ) : (
         <p className="text-xs text-[var(--ink-muted)]">
@@ -1909,6 +2690,174 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
               </button>
             )}
           </div>
+        </div>
+      )}
+
+      {/* pinyin_from_hanzi */}
+      {ex.kind === 'pinyin_from_hanzi' && (
+        <div className="space-y-4">
+          <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center">
+            {item.promptMode === 'image' && item.image ? (
+              <div className="w-56 aspect-[4/3] overflow-hidden rounded-xl border border-[var(--border)] bg-white p-2">
+                <img src={item.image} alt="" className="h-full w-full object-contain" />
+              </div>
+            ) : item.promptMode === 'meaning' ? (
+              <div className="space-y-1">
+                <div className="text-2xl font-bold">
+                  {uiLang === 'it' ? item.promptIt : item.promptEn}
+                </div>
+                <div className="text-xs text-[var(--ink-muted)]">
+                  {uiLang === 'it' ? item.promptEn : item.promptIt}
+                </div>
+              </div>
+            ) : (
+              <div className="font-hanzi text-5xl font-bold leading-none py-2">{item.zh}</div>
+            )}
+            {checked && (item.zh || item.displayAnswerZh) && (
+              <AudioButton
+                text={item.zh || item.displayAnswerZh || ''}
+                settings={audioSettings}
+                uiLang={uiLang}
+                compact
+              />
+            )}
+          </div>
+          <PinyinInput
+            value={pinyinAns}
+            onChange={setPinyinAns}
+            onSubmit={!checked && canCheck ? handleCheckStep : undefined}
+            disabled={checked}
+          />
+        </div>
+      )}
+
+      {/* dialogue_complete */}
+      {ex.kind === 'dialogue_complete' && (
+        <div className="space-y-4">
+          {item.image && (
+            <div className="mx-auto w-full max-w-[260px] aspect-[4/3] overflow-hidden rounded-xl border border-[var(--border)] bg-white p-2">
+              <img src={item.image} alt="" className="h-full w-full object-contain" />
+            </div>
+          )}
+          <div className="space-y-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+            {item.dialogueTurns?.map((turn, tIdx) => (
+              <div
+                key={tIdx}
+                className={`rounded-xl border p-3 ${
+                  turn.isBlank
+                    ? checked
+                      ? 'border-[var(--status-known)] bg-[var(--status-known-bg)]/35'
+                      : 'border-dashed border-[var(--accent)] bg-[var(--accent-soft)]'
+                    : 'border-[var(--border)] bg-[var(--surface-elevated)]'
+                }`}
+              >
+                <div className="font-mono-ui text-[10px] font-bold uppercase text-[var(--ink-muted)] mb-1">
+                  {turn.speaker}
+                  {turn.gender ? ` · ${turn.gender === 'female' ? 'F' : 'M'}` : ''}
+                </div>
+                {turn.isBlank && !checked ? (
+                  <div className="font-mono-ui text-sm font-semibold text-[var(--accent)]">
+                    ____________________
+                  </div>
+                ) : (
+                  <div className="space-y-0.5">
+                    {showPy && (
+                      <div className="text-sm font-bold">
+                        <TonePinyin pinyin={turn.pinyin} colorTones={toggles.colorTones} />
+                      </div>
+                    )}
+                    <InteractiveSentence
+                      zh={turn.zh}
+                      pinyin={turn.pinyin}
+                      toggles={toggles}
+                      audioSettings={audioSettings}
+                      uiLang={uiLang}
+                      size="sm"
+                    />
+                    {toggles.showTranslation && (
+                      <div className="text-xs text-[var(--ink-muted)]">
+                        {uiLang === 'it' ? turn.it : turn.en}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+          {checked && item.dialogueTurns && item.dialogueTurns.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setPlayingLine(0);
+                speakDialogue(
+                  item.dialogueTurns!.map((t) => ({
+                    text: t.zh,
+                    gender: t.gender ?? 'female',
+                  })),
+                  audioSettings,
+                  () => {},
+                  () => setPlayingLine(-1),
+                );
+              }}
+              className="btn-secondary inline-flex items-center gap-2 px-4 text-xs"
+            >
+              {playingLine >= 0 ? (
+                <Volume2 className="h-3.5 w-3.5" />
+              ) : (
+                <Play className="h-3.5 w-3.5" />
+              )}
+              {uiLang === 'it' ? 'Ascolta dialogo completo (M/F)' : 'Play full dialogue (M/F)'}
+            </button>
+          )}
+          <PinyinInput
+            value={pinyinAns}
+            onChange={setPinyinAns}
+            onSubmit={!checked && canCheck ? handleCheckStep : undefined}
+            disabled={checked}
+          />
+        </div>
+      )}
+
+      {/* picture_describe */}
+      {ex.kind === 'picture_describe' && (
+        <div className="space-y-4">
+          <div className="flex flex-col sm:flex-row gap-4 items-center">
+            {item.image && (
+              <div className="w-full sm:w-56 aspect-[4/3] shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-white p-2">
+                <img src={item.image} alt="" className="h-full w-full object-contain" />
+              </div>
+            )}
+            <div className="space-y-2 flex-1">
+              {item.requiredWords && item.requiredWords.length > 0 && (
+                <>
+                  <div className="text-[11px] font-mono-ui uppercase text-[var(--ink-muted)]">
+                    {s.exercises.requiredWords}:
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {item.requiredWords.map((w, wIdx) => (
+                      <span
+                        key={wIdx}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-sm font-semibold"
+                      >
+                        {showPy && (
+                          <TonePinyin pinyin={w.pinyin} colorTones={toggles.colorTones} />
+                        )}
+                        {toggles.showHanzi && (
+                          <span className="font-hanzi text-xs text-[var(--ink-muted)]">{w.zh}</span>
+                        )}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+          <PinyinInput
+            value={pinyinAns}
+            onChange={setPinyinAns}
+            onSubmit={!checked && canCheck ? handleCheckStep : undefined}
+            disabled={checked}
+          />
         </div>
       )}
 

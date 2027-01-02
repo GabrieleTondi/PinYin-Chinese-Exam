@@ -51,6 +51,14 @@ for (const fn of fs.readdirSync(lessonsDir).sort()) {
     const p = path.join(root, 'public', s.replace(/^\.\//, ''));
     if (!fs.existsSync(p)) missingImages.push(`${fn}: ${s}`);
   }
+  for (const ex of data.exercises || []) {
+    for (const it of ex.items || []) {
+      if (it.image) {
+        const p = path.join(root, 'public', it.image.replace(/^\.\//, ''));
+        if (!fs.existsSync(p)) missingImages.push(`${fn} (${ex.id}/${it.id}): ${it.image}`);
+      }
+    }
+  }
 }
 
 // Check examSets image refs
@@ -58,6 +66,27 @@ const examSrc = fs.readFileSync(path.join(root, 'src', 'data', 'examSets.ts'), '
 for (const m of examSrc.matchAll(/\.\/photo\/[^'"]+/g)) {
   const p = path.join(root, 'public', m[0].replace(/^\.\//, ''));
   if (!fs.existsSync(p)) missingImages.push(`examSets.ts: ${m[0]}`);
+}
+
+// Check textbookListening.ts image refs and F/M audio coverage
+let missingAudioTextbook = [];
+const tbPath = path.join(root, 'src', 'data', 'textbookListening.ts');
+if (fs.existsSync(tbPath)) {
+  const tbSrc = fs.readFileSync(tbPath, 'utf8');
+  for (const m of tbSrc.matchAll(/\.\/photo\/[^'"]+/g)) {
+    const p = path.join(root, 'public', m[0].replace(/^\.\//, ''));
+    if (!fs.existsSync(p)) missingImages.push(`textbookListening.ts: ${m[0]}`);
+  }
+  if (audioManifest) {
+    for (const m of tbSrc.matchAll(/\b(?:zh|answerZh):\s*(['"])(.*?)\1/g)) {
+      const val = m[2].replace(/\s+/g, ' ').trim();
+      if (!/[\u4e00-\u9fff]/.test(val)) continue;
+      const entry = audioManifest[val];
+      const hasF = entry && (entry.xiaoxiao || entry.xiaoyi);
+      const hasM = entry && (entry.yunxi || entry.yunyang);
+      if (!hasF || !hasM) missingAudioTextbook.push(val);
+    }
+  }
 }
 
 // Verify all MP3 files referenced by audioManifest exist and are non-empty (>500 bytes)
@@ -84,7 +113,8 @@ console.log(`Missing strokes in vocab: ${missingStrokes.size}`, Array.from(missi
 console.log(`Missing charDict entries in vocab: ${missingChars.size}`, Array.from(missingChars).join(''));
 console.log(`Audio manifest texts: ${audioManifest ? Object.keys(audioManifest).length : 0}, MP3 refs: ${totalAudioFiles}`);
 console.log(`Vocab missing F/M audio: ${missingAudioVocab.length}`, missingAudioVocab.slice(0, 10));
+console.log(`Textbook listening missing F/M audio: ${missingAudioTextbook.length}`, missingAudioTextbook.slice(0, 10));
 console.log(`Missing/empty MP3 files: ${missingAudioFiles.length}`, missingAudioFiles.slice(0, 10));
 
-if (errors > 0 || missingImages.length > 0 || missingAudioVocab.length > 0 || missingAudioFiles.length > 0) process.exit(1);
+if (errors > 0 || missingImages.length > 0 || missingAudioVocab.length > 0 || missingAudioTextbook.length > 0 || missingAudioFiles.length > 0) process.exit(1);
 console.log('DATA INTEGRITY: PASS');
