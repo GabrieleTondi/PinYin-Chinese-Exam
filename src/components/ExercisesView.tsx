@@ -205,7 +205,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     const examCards = [
       {
         id: 'exam-sec-1',
-        num: '一',
+        num: 'I',
         area: 'Listening',
         titleIt: 'Ascolta la parola → scegli 1 di 3 immagini',
         titleEn: 'Listen to word → choose 1 of 3 pictures',
@@ -217,7 +217,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
       },
       {
         id: 'exam-sec-2',
-        num: '二',
+        num: 'II',
         area: 'Listening',
         titleIt: 'Ascolta 5 frasi → abbina 5 immagini',
         titleEn: 'Match 5 sentences to 5 pictures',
@@ -230,7 +230,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
       },
       {
         id: 'exam-sec-3',
-        num: '三',
+        num: 'III',
         area: 'Listening',
         titleIt: 'Ascolta dialogo (M/F) e domanda → scelta multipla',
         titleEn: 'Listen to dialogue & question → MC',
@@ -242,9 +242,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
       },
       {
         id: 'exam-sec-4',
-        num: '四',
+        num: 'IV',
         area: 'R & W',
-        titleIt: 'Riempimento spazi da banca parole (选词填空)',
+        titleIt: 'Riempimento spazi da banca parole (L1–14)',
         titleEn: 'Choose right word for blanks (L1–14)',
         meta: `${sec4Total} items · ${EXAM_SEC_4_FILL_SETS.length} set`,
         badge: (() => {
@@ -255,7 +255,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
       },
       {
         id: 'exam-sec-5',
-        num: '五',
+        num: 'V',
         area: 'R & W',
         titleIt: 'Posizione della parola A / B / C (L1–14)',
         titleEn: 'Choose where word in brackets belongs',
@@ -267,7 +267,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
       },
       {
         id: 'exam-sec-6',
-        num: '六',
+        num: 'VI',
         area: 'R & W',
         titleIt: 'Abbina 5 domande alle 5 risposte (dialoghi)',
         titleEn: 'Match 5 questions to 5 answers',
@@ -280,7 +280,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
       },
       {
         id: 'exam-sec-7',
-        num: '七',
+        num: 'VII',
         area: 'R & W',
         titleIt: 'Domanda sulla parte sottolineata (Pinyin)',
         titleEn: 'Write question for underlined part (L1–14)',
@@ -292,7 +292,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
       },
       {
         id: 'exam-sec-8',
-        num: '八',
+        num: 'VIII',
         area: 'R & W',
         titleIt: 'Scrivi una frase per l’immagine in Pinyin',
         titleEn: 'Write a sentence from picture & words',
@@ -328,7 +328,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
               >
                 <div className="flex w-full items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-hanzi flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ink)] text-sm font-bold text-[var(--bg)]">
+                    <span className="font-mono-ui flex h-8 min-w-8 px-2 text-xs items-center justify-center rounded-lg bg-[var(--ink)] font-bold text-[var(--bg)]">
                       {c.num}
                     </span>
                     <span className="font-mono-ui text-[11px] uppercase text-[var(--ink-muted)]">
@@ -1214,8 +1214,8 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
 
     return renderRunnerShell(
       uiLang === 'it'
-        ? 'Sezione 一 · Ascolto (1 parola → 3 immagini)'
-        : 'Section 一 · Listening (1 word → 3 pictures)',
+        ? 'Sezione I · Ascolto (1 parola → 3 immagini)'
+        : 'Section I · Listening (1 word → 3 pictures)',
       items.length,
       idx,
       <div className="space-y-5">
@@ -1334,7 +1334,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     };
 
     return renderRunnerShell(
-      uiLang === 'it' ? `Sezione 二 · ${set.titleIt}` : `Section 二 · ${set.titleEn}`,
+      uiLang === 'it' ? `Sezione II · ${set.titleIt}` : `Section II · ${set.titleEn}`,
       set.items.length,
       checked ? set.items.length : Object.keys(matchMap).length,
       <div className="space-y-5">
@@ -1454,8 +1454,8 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
 
     return renderRunnerShell(
       uiLang === 'it'
-        ? 'Sezione 三 · Ascolto dialogo (voci M/F)'
-        : 'Section 三 · Listening Dialogue (M/F voices)',
+        ? 'Sezione III · Ascolto dialogo (voci M/F)'
+        : 'Section III · Listening Dialogue (M/F voices)',
       items.length,
       idx,
       <div className="space-y-5">
@@ -1565,7 +1565,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     };
 
     return renderRunnerShell(
-      uiLang === 'it' ? `Sezione 六 · ${set.titleIt}` : `Section 六 · ${set.titleEn}`,
+      uiLang === 'it' ? `Sezione VI · ${set.titleIt}` : `Section VI · ${set.titleEn}`,
       set.questions.length,
       checked ? set.questions.length : Object.keys(matchMap).length,
       <div className="space-y-4">
@@ -1669,8 +1669,8 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
 
     return renderRunnerShell(
       uiLang === 'it'
-        ? 'Sezione 八 · Scrivi una frase dall’immagine (Pinyin)'
-        : 'Section 八 · Write a sentence from picture & words (Pinyin)',
+        ? 'Sezione VIII · Scrivi una frase dall’immagine (Pinyin)'
+        : 'Section VIII · Write a sentence from picture & words (Pinyin)',
       items.length,
       idx,
       <div className="space-y-4">

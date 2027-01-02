@@ -17,6 +17,126 @@ $stateTmpPath = Join-Path $rootDir 'progressi.json.tmp'
 $baseUrl = "http://localhost:$Port/"
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $maxPostBytes = 5 * 1024 * 1024
+$githubRepo = 'GabrieleTondi/PinYin-Chinese-Exam'
+$githubLatestApi = "https://api.github.com/repos/$githubRepo/releases/latest"
+$portableAssetName = 'PinyinStudio-Portable-Offline.zip'
+$allowedDownloadPrefix = "https://github.com/$githubRepo/releases/download/"
+$updaterUserAgent = 'PinyinStudio-Portable-Updater'
+$versionJsonPath = Join-Path $distDir 'version.json'
+$stateBakPath = Join-Path $rootDir 'progressi.json.bak'
+$updateTmpDir = Join-Path $rootDir '_update_tmp'
+$distNewDir = Join-Path $rootDir 'dist_new'
+$distOldDir = Join-Path $rootDir 'dist_old'
+
+try {
+    [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor [System.Net.SecurityProtocolType]::Tls12
+} catch {}
+
+function Get-LocalAppVersion {
+    if (Test-Path -LiteralPath $versionJsonPath) {
+        try {
+            $raw = [System.IO.File]::ReadAllText($versionJsonPath, $utf8NoBom)
+            $obj = ConvertFrom-Json -InputObject $raw -ErrorAction Stop
+            if ($null -ne $obj -and $obj.version) {
+                return ([string]$obj.version).Trim()
+            }
+        } catch {}
+    }
+    return $null
+}
+
+function Escape-JsonString([string]$s) {
+    if ($null -eq $s) { return '' }
+    return $s.Replace('\', '\\').Replace('"', '\"').Replace("`r", '\r').Replace("`n", '\n').Replace("`t", '\t')
+}
+
+function Get-LatestReleaseInfo {
+    $req = [System.Net.HttpWebRequest]::Create($githubLatestApi)
+    $req.Method = 'GET'
+    $req.UserAgent = $updaterUserAgent
+    $req.Accept = 'application/vnd.github+json'
+    $req.Timeout = 5000
+    $req.ReadWriteTimeout = 5000
+    $resp = $req.GetResponse()
+    try {
+        $sr = New-Object System.IO.StreamReader($resp.GetResponseStream(), $utf8NoBom)
+        try {
+            $json = $sr.ReadToEnd()
+        } finally {
+            $sr.Dispose()
+        }
+    } finally {
+        $resp.Close()
+    }
+    $rel = ConvertFrom-Json -InputObject $json -ErrorAction Stop
+    $tag = if ($rel.tag_name) { ([string]$rel.tag_name).Trim() } else { '' }
+    $htmlUrl = if ($rel.html_url -and ([string]$rel.html_url).StartsWith("https://github.com/$githubRepo/")) { [string]$rel.html_url } else { "https://github.com/$githubRepo/releases/latest" }
+    $relName = if ($rel.name) { [string]$rel.name } else { $tag }
+    $publishedAt = if ($rel.published_at) { [string]$rel.published_at } else { '' }
+    $assetUrl = $null
+    if ($null -ne $rel.assets) {
+        foreach ($a in $rel.assets) {
+            if ($a.name -eq $portableAssetName -and $a.browser_download_url -and ([string]$a.browser_download_url).StartsWith($allowedDownloadPrefix)) {
+                $assetUrl = [string]$a.browser_download_url
+                break
+            }
+        }
+    }
+    return @{
+        tag = $tag
+        htmlUrl = $htmlUrl
+        name = $relName
+        publishedAt = $publishedAt
+        assetUrl = $assetUrl
+    }
+}
+
+function Test-AllowedOrigin {
+    param([System.Net.HttpListenerRequest]$Request)
+    $origin = $Request.Headers['Origin']
+    if ([string]::IsNullOrWhiteSpace($origin)) { return $true }
+    $ok1 = "http://localhost:$Port"
+    $ok2 = "http://127.0.0.1:$Port"
+    return ($origin -eq $ok1) -or ($origin -eq $ok2)
+}
+
+function Download-FileStreaming {
+    param(
+        [string]$Url,
+        [string]$DestPath,
+        [int]$TimeoutMs = 120000
+    )
+    $req = [System.Net.HttpWebRequest]::Create($Url)
+    $req.Method = 'GET'
+    $req.UserAgent = $updaterUserAgent
+    $req.AllowAutoRedirect = $true
+    $req.Timeout = $TimeoutMs
+    $req.ReadWriteTimeout = $TimeoutMs
+    $resp = $req.GetResponse()
+    try {
+        $inStream = $resp.GetResponseStream()
+        $outStream = [System.IO.File]::Create($DestPath)
+        try {
+            $buf = New-Object byte[] 65536
+            while (($n = $inStream.Read($buf, 0, $buf.Length)) -gt 0) {
+                $outStream.Write($buf, 0, $n)
+            }
+        } finally {
+            $outStream.Dispose()
+            $inStream.Dispose()
+        }
+    } finally {
+        $resp.Close()
+    }
+}
+
+function Remove-DirSafe([string]$PathToRemove) {
+    if (Test-Path -LiteralPath $PathToRemove) {
+        try {
+            Remove-Item -LiteralPath $PathToRemove -Recurse -Force -ErrorAction SilentlyContinue
+        } catch {}
+    }
+}
 
 if (-not (Test-Path (Join-Path $distDir 'index.html'))) {
     Write-Host "[ERRORE] Cartella dist mancante o incompleta in: $distDir" -ForegroundColor Red
@@ -123,7 +243,120 @@ try {
             $rawPath = $request.Url.AbsolutePath
 
             if ($rawPath -eq '/api/ping') {
-                Send-Json -Response $response -StatusCode 200 -JsonText '{"ok":true,"portable":true}'
+                Send-Json -Response $response -StatusCode 200 -JsonText '{"ok":true,"portable":true,"canSelfUpdate":true}'
+                continue
+            }
+
+            if ($rawPath -eq '/api/update/check') {
+                if ($method -ne 'GET' -and $method -ne 'HEAD') {
+                    Send-Json -Response $response -StatusCode 405 -JsonText '{"ok":false,"error":"Metodo non consentito"}'
+                    continue
+                }
+                $curVer = Get-LocalAppVersion
+                $curVerJson = if ($curVer) { '"' + (Escape-JsonString $curVer) + '"' } else { 'null' }
+                try {
+                    $info = Get-LatestReleaseInfo
+                    $hasAssetJson = if ($info.assetUrl) { 'true' } else { 'false' }
+                    $payload = '{"ok":true,"currentVersion":' + $curVerJson +
+                        ',"latestVersion":"' + (Escape-JsonString $info.tag) +
+                        '","hasAsset":' + $hasAssetJson +
+                        ',"releaseUrl":"' + (Escape-JsonString $info.htmlUrl) +
+                        '","releaseName":"' + (Escape-JsonString $info.name) +
+                        '","publishedAt":"' + (Escape-JsonString $info.publishedAt) + '"}'
+                    Send-Json -Response $response -StatusCode 200 -JsonText $payload
+                } catch {
+                    $errMsg = Escape-JsonString $_.Exception.Message
+                    $payload = '{"ok":false,"offline":true,"currentVersion":' + $curVerJson + ',"error":"' + $errMsg + '"}'
+                    Send-Json -Response $response -StatusCode 200 -JsonText $payload
+                }
+                continue
+            }
+
+            if ($rawPath -eq '/api/update/apply') {
+                if ($method -ne 'POST') {
+                    Send-Json -Response $response -StatusCode 405 -JsonText '{"ok":false,"error":"Metodo non consentito"}'
+                    continue
+                }
+                if (-not (Test-AllowedOrigin -Request $request)) {
+                    Send-Json -Response $response -StatusCode 403 -JsonText '{"ok":false,"error":"Origin non consentita"}'
+                    continue
+                }
+                try {
+                    $info = Get-LatestReleaseInfo
+                    if (-not $info.assetUrl -or -not $info.assetUrl.StartsWith($allowedDownloadPrefix)) {
+                        Send-Json -Response $response -StatusCode 404 -JsonText '{"ok":false,"error":"Asset portatile non trovato nella release"}'
+                        continue
+                    }
+
+                    Remove-DirSafe $updateTmpDir
+                    $null = New-Item -ItemType Directory -Path $updateTmpDir -Force
+                    $zipPath = Join-Path $updateTmpDir 'release.zip'
+                    $extractDir = Join-Path $updateTmpDir 'extracted'
+
+                    Download-FileStreaming -Url $info.assetUrl -DestPath $zipPath -TimeoutMs 120000
+
+                    Add-Type -AssemblyName System.IO.Compression.FileSystem
+                    [System.IO.Compression.ZipFile]::ExtractToDirectory($zipPath, $extractDir)
+
+                    $subRoot = Join-Path $extractDir 'PinyinStudio-Portable'
+                    $payloadRoot = if (Test-Path -LiteralPath (Join-Path $subRoot 'dist\index.html')) { $subRoot } else { $extractDir }
+                    $newDistSrc = Join-Path $payloadRoot 'dist'
+                    if (-not (Test-Path -LiteralPath (Join-Path $newDistSrc 'index.html'))) {
+                        Remove-DirSafe $updateTmpDir
+                        Send-Json -Response $response -StatusCode 500 -JsonText '{"ok":false,"error":"Pacchetto estratto non valido (dist/index.html mancante)"}'
+                        continue
+                    }
+
+                    # Safety backup of progressi.json (never overwrite progressi.json)
+                    if (Test-Path -LiteralPath $statePath) {
+                        Copy-Item -LiteralPath $statePath -Destination $stateBakPath -Force
+                    }
+
+                    # Atomic swap of dist/
+                    Remove-DirSafe $distNewDir
+                    Remove-DirSafe $distOldDir
+                    Move-Item -LiteralPath $newDistSrc -Destination $distNewDir -Force
+                    if (Test-Path -LiteralPath $distDir) {
+                        Move-Item -LiteralPath $distDir -Destination $distOldDir -Force
+                    }
+                    try {
+                        Move-Item -LiteralPath $distNewDir -Destination $distDir -Force
+                    } catch {
+                        if (Test-Path -LiteralPath $distOldDir) {
+                            Move-Item -LiteralPath $distOldDir -Destination $distDir -Force
+                        }
+                        Remove-DirSafe $distNewDir
+                        Remove-DirSafe $updateTmpDir
+                        $errMsg = Escape-JsonString $_.Exception.Message
+                        Send-Json -Response $response -StatusCode 500 -JsonText ('{"ok":false,"error":"Errore sostituzione dist: ' + $errMsg + '"}')
+                        continue
+                    }
+                    Remove-DirSafe $distOldDir
+
+                    # Best-effort update of launcher scripts & helper files
+                    $helperFiles = @('LEGGIMI.txt', 'Avvia.bat', 'Avvia.command', 'bin\server-win.ps1', 'bin\server-unix.py')
+                    foreach ($relFile in $helperFiles) {
+                        $srcFile = Join-Path $payloadRoot $relFile
+                        $dstFile = Join-Path $rootDir $relFile
+                        if (Test-Path -LiteralPath $srcFile -PathType Leaf) {
+                            try {
+                                $dstParent = Split-Path -Parent $dstFile
+                                if (-not (Test-Path -LiteralPath $dstParent)) {
+                                    $null = New-Item -ItemType Directory -Path $dstParent -Force
+                                }
+                                Copy-Item -LiteralPath $srcFile -Destination $dstFile -Force
+                            } catch {}
+                        }
+                    }
+
+                    Remove-DirSafe $updateTmpDir
+                    $verEsc = Escape-JsonString $info.tag
+                    Send-Json -Response $response -StatusCode 200 -JsonText ('{"ok":true,"version":"' + $verEsc + '"}')
+                } catch {
+                    Remove-DirSafe $updateTmpDir
+                    $errMsg = Escape-JsonString $_.Exception.Message
+                    Send-Json -Response $response -StatusCode 500 -JsonText ('{"ok":false,"error":"' + $errMsg + '"}')
+                }
                 continue
             }
 

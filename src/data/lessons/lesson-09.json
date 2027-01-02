@@ -85,6 +85,24 @@
       ]
     },
     {
+      "id": "v09-tiaowu",
+      "hanzi": "跳舞",
+      "pinyin": "tiàowǔ",
+      "pos": "v.",
+      "meaningEn": "to dance",
+      "meaningIt": "ballare",
+      "category": "hobbies",
+      "lesson": 9,
+      "examples": [
+        {
+          "zh": "她喜欢跳舞。",
+          "pinyin": "Tā xǐhuan tiàowǔ.",
+          "en": "She likes dancing.",
+          "it": "Le piace ballare."
+        }
+      ]
+    },
+    {
       "id": "v09-taijiquan",
       "hanzi": "太极拳",
       "pinyin": "tàijíquán",

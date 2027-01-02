@@ -39,7 +39,6 @@ import {
   gradeExamSimulation,
   LISTENING_SECTIONS,
   RW_SECTIONS,
-  SECTION_CN_NUM,
   type ExamAnswers,
   type ExamGradingResult,
   type GeneratedExamSimulation,
@@ -410,7 +409,7 @@ export const ExamSimulationView: React.FC<ExamSimulationViewProps> = ({
           </div>
         </section>
 
-        {/* Official Exam Blueprint (Sections 一–八) */}
+        {/* Official Exam Blueprint (Sections I–VIII) */}
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Part 1: Listening (I–III) */}
           <div className="lg:col-span-5 space-y-3">
@@ -427,13 +426,10 @@ export const ExamSimulationView: React.FC<ExamSimulationViewProps> = ({
               {LISTENING_SECTIONS.map((id) => (
                 <div key={id} className="surface-card p-4 space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="font-hanzi text-sm font-bold leading-snug">
-                      {es.sections[id].titleZh}
+                    <span className="text-sm font-semibold leading-snug">
+                      {es.sections[id].title}
                     </span>
                   </div>
-                  <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
-                    {es.sections[id].desc}
-                  </p>
                   <div className="pt-1 font-mono-ui text-[11px] text-[var(--accent)] font-medium">
                     {drawText(id)}
                   </div>
@@ -459,12 +455,9 @@ export const ExamSimulationView: React.FC<ExamSimulationViewProps> = ({
                   key={id}
                   className={`surface-card p-4 space-y-1.5 ${id === 'IV' ? 'sm:col-span-2' : ''}`}
                 >
-                  <div className="font-hanzi text-sm font-bold leading-snug">
-                    {es.sections[id].titleZh}
+                  <div className="text-sm font-semibold leading-snug">
+                    {es.sections[id].title}
                   </div>
-                  <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
-                    {es.sections[id].desc}
-                  </p>
                   <div className="pt-1 font-mono-ui text-[11px] text-[var(--accent)] font-medium">
                     {drawText(id)}
                   </div>
@@ -1261,7 +1254,7 @@ export const ExamSimulationView: React.FC<ExamSimulationViewProps> = ({
                         : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
                     }`}
                   >
-                    <span className="font-hanzi text-sm">{SECTION_CN_NUM[id]}</span>
+                    <span className="font-mono-ui text-xs font-bold">{id}</span>
                     <span className="font-mono-ui text-[10px] tabular-nums opacity-90">
                       {ansCount}/{tot}
                     </span>
@@ -1297,10 +1290,9 @@ export const ExamSimulationView: React.FC<ExamSimulationViewProps> = ({
           <div className="font-mono-ui text-[11px] uppercase tracking-wide text-[var(--ink-muted)]">
             {LISTENING_SECTIONS.includes(activeSection) ? es.partListening : es.partRW}
           </div>
-          <h2 className="font-hanzi text-lg sm:text-xl font-bold leading-snug">
-            {es.sections[activeSection].titleZh}
+          <h2 className="text-lg sm:text-xl font-bold leading-snug">
+            {es.sections[activeSection].title}
           </h2>
-          <p className="text-sm text-[var(--ink-muted)]">{es.sections[activeSection].desc}</p>
           <p className="text-[11px] font-mono-ui text-[var(--ink-muted)] pt-0.5">
             {es.noTranslationHint}
           </p>
@@ -1319,7 +1311,7 @@ export const ExamSimulationView: React.FC<ExamSimulationViewProps> = ({
             >
               <ArrowLeft className="h-4 w-4" />
               <span>
-                {es.prevSection} ({SECTION_CN_NUM[prevSec]})
+                {es.prevSection} ({prevSec})
               </span>
             </button>
           ) : (
@@ -1333,7 +1325,7 @@ export const ExamSimulationView: React.FC<ExamSimulationViewProps> = ({
               className="btn-primary inline-flex items-center gap-2 px-5 text-sm"
             >
               <span>
-                {es.nextSection} ({SECTION_CN_NUM[nextSec]})
+                {es.nextSection} ({nextSec})
               </span>
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -2045,7 +2037,7 @@ export const ExamSimulationView: React.FC<ExamSimulationViewProps> = ({
               <div className="font-mono-ui text-2xl sm:text-3xl font-bold tabular-nums mt-1">
                 {grading.listeningCorrect}/{grading.listeningTotal}
               </div>
-              <div className="font-mono-ui text-xs text-[var(--ink-muted)]">一–三</div>
+              <div className="font-mono-ui text-xs text-[var(--ink-muted)]">Sections I–III</div>
             </div>
             <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
               <div className="font-mono-ui text-[11px] uppercase text-[var(--ink-muted)]">
@@ -2054,7 +2046,7 @@ export const ExamSimulationView: React.FC<ExamSimulationViewProps> = ({
               <div className="font-mono-ui text-2xl sm:text-3xl font-bold tabular-nums mt-1">
                 {grading.rwCorrect}/{grading.rwTotal}
               </div>
-              <div className="font-mono-ui text-xs text-[var(--ink-muted)]">四–八</div>
+              <div className="font-mono-ui text-xs text-[var(--ink-muted)]">Sections IV–VIII</div>
             </div>
           </div>
         </section>
@@ -2082,7 +2074,7 @@ export const ExamSimulationView: React.FC<ExamSimulationViewProps> = ({
                       : 'border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink-muted)] hover:text-[var(--ink)]'
                   }`}
                 >
-                  <span className="font-hanzi text-sm">{SECTION_CN_NUM[id]}</span>
+                  <span className="font-mono-ui text-xs font-bold">{id}</span>
                   <span className="font-mono-ui text-[10px] tabular-nums">
                     {sc.correct}/{sc.total}
                   </span>

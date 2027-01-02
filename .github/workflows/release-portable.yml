@@ -25,7 +25,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verify:data
-      - run: npm run package:portable
       - name: Determine release tag
         id: tag
         run: |
@@ -34,6 +33,9 @@ jobs:
           else
             echo "name=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
           fi
+      - run: npm run package:portable
+        env:
+          VITE_APP_VERSION: ${{ steps.tag.outputs.name }}
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:

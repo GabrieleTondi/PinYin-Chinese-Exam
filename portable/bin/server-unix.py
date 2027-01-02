@@ -10,16 +10,24 @@ import json
 import mimetypes
 import os
 import re
+import shutil
 import socket
 import sys
 import urllib.parse
 import urllib.request
 import webbrowser
+import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 MAX_POST_BYTES = 5 * 1024 * 1024
 PORTABLE_META = '<meta name="pinyin-portable" content="1" />'
+
+GITHUB_REPO = "GabrieleTondi/PinYin-Chinese-Exam"
+GITHUB_LATEST_API = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
+PORTABLE_ASSET_NAME = "PinyinStudio-Portable-Offline.zip"
+ALLOWED_DOWNLOAD_PREFIX = f"https://github.com/{GITHUB_REPO}/releases/download/"
+UPDATER_USER_AGENT = "PinyinStudio-Portable-Updater"
 
 EXTRA_MIME = {
     ".js": "application/javascript; charset=utf-8",
@@ -43,9 +51,87 @@ EXTRA_MIME = {
 }
 
 
-def make_handler(dist_dir: Path, state_path: Path):
+def read_local_version(dist_dir: Path):
+    ver_path = dist_dir / "version.json"
+    if not ver_path.is_file():
+        return None
+    try:
+        obj = json.loads(ver_path.read_text(encoding="utf-8"))
+        v = obj.get("version")
+        return str(v).strip() if v else None
+    except Exception:
+        return None
+
+
+def fetch_latest_release():
+    req = urllib.request.Request(
+        GITHUB_LATEST_API,
+        headers={
+            "User-Agent": UPDATER_USER_AGENT,
+            "Accept": "application/vnd.github+json",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=5) as resp:
+        rel = json.loads(resp.read().decode("utf-8"))
+
+    tag = str(rel.get("tag_name") or "").strip()
+    raw_url = str(rel.get("html_url") or "")
+    html_url = (
+        raw_url
+        if raw_url.startswith(f"https://github.com/{GITHUB_REPO}/")
+        else f"https://github.com/{GITHUB_REPO}/releases/latest"
+    )
+    name = str(rel.get("name") or tag)
+    published_at = str(rel.get("published_at") or "")
+    asset_url = None
+    for a in rel.get("assets") or []:
+        if (
+            a.get("name") == PORTABLE_ASSET_NAME
+            and isinstance(a.get("browser_download_url"), str)
+            and a["browser_download_url"].startswith(ALLOWED_DOWNLOAD_PREFIX)
+        ):
+            asset_url = a["browser_download_url"]
+            break
+
+    return {
+        "tag": tag,
+        "htmlUrl": html_url,
+        "name": name,
+        "publishedAt": published_at,
+        "assetUrl": asset_url,
+    }
+
+
+def safe_extract_zip(zip_path: Path, dest_dir: Path):
+    dest_resolved = dest_dir.resolve()
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        for member in zf.infolist():
+            target = (dest_resolved / member.filename).resolve()
+            try:
+                target.relative_to(dest_resolved)
+            except ValueError as exc:
+                raise ValueError(f"Unsafe path in ZIP: {member.filename}") from exc
+            if member.is_dir():
+                target.mkdir(parents=True, exist_ok=True)
+            else:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with zf.open(member, "r") as src, open(target, "wb") as dst:
+                    shutil.copyfileobj(src, dst)
+
+
+def make_handler(dist_dir: Path, state_path: Path, port: int):
+    root_dir = state_path.parent
     dist_resolved = dist_dir.resolve()
     state_tmp = state_path.with_suffix(".json.tmp")
+    state_bak = root_dir / "progressi.json.bak"
+    update_tmp = root_dir / "_update_tmp"
+    dist_new = root_dir / "dist_new"
+    dist_old = root_dir / "dist_old"
+
+    def is_allowed_origin(origin_hdr) -> bool:
+        if not origin_hdr:
+            return True
+        return origin_hdr in (f"http://localhost:{port}", f"http://127.0.0.1:{port}")
 
     class PortableHandler(BaseHTTPRequestHandler):
         def log_message(self, format, *args):  # noqa: A002
@@ -71,6 +157,82 @@ def make_handler(dist_dir: Path, state_path: Path):
 
         def do_POST(self):
             parsed_url = urllib.parse.urlparse(self.path)
+            if parsed_url.path == "/api/update/apply":
+                if not is_allowed_origin(self.headers.get("Origin")):
+                    self._send_json(403, '{"ok":false,"error":"Origin non consentita"}')
+                    return
+                try:
+                    info = fetch_latest_release()
+                    asset_url = info["assetUrl"]
+                    if not asset_url or not asset_url.startswith(ALLOWED_DOWNLOAD_PREFIX):
+                        self._send_json(404, '{"ok":false,"error":"Asset portatile non trovato nella release"}')
+                        return
+
+                    if update_tmp.exists():
+                        shutil.rmtree(update_tmp, ignore_errors=True)
+                    update_tmp.mkdir(parents=True, exist_ok=True)
+                    zip_path = update_tmp / "release.zip"
+                    extract_dir = update_tmp / "extracted"
+
+                    req = urllib.request.Request(asset_url, headers={"User-Agent": UPDATER_USER_AGENT})
+                    with urllib.request.urlopen(req, timeout=120) as resp, open(zip_path, "wb") as out:
+                        shutil.copyfileobj(resp, out)
+
+                    safe_extract_zip(zip_path, extract_dir)
+
+                    sub_root = extract_dir / "PinyinStudio-Portable"
+                    payload_root = sub_root if (sub_root / "dist" / "index.html").is_file() else extract_dir
+                    new_dist_src = payload_root / "dist"
+                    if not (new_dist_src / "index.html").is_file():
+                        shutil.rmtree(update_tmp, ignore_errors=True)
+                        self._send_json(500, '{"ok":false,"error":"Pacchetto estratto non valido (dist/index.html mancante)"}')
+                        return
+
+                    # Safety backup of progressi.json (never overwrite progressi.json)
+                    if state_path.is_file():
+                        shutil.copy2(state_path, state_bak)
+
+                    # Atomic swap of dist/
+                    if dist_new.exists():
+                        shutil.rmtree(dist_new, ignore_errors=True)
+                    if dist_old.exists():
+                        shutil.rmtree(dist_old, ignore_errors=True)
+                    shutil.move(str(new_dist_src), str(dist_new))
+                    if dist_dir.exists():
+                        shutil.move(str(dist_dir), str(dist_old))
+                    try:
+                        shutil.move(str(dist_new), str(dist_dir))
+                    except Exception as exc:
+                        if dist_old.exists():
+                            shutil.move(str(dist_old), str(dist_dir))
+                        shutil.rmtree(dist_new, ignore_errors=True)
+                        shutil.rmtree(update_tmp, ignore_errors=True)
+                        self._send_json(500, json.dumps({"ok": False, "error": f"Errore sostituzione dist: {exc}"}))
+                        return
+                    if dist_old.exists():
+                        shutil.rmtree(dist_old, ignore_errors=True)
+
+                    # Best-effort update of launcher scripts & helper files
+                    for rel_file in ("LEGGIMI.txt", "Avvia.bat", "Avvia.command", "bin/server-win.ps1", "bin/server-unix.py"):
+                        src_file = payload_root / rel_file
+                        dst_file = root_dir / rel_file
+                        if src_file.is_file():
+                            try:
+                                dst_file.parent.mkdir(parents=True, exist_ok=True)
+                                shutil.copy2(src_file, dst_file)
+                                if rel_file in ("Avvia.command", "bin/server-unix.py"):
+                                    os.chmod(dst_file, 0o755)
+                            except Exception:
+                                pass
+
+                    shutil.rmtree(update_tmp, ignore_errors=True)
+                    self._send_json(200, json.dumps({"ok": True, "version": info["tag"]}))
+                except Exception as exc:
+                    if update_tmp.exists():
+                        shutil.rmtree(update_tmp, ignore_errors=True)
+                    self._send_json(500, json.dumps({"ok": False, "error": str(exc)}))
+                return
+
             if parsed_url.path != "/api/state":
                 self._send_json(404, '{"ok":false,"error":"Not found"}')
                 return
@@ -111,7 +273,35 @@ def make_handler(dist_dir: Path, state_path: Path):
             req_path = parsed_url.path
 
             if req_path == "/api/ping":
-                self._send_json(200, '{"ok":true,"portable":true}')
+                self._send_json(200, '{"ok":true,"portable":true,"canSelfUpdate":true}')
+                return
+
+            if req_path == "/api/update/check":
+                cur_ver = read_local_version(dist_dir)
+                try:
+                    info = fetch_latest_release()
+                    self._send_json(
+                        200,
+                        json.dumps({
+                            "ok": True,
+                            "currentVersion": cur_ver,
+                            "latestVersion": info["tag"],
+                            "hasAsset": bool(info["assetUrl"]),
+                            "releaseUrl": info["htmlUrl"],
+                            "releaseName": info["name"],
+                            "publishedAt": info["publishedAt"],
+                        }),
+                    )
+                except Exception as exc:
+                    self._send_json(
+                        200,
+                        json.dumps({
+                            "ok": False,
+                            "offline": True,
+                            "currentVersion": cur_ver,
+                            "error": str(exc),
+                        }),
+                    )
                 return
 
             if req_path == "/api/state":
@@ -233,7 +423,7 @@ def main():
         print(f"[ERRORE] Cartella dist mancante in: {dist_dir}", file=sys.stderr)
         sys.exit(1)
 
-    handler = make_handler(dist_dir, state_path)
+    handler = make_handler(dist_dir, state_path, args.port)
     try:
         server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
     except OSError:

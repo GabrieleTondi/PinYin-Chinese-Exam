@@ -358,6 +358,22 @@
   animation: strokePulse 1.1s ease-in-out 2;
 }
 
+/* Update button glow when a newer GitHub Release is available */
+@keyframes updateGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent),
+                0 0 14px color-mix(in srgb, var(--accent) 38%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 0%, transparent),
+                0 0 22px color-mix(in srgb, var(--accent) 62%, transparent);
+  }
+}
+
+.update-btn-glow {
+  animation: updateGlowPulse 2s ease-in-out infinite;
+}
+
 /* Accessibility Trifecta (WWDC 2018–2023 §14) */
 @media (prefers-reduced-motion: reduce) {
   html,
@@ -376,8 +392,12 @@
   }
   .materialize-in,
   .toast-rise,
-  .stroke-mnemonic-pulse {
+  .stroke-mnemonic-pulse,
+  .update-btn-glow {
     animation: none !important;
+  }
+  .update-btn-glow {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent);
   }
 }
 

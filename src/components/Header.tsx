@@ -4,16 +4,20 @@ import {
   ClipboardCheck,
   Database,
   Ear,
+  ExternalLink,
   GraduationCap,
   Layers,
+  Loader2,
   Map,
   Menu,
   Moon,
+  RefreshCw,
   Sun,
   X,
 } from 'lucide-react';
 import type { ActiveTab, AudioSettings, DisplayToggles, ThemeMode, UiLang } from '../data/types';
 import { getStrings } from '../i18n/strings';
+import type { UpdateInfo } from '../utils/updater';
 import { VoiceSelector } from './AudioButton';
 import { SegmentedNav } from './SegmentedNav';
 
@@ -29,6 +33,9 @@ interface HeaderProps {
   uiLang: UiLang;
   onLangToggle: () => void;
   onOpenData: () => void;
+  updateInfo: UpdateInfo;
+  onApplyUpdate: () => void;
+  onDismissUpdateError: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -43,10 +50,25 @@ export const Header: React.FC<HeaderProps> = ({
   uiLang,
   onLangToggle,
   onOpenData,
+  updateInfo,
+  onApplyUpdate,
+  onDismissUpdateError,
 }) => {
   const s = getStrings(uiLang);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const isUpdateAvailable = updateInfo.status === 'available';
+  const isUpdating = updateInfo.status === 'updating';
+  const updateTooltip = isUpdateAvailable
+    ? `${s.updater.availableTip}: ${updateInfo.latestVersion} (${updateInfo.currentVersion})`
+    : isUpdating
+    ? s.updater.updating
+    : updateInfo.status === 'offline'
+    ? `${s.updater.offline} · ${updateInfo.currentVersion}`
+    : updateInfo.status === 'checking'
+    ? s.updater.checking
+    : `${s.updater.upToDate} (${updateInfo.currentVersion})`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
@@ -100,6 +122,40 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Right utility controls */}
         <div className="flex items-center gap-1.5 shrink-0">
           <VoiceSelector settings={audio} onChange={onAudioChange} uiLang={uiLang} />
+          <button
+            type="button"
+            onClick={isUpdateAvailable ? onApplyUpdate : undefined}
+            disabled={!isUpdateAvailable || isUpdating}
+            title={updateTooltip}
+            aria-label={updateTooltip}
+            className={`relative inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-all ${
+              isUpdateAvailable
+                ? 'pressable update-btn-glow border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)] cursor-pointer'
+                : isUpdating
+                ? 'border-[var(--accent)]/60 bg-[var(--accent-soft)] text-[var(--accent)] cursor-wait'
+                : 'border-[var(--border)] bg-[var(--surface)]/50 text-[var(--ink-muted)] opacity-55 cursor-default'
+            }`}
+          >
+            {isUpdateAvailable && (
+              <span
+                aria-hidden="true"
+                className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full border-2 border-[var(--bg)] bg-[#22c55e]"
+              />
+            )}
+            {isUpdating ? (
+              <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
+            ) : (
+              <RefreshCw className="h-3.5 w-3.5 shrink-0" />
+            )}
+            <span className="hidden sm:inline whitespace-nowrap">
+              {isUpdating ? s.updater.updating : s.updater.button}
+            </span>
+            {isUpdateAvailable && updateInfo.latestVersion && (
+              <span className="hidden md:inline font-mono-ui text-[10px] opacity-90">
+                {updateInfo.latestVersion}
+              </span>
+            )}
+          </button>
           <button
             type="button"
             onClick={onLangToggle}
@@ -175,6 +231,36 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Dismissible Update Error Strip */}
+      {updateInfo.status === 'error' && updateInfo.error && (
+        <div className="border-t border-[var(--status-forget)]/35 bg-[var(--status-forget-bg)] text-[var(--status-forget)]">
+          <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6">
+            <span className="font-medium">
+              {s.updater.errorPrefix}: {updateInfo.error}
+            </span>
+            <div className="flex items-center gap-3 shrink-0">
+              <a
+                href={updateInfo.releaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold underline underline-offset-2"
+              >
+                {s.updater.openRelease}
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <button
+                type="button"
+                onClick={onDismissUpdateError}
+                aria-label={s.updater.dismiss}
+                className="rounded p-0.5 hover:bg-black/10 cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Mobile Drawer */}
       {menuOpen && (

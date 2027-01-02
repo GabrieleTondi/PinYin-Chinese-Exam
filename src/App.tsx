@@ -31,6 +31,13 @@ import { ToneGymView } from './components/ToneGymView';
 import { GrammarView } from './components/GrammarView';
 import { DataModal } from './components/DataModal';
 import { TutorialModal } from './components/TutorialModal';
+import {
+  applyUpdate,
+  checkForUpdate,
+  createInitialUpdateInfo,
+  CURRENT_VERSION,
+  type UpdateInfo,
+} from './utils/updater';
 
 export default function App(): React.ReactElement {
   const [state, setState] = useState<AppState>(() => loadState());
@@ -43,6 +50,7 @@ export default function App(): React.ReactElement {
   const [portableStatus, setPortableStatus] = useState<PortableSyncStatus>(() =>
     isPortableMode() ? 'loading' : 'off',
   );
+  const [updateInfo, setUpdateInfo] = useState<UpdateInfo>(() => createInitialUpdateInfo());
   const portableHydratedRef = useRef(false);
   const portableSaveTimerRef = useRef<number | null>(null);
 
@@ -117,6 +125,53 @@ export default function App(): React.ReactElement {
       }
     };
   }, [state, tutorialSeenFlag]);
+
+  // Check for newer GitHub Release silently on mount and every 30 min
+  useEffect(() => {
+    let cancelled = false;
+    const runCheck = async () => {
+      const next = await checkForUpdate();
+      if (!cancelled) {
+        setUpdateInfo((prev) => (prev.status === 'updating' ? prev : next));
+      }
+    };
+    const startTimer = window.setTimeout(() => {
+      void runCheck();
+    }, 1200);
+    const intervalId = window.setInterval(() => {
+      void runCheck();
+    }, 30 * 60 * 1000);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(startTimer);
+      window.clearInterval(intervalId);
+    };
+  }, []);
+
+  const handleApplyUpdate = async () => {
+    if (updateInfo.status !== 'available') return;
+    const snapshot = updateInfo;
+    setUpdateInfo((prev) => ({ ...prev, status: 'updating', error: null }));
+    const res = await applyUpdate(snapshot);
+    if (!res.ok) {
+      setUpdateInfo({
+        ...snapshot,
+        status: 'error',
+        error: res.error || 'Unknown error',
+      });
+    } else if (!snapshot.canSelfUpdate) {
+      // Opened GitHub release page externally; keep button ready
+      setUpdateInfo(snapshot);
+    }
+  };
+
+  const handleDismissUpdateError = () => {
+    setUpdateInfo((prev) => ({
+      ...prev,
+      status: prev.latestVersion ? 'available' : 'up-to-date',
+      error: null,
+    }));
+  };
 
   const combinedVocab = useMemo<VocabItem[]>(
     () => [...ALL_VOCAB, ...state.customCards],
@@ -240,6 +295,9 @@ export default function App(): React.ReactElement {
           setState((prev) => ({ ...prev, uiLang: prev.uiLang === 'it' ? 'en' : 'it' }))
         }
         onOpenData={() => setDataOpen(true)}
+        updateInfo={updateInfo}
+        onApplyUpdate={handleApplyUpdate}
+        onDismissUpdateError={handleDismissUpdateError}
       />
 
       {/* Apple depth push-back when any FluidSheet modal is active (§12) */}
@@ -331,7 +389,7 @@ export default function App(): React.ReactElement {
 
         <footer className="border-t border-[var(--border)] bg-[var(--surface)]/75">
           <div className="mx-auto flex max-w-[1360px] flex-col gap-1 px-4 py-4 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <span>Pīnyīn Studio · New Concept Chinese 1 (Lezioni 1–14)</span>
+            <span>Pīnyīn Studio {CURRENT_VERSION} · New Concept Chinese 1 (Lezioni 1–14)</span>
             <span className="font-mono-ui">100% materiale del corso · localStorage · offline SVG & MP3</span>
           </div>
         </footer>

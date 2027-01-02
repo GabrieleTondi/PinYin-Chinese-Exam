@@ -38,6 +38,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.includes('/api/')) return;
+  if (url.pathname.endsWith('/version.json')) return;
 
   // Navigation requests: network-first with offline fallback to cached app shell
   if (request.mode === 'navigate') {

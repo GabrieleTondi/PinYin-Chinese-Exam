@@ -262,6 +262,9 @@ export const CHAR_DICT: Record<string, CharEntry> = {
   移: { pinyin: 'yí', tone: 2, meaningEn: 'move, shift', meaningIt: 'spostare, muovere', pos: 'v.' },
   意: { pinyin: 'yì', tone: 4, meaningEn: 'meaning, idea', meaningIt: 'significato, idea', pos: 'n.' },
   力: { pinyin: 'lì', tone: 4, meaningEn: 'power, ability (听力 listening)', meaningIt: 'forza, abilità (听力 ascolto)', pos: 'n.' },
+  跳: { pinyin: 'tiào', tone: 4, meaningEn: 'to jump, leap; dance (跳舞)', meaningIt: 'saltare; ballare (跳舞)', pos: 'v.' },
+  舞: { pinyin: 'wǔ', tone: 3, meaningEn: 'dance (in 跳舞)', meaningIt: 'danza, ballo (in 跳舞)', pos: 'n./v.' },
+  包: { pinyin: 'bāo', tone: 1, meaningEn: 'bag, wrap (in 书包)', meaningIt: 'borsa, zaino (in 书包)', pos: 'n.' },
 };
 
 export function lookupChar(ch: string): CharEntry | null {

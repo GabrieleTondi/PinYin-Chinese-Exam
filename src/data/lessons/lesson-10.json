@@ -216,6 +216,42 @@
       ]
     },
     {
+      "id": "v10-shubao-bag",
+      "hanzi": "书包",
+      "pinyin": "shūbāo",
+      "pos": "n.",
+      "meaningEn": "schoolbag, backpack",
+      "meaningIt": "zaino scolastico, cartella",
+      "category": "objects",
+      "lesson": 10,
+      "examples": [
+        {
+          "zh": "这是我的书包。",
+          "pinyin": "Zhè shì wǒ de shūbāo.",
+          "en": "This is my schoolbag.",
+          "it": "Questo è il mio zaino."
+        }
+      ]
+    },
+    {
+      "id": "v10-shubao-press",
+      "hanzi": "书报",
+      "pinyin": "shūbào",
+      "pos": "n.",
+      "meaningEn": "books and newspapers",
+      "meaningIt": "libri e giornali",
+      "category": "objects",
+      "lesson": 10,
+      "examples": [
+        {
+          "zh": "她喜欢看书报。",
+          "pinyin": "Tā xǐhuan kàn shūbào.",
+          "en": "She likes reading books and newspapers.",
+          "it": "Le piace leggere libri e giornali."
+        }
+      ]
+    },
+    {
       "id": "v10-xie",
       "hanzi": "写",
       "pinyin": "xiě",
