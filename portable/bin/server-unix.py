@@ -13,6 +13,8 @@ import re
 import shutil
 import socket
 import sys
+import threading
+import time
 import urllib.parse
 import urllib.request
 import webbrowser
@@ -25,6 +27,7 @@ PORTABLE_META = '<meta name="pinyin-portable" content="1" />'
 
 GITHUB_REPO = "GabrieleTondi/PinYin-Chinese-Exam"
 GITHUB_LATEST_API = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
+GITHUB_LATEST_REDIRECT_URL = f"https://github.com/{GITHUB_REPO}/releases/latest"
 PORTABLE_ASSET_NAME = "PinyinStudio-Portable-Offline.zip"
 ALLOWED_DOWNLOAD_PREFIX = f"https://github.com/{GITHUB_REPO}/releases/download/"
 UPDATER_USER_AGENT = "PinyinStudio-Portable-Updater"
@@ -63,7 +66,43 @@ def read_local_version(dist_dir: Path):
         return None
 
 
+def check_remote_asset_exists(url: str) -> bool:
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UPDATER_USER_AGENT})
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            return resp.status == 200
+    except Exception:
+        return False
+
+
 def fetch_latest_release():
+    # Primary path: rate-limit-free redirect on github.com/.../releases/latest
+    try:
+        req = urllib.request.Request(
+            GITHUB_LATEST_REDIRECT_URL,
+            method="HEAD",
+            headers={"User-Agent": UPDATER_USER_AGENT},
+        )
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            final_url = resp.geturl()
+        tag_prefix = re.escape(f"https://github.com/{GITHUB_REPO}/releases/tag/")
+        m = re.match(rf"^{tag_prefix}([^/?#]+)", final_url)
+        if m:
+            tag = urllib.parse.unquote(m.group(1)).strip()
+            if tag:
+                candidate_asset = f"{ALLOWED_DOWNLOAD_PREFIX}{tag}/{PORTABLE_ASSET_NAME}"
+                asset_url = candidate_asset if check_remote_asset_exists(candidate_asset) else None
+                return {
+                    "tag": tag,
+                    "htmlUrl": f"https://github.com/{GITHUB_REPO}/releases/tag/{tag}",
+                    "name": f"Pinyin Studio Portable Offline ({tag})",
+                    "publishedAt": "",
+                    "assetUrl": asset_url,
+                }
+    except Exception:
+        pass
+
+    # Fallback path: GitHub REST API
     req = urllib.request.Request(
         GITHUB_LATEST_API,
         headers={
@@ -79,7 +118,7 @@ def fetch_latest_release():
     html_url = (
         raw_url
         if raw_url.startswith(f"https://github.com/{GITHUB_REPO}/")
-        else f"https://github.com/{GITHUB_REPO}/releases/latest"
+        else GITHUB_LATEST_REDIRECT_URL
     )
     name = str(rel.get("name") or tag)
     published_at = str(rel.get("published_at") or "")
@@ -121,6 +160,7 @@ def safe_extract_zip(zip_path: Path, dest_dir: Path):
 
 def make_handler(dist_dir: Path, state_path: Path, port: int):
     root_dir = state_path.parent
+    root_dir_resolved = str(root_dir.resolve())
     dist_resolved = dist_dir.resolve()
     state_tmp = state_path.with_suffix(".json.tmp")
     state_bak = root_dir / "progressi.json.bak"
@@ -157,6 +197,14 @@ def make_handler(dist_dir: Path, state_path: Path, port: int):
 
         def do_POST(self):
             parsed_url = urllib.parse.urlparse(self.path)
+            if parsed_url.path == "/api/shutdown":
+                if not is_allowed_origin(self.headers.get("Origin")):
+                    self._send_json(403, '{"ok":false,"error":"Origin non consentita"}')
+                    return
+                self._send_json(200, '{"ok":true,"stopping":true}')
+                threading.Thread(target=self.server.shutdown, daemon=True).start()
+                return
+
             if parsed_url.path == "/api/update/apply":
                 if not is_allowed_origin(self.headers.get("Origin")):
                     self._send_json(403, '{"ok":false,"error":"Origin non consentita"}')
@@ -273,7 +321,17 @@ def make_handler(dist_dir: Path, state_path: Path, port: int):
             req_path = parsed_url.path
 
             if req_path == "/api/ping":
-                self._send_json(200, '{"ok":true,"portable":true,"canSelfUpdate":true}')
+                cur_ver = read_local_version(dist_dir)
+                self._send_json(
+                    200,
+                    json.dumps({
+                        "ok": True,
+                        "portable": True,
+                        "canSelfUpdate": True,
+                        "version": cur_ver,
+                        "rootDir": root_dir_resolved,
+                    }),
+                )
                 return
 
             if req_path == "/api/update/check":
@@ -343,7 +401,7 @@ def make_handler(dist_dir: Path, state_path: Path, port: int):
 
             total = candidate.stat().st_size
             range_hdr = self.headers.get("Range")
-            cache_ctrl = "public, max-age=3600" if ext in (".js", ".css") else "no-cache"
+            cache_ctrl = "no-store" if candidate.name.lower() == "version.json" else ("public, max-age=3600" if ext in (".js", ".css") else "no-cache")
 
             if range_hdr and total > 0:
                 m = re.match(r"^bytes=(\d*)-(\d*)$", range_hdr.strip())
@@ -399,9 +457,24 @@ def make_handler(dist_dir: Path, state_path: Path, port: int):
     return PortableHandler
 
 
-def is_already_running(url: str) -> bool:
+def _local_opener():
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def get_existing_ping_info(url: str):
     try:
-        with urllib.request.urlopen(f"{url}api/ping", timeout=0.8) as resp:
+        with _local_opener().open(f"{url}api/ping", timeout=0.8) as resp:
+            if resp.status == 200:
+                return json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return None
+    return None
+
+
+def request_graceful_shutdown(url: str) -> bool:
+    try:
+        req = urllib.request.Request(f"{url}api/shutdown", data=b"", method="POST")
+        with _local_opener().open(req, timeout=1.0) as resp:
             return resp.status == 200
     except Exception:
         return False
@@ -415,25 +488,63 @@ def main():
 
     bin_dir = Path(__file__).resolve().parent
     root_dir = bin_dir.parent
+    root_dir_resolved = str(root_dir.resolve())
     dist_dir = root_dir / "dist"
     state_path = root_dir / "progressi.json"
-    url = f"http://localhost:{args.port}/"
+    port = args.port
+    url = f"http://localhost:{port}/"
 
     if not (dist_dir / "index.html").is_file():
         print(f"[ERRORE] Cartella dist mancante in: {dist_dir}", file=sys.stderr)
         sys.exit(1)
 
-    handler = make_handler(dist_dir, state_path, args.port)
+    local_ver = read_local_version(dist_dir)
+    handler = make_handler(dist_dir, state_path, port)
+    server = None
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
+        server = ThreadingHTTPServer(("127.0.0.1", port), handler)
     except OSError:
-        if is_already_running(url):
-            print(f"[INFO] Pinyin Studio e gia in esecuzione su {url}")
+        ping = get_existing_ping_info(url)
+        same_root = bool(
+            ping
+            and ping.get("ok")
+            and ping.get("rootDir")
+            and str(ping.get("rootDir")).rstrip("/\\") == root_dir_resolved.rstrip("/\\")
+        )
+        same_ver = bool(ping and ping.get("version") and local_ver and str(ping.get("version")).strip() == local_ver)
+        if same_root and same_ver:
+            print(f"[INFO] Pinyin Studio ({local_ver}) e gia in esecuzione su {url}")
             if not args.no_open:
                 webbrowser.open(url)
             sys.exit(0)
-        print(f"[ERRORE] Porta {args.port} occupata da un altro programma.", file=sys.stderr)
-        sys.exit(1)
+
+        if ping and ping.get("ok"):
+            print(f"[INFO] Trovata un'altra istanza su {url}. Tentativo di chiusura ordinata...")
+            request_graceful_shutdown(url)
+            for _ in range(6):
+                time.sleep(0.25)
+                try:
+                    server = ThreadingHTTPServer(("127.0.0.1", port), handler)
+                    break
+                except OSError:
+                    pass
+
+        if server is None:
+            orig_port = port
+            for p in range(orig_port + 1, orig_port + 21):
+                try:
+                    cand_handler = make_handler(dist_dir, state_path, p)
+                    server = ThreadingHTTPServer(("127.0.0.1", p), cand_handler)
+                    port = p
+                    url = f"http://localhost:{port}/"
+                    print(f"[INFO] Porta {orig_port} occupata: avvio questa versione ({local_ver}) su {url}")
+                    break
+                except OSError:
+                    continue
+
+        if server is None:
+            print(f"[ERRORE] Nessuna porta libera da {args.port} a {args.port + 20}.", file=sys.stderr)
+            sys.exit(1)
 
     print("")
     print("=== Pinyin Studio - Versione Portatile Offline ===")

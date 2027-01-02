@@ -19,14 +19,17 @@ $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $maxPostBytes = 5 * 1024 * 1024
 $githubRepo = 'GabrieleTondi/PinYin-Chinese-Exam'
 $githubLatestApi = "https://api.github.com/repos/$githubRepo/releases/latest"
+$githubLatestRedirectUrl = "https://github.com/$githubRepo/releases/latest"
 $portableAssetName = 'PinyinStudio-Portable-Offline.zip'
 $allowedDownloadPrefix = "https://github.com/$githubRepo/releases/download/"
 $updaterUserAgent = 'PinyinStudio-Portable-Updater'
+$rootDirFull = [System.IO.Path]::GetFullPath($rootDir).TrimEnd([System.IO.Path]::DirectorySeparatorChar)
 $versionJsonPath = Join-Path $distDir 'version.json'
 $stateBakPath = Join-Path $rootDir 'progressi.json.bak'
 $updateTmpDir = Join-Path $rootDir '_update_tmp'
 $distNewDir = Join-Path $rootDir 'dist_new'
 $distOldDir = Join-Path $rootDir 'dist_old'
+$shouldStop = $false
 
 try {
     [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor [System.Net.SecurityProtocolType]::Tls12
@@ -50,7 +53,61 @@ function Escape-JsonString([string]$s) {
     return $s.Replace('\', '\\').Replace('"', '\"').Replace("`r", '\r').Replace("`n", '\n').Replace("`t", '\t')
 }
 
+function Test-RemoteAssetExists {
+    param([string]$Url)
+    try {
+        $req = [System.Net.HttpWebRequest]::Create($Url)
+        $req.Method = 'HEAD'
+        $req.UserAgent = $updaterUserAgent
+        $req.AllowAutoRedirect = $true
+        $req.Timeout = 5000
+        $req.ReadWriteTimeout = 5000
+        $resp = $req.GetResponse()
+        try {
+            return ([int]$resp.StatusCode -eq 200)
+        } finally {
+            $resp.Close()
+        }
+    } catch {
+        return $false
+    }
+}
+
 function Get-LatestReleaseInfo {
+    # Primary path: rate-limit-free redirect on github.com/.../releases/latest
+    try {
+        $req = [System.Net.HttpWebRequest]::Create($githubLatestRedirectUrl)
+        $req.Method = 'HEAD'
+        $req.UserAgent = $updaterUserAgent
+        $req.AllowAutoRedirect = $true
+        $req.Timeout = 5000
+        $req.ReadWriteTimeout = 5000
+        $resp = $req.GetResponse()
+        try {
+            $finalUrl = [string]$resp.ResponseUri.AbsoluteUri
+        } finally {
+            $resp.Close()
+        }
+        $tagPrefix = [regex]::Escape("https://github.com/$githubRepo/releases/tag/")
+        if ($finalUrl -match "^${tagPrefix}([^/?#]+)") {
+            $tag = [System.Uri]::UnescapeDataString($Matches[1]).Trim()
+            if ($tag) {
+                $candidateAsset = "${allowedDownloadPrefix}${tag}/${portableAssetName}"
+                $assetUrl = if (Test-RemoteAssetExists -Url $candidateAsset) { $candidateAsset } else { $null }
+                return @{
+                    tag = $tag
+                    htmlUrl = "https://github.com/$githubRepo/releases/tag/$tag"
+                    name = "Pinyin Studio Portable Offline ($tag)"
+                    publishedAt = ''
+                    assetUrl = $assetUrl
+                }
+            }
+        }
+    } catch {
+        # Fall through to GitHub REST API fallback
+    }
+
+    # Fallback path: GitHub REST API
     $req = [System.Net.HttpWebRequest]::Create($githubLatestApi)
     $req.Method = 'GET'
     $req.UserAgent = $updaterUserAgent
@@ -70,7 +127,7 @@ function Get-LatestReleaseInfo {
     }
     $rel = ConvertFrom-Json -InputObject $json -ErrorAction Stop
     $tag = if ($rel.tag_name) { ([string]$rel.tag_name).Trim() } else { '' }
-    $htmlUrl = if ($rel.html_url -and ([string]$rel.html_url).StartsWith("https://github.com/$githubRepo/")) { [string]$rel.html_url } else { "https://github.com/$githubRepo/releases/latest" }
+    $htmlUrl = if ($rel.html_url -and ([string]$rel.html_url).StartsWith("https://github.com/$githubRepo/")) { [string]$rel.html_url } else { $githubLatestRedirectUrl }
     $relName = if ($rel.name) { [string]$rel.name } else { $tag }
     $publishedAt = if ($rel.published_at) { [string]$rel.published_at } else { '' }
     $assetUrl = $null
@@ -191,10 +248,40 @@ function Send-Json {
     Send-Bytes -Response $Response -StatusCode $StatusCode -Bytes $bytes -ContentType 'application/json; charset=utf-8' -CacheControl 'no-store'
 }
 
-function Test-AlreadyRunning {
+function Get-ExistingPingInfo {
+    param([string]$UrlBase)
     try {
-        $req = [System.Net.WebRequest]::Create("${baseUrl}api/ping")
+        $req = [System.Net.HttpWebRequest]::Create("${UrlBase}api/ping")
+        $req.Method = 'GET'
+        $req.Proxy = $null
         $req.Timeout = 800
+        $req.ReadWriteTimeout = 800
+        $resp = $req.GetResponse()
+        try {
+            $sr = New-Object System.IO.StreamReader($resp.GetResponseStream(), $utf8NoBom)
+            try {
+                $txt = $sr.ReadToEnd()
+            } finally {
+                $sr.Dispose()
+            }
+        } finally {
+            $resp.Close()
+        }
+        return (ConvertFrom-Json -InputObject $txt -ErrorAction Stop)
+    } catch {
+        return $null
+    }
+}
+
+function Request-GracefulShutdown {
+    param([string]$UrlBase)
+    try {
+        $req = [System.Net.HttpWebRequest]::Create("${UrlBase}api/shutdown")
+        $req.Method = 'POST'
+        $req.Proxy = $null
+        $req.ContentLength = 0
+        $req.Timeout = 1000
+        $req.ReadWriteTimeout = 1000
         $resp = $req.GetResponse()
         $resp.Close()
         return $true
@@ -203,22 +290,72 @@ function Test-AlreadyRunning {
     }
 }
 
-$listener = New-Object System.Net.HttpListener
-$listener.Prefixes.Add($baseUrl)
+function Start-ListenerOnPort {
+    param([int]$TargetPort)
+    $l = New-Object System.Net.HttpListener
+    $l.Prefixes.Add("http://localhost:$TargetPort/")
+    try {
+        $l.Start()
+        return $l
+    } catch {
+        try { $l.Close() } catch {}
+        return $null
+    }
+}
 
-try {
-    $listener.Start()
-} catch {
-    if (Test-AlreadyRunning) {
-        Write-Host "[INFO] Pinyin Studio e gia in esecuzione su $baseUrl" -ForegroundColor Yellow
+$localStartVer = Get-LocalAppVersion
+$listener = Start-ListenerOnPort -TargetPort $Port
+
+if ($null -eq $listener) {
+    $ping = Get-ExistingPingInfo -UrlBase $baseUrl
+    $sameRoot = $false
+    $sameVer = $false
+    if ($null -ne $ping -and $ping.ok) {
+        if ($ping.rootDir) {
+            $remoteRoot = [string]$ping.rootDir
+            $sameRoot = [string]::Equals($remoteRoot.TrimEnd('\','/'), $rootDirFull, [System.StringComparison]::OrdinalIgnoreCase)
+        }
+        if ($null -ne $ping.version -and $null -ne $localStartVer) {
+            $sameVer = ([string]$ping.version).Trim() -eq $localStartVer
+        }
+    }
+
+    if ($sameRoot -and $sameVer) {
+        Write-Host "[INFO] Pinyin Studio ($localStartVer) e gia in esecuzione su $baseUrl" -ForegroundColor Yellow
         if (-not $NoOpen) {
             Start-Process $baseUrl
         }
         exit 0
     }
-    Write-Host "[ERRORE] Impossibile avviare il server su $baseUrl" -ForegroundColor Red
-    Write-Host $_.Exception.Message -ForegroundColor Red
-    exit 1
+
+    if ($null -ne $ping -and $ping.ok) {
+        Write-Host "[INFO] Trovata un'altra istanza su $baseUrl. Tentativo di chiusura ordinata..." -ForegroundColor Yellow
+        $null = Request-GracefulShutdown -UrlBase $baseUrl
+        for ($attempt = 0; $attempt -lt 6; $attempt++) {
+            Start-Sleep -Milliseconds 250
+            $listener = Start-ListenerOnPort -TargetPort $Port
+            if ($null -ne $listener) { break }
+        }
+    }
+
+    if ($null -eq $listener) {
+        $origPort = $Port
+        for ($p = $origPort + 1; $p -le $origPort + 20; $p++) {
+            $candidateListener = Start-ListenerOnPort -TargetPort $p
+            if ($null -ne $candidateListener) {
+                $Port = $p
+                $baseUrl = "http://localhost:$Port/"
+                $listener = $candidateListener
+                Write-Host "[INFO] Porta $origPort occupata: avvio questa versione ($localStartVer) su $baseUrl" -ForegroundColor Yellow
+                break
+            }
+        }
+    }
+
+    if ($null -eq $listener) {
+        Write-Host "[ERRORE] Impossibile avviare il server su nessuna porta da $Port a $($Port + 20)." -ForegroundColor Red
+        exit 1
+    }
 }
 
 Write-Host ''
@@ -233,7 +370,7 @@ if (-not $NoOpen) {
 }
 
 try {
-    while ($listener.IsListening) {
+    while ($listener.IsListening -and -not $shouldStop) {
         $context = $listener.GetContext()
         $request = $context.Request
         $response = $context.Response
@@ -243,7 +380,24 @@ try {
             $rawPath = $request.Url.AbsolutePath
 
             if ($rawPath -eq '/api/ping') {
-                Send-Json -Response $response -StatusCode 200 -JsonText '{"ok":true,"portable":true,"canSelfUpdate":true}'
+                $curVer = Get-LocalAppVersion
+                $curVerJson = if ($curVer) { '"' + (Escape-JsonString $curVer) + '"' } else { 'null' }
+                $rootEsc = Escape-JsonString $rootDirFull
+                Send-Json -Response $response -StatusCode 200 -JsonText ('{"ok":true,"portable":true,"canSelfUpdate":true,"version":' + $curVerJson + ',"rootDir":"' + $rootEsc + '"}')
+                continue
+            }
+
+            if ($rawPath -eq '/api/shutdown') {
+                if ($method -ne 'POST') {
+                    Send-Json -Response $response -StatusCode 405 -JsonText '{"ok":false,"error":"Metodo non consentito"}'
+                    continue
+                }
+                if (-not (Test-AllowedOrigin -Request $request)) {
+                    Send-Json -Response $response -StatusCode 403 -JsonText '{"ok":false,"error":"Origin non consentita"}'
+                    continue
+                }
+                Send-Json -Response $response -StatusCode 200 -JsonText '{"ok":true,"stopping":true}'
+                $shouldStop = $true
                 continue
             }
 
@@ -485,7 +639,7 @@ try {
             $totalLen = $fileInfo.Length
             $response.Headers['Accept-Ranges'] = 'bytes'
             $response.ContentType = $contentType
-            $response.Headers['Cache-Control'] = if ($ext -eq '.js' -or $ext -eq '.css') { 'public, max-age=3600' } else { 'no-cache' }
+            $response.Headers['Cache-Control'] = if ($candidate.EndsWith('version.json', [System.StringComparison]::OrdinalIgnoreCase)) { 'no-store' } elseif ($ext -eq '.js' -or $ext -eq '.css') { 'public, max-age=3600' } else { 'no-cache' }
 
             $rangeHeader = $request.Headers['Range']
             if ($rangeHeader -and $rangeHeader -match '^bytes=(\d*)-(\d*)$' -and $totalLen -gt 0) {
