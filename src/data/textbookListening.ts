@@ -395,8 +395,8 @@ export const TEXTBOOK_LISTENING_TRACKS: TextbookListeningTrack[] = [
     kind: 'pattern_qa',
     supportsQuestionOnly: true,
     titleZh: '模仿例子，提问并回答',
-    titleEn: 'Ask and answer following the example (也 · also)',
-    titleIt: 'Chiedi e rispondi seguendo l’esempio (也 · anche)',
+    titleEn: 'Ask and answer following the example (yě · also)',
+    titleIt: 'Chiedi e rispondi seguendo l’esempio (yě · anche)',
     instructionsEn: 'Practice asking nationalities in pairs using 也 (also).',
     instructionsIt: 'Esercitati a chiedere le nazionalità in coppia usando 也 (anche).',
     items: [
@@ -1431,8 +1431,8 @@ export const TEXTBOOK_LISTENING_TRACKS: TextbookListeningTrack[] = [
     kind: 'pattern_qa',
     supportsQuestionOnly: true,
     titleZh: '模仿例子，提问并回答',
-    titleEn: 'Ask and answer with 有没有 / 有…吗',
-    titleIt: 'Chiedi e rispondi con 有没有 / 有…吗',
+    titleEn: 'Ask and answer with yǒu méiyǒu / yǒu…ma',
+    titleIt: 'Chiedi e rispondi con yǒu méiyǒu / yǒu…ma',
     instructionsEn: 'Listen to the pattern drill contrasting negative 有没有 and positive 有…吗.',
     instructionsIt: 'Ascolta il drill che alterna domande 有没有 (negativo) e 有…吗 (positivo).',
     items: [
@@ -1695,8 +1695,8 @@ export const TEXTBOOK_LISTENING_TRACKS: TextbookListeningTrack[] = [
     kind: 'pattern_qa',
     supportsQuestionOnly: true,
     titleZh: '模仿例子，提问并回答',
-    titleEn: 'Ask and answer about locations (在不在…？ 在哪儿？)',
-    titleIt: 'Chiedi e rispondi sulle posizioni (在不在…？ 在哪儿？)',
+    titleEn: 'Ask and answer about locations (zài bú zài…? zài nǎr?)',
+    titleIt: 'Chiedi e rispondi sulle posizioni (zài bú zài…? zài nǎr?)',
     instructionsEn: 'Listen to the negation + actual location Q&A drill.',
     instructionsIt: 'Ascolta il drill con negazione e posizione effettiva.',
     items: [

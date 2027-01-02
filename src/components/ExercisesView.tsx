@@ -358,18 +358,18 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
           </div>
         </section>
 
-        {/* Section 1B: Professor's Listening Packet (听力.pdf Part 1–4) */}
+        {/* Section 1B: Professor's Listening Packet (PDF · Parts 1–4) */}
         <section className="space-y-4">
           <div className="flex flex-col gap-1">
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
               {uiLang === 'it'
-                ? 'Esercitazione Listening (听力.pdf · Part 1–4)'
-                : 'Listening Practice Packet (听力.pdf · Part 1–4)'}
+                ? 'Esercitazione Listening (PDF · Parti 1–4)'
+                : 'Listening Practice Packet (PDF · Parts 1–4)'}
             </h2>
             <p className="text-sm text-[var(--ink-muted)] max-w-2xl">
               {uiLang === 'it'
-                ? 'Tutte le 4 tipologie del PDF della professoressa: Vero/Falso su immagine, numeri e toni (es. 44/14/40, zhì/zhí/zhī), abbinamento 5 dialoghi e frasi con opzione 不知道.'
-                : 'All 4 formats from the professor’s listening PDF: picture True/False, numbers & tone triplets, 5-dialogue matching, and sentence Q&A including 不知道.'}
+                ? 'Tutte le 4 tipologie del PDF della professoressa: Vero/Falso su immagine, numeri e toni (es. 44/14/40, zhì/zhí/zhī), abbinamento 5 dialoghi e frasi con opzione bù zhīdào ("non si sa").'
+                : 'All 4 formats from the professor’s listening PDF: picture True/False, numbers & tone triplets, 5-dialogue matching, and sentence Q&A including bù zhīdào ("don’t know").'}
             </p>
           </div>
 
@@ -377,9 +377,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
             {([
               {
                 id: 'listen-pdf-1',
-                num: '听1',
+                num: 'P1',
                 titleEn: 'Part 1 · Picture + Audio → √ / ×',
-                titleIt: 'Part 1 · Immagine + Audio → Vero o Falso',
+                titleIt: 'Parte 1 · Immagine + Audio → Vero o Falso',
                 meta: `${LISTENING_PDF_PART1_TF.length} items`,
                 badge: completedExercises['listen-pdf-1']
                   ? `${completedExercises['listen-pdf-1'].score}/${completedExercises['listen-pdf-1'].total}`
@@ -388,9 +388,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
               },
               {
                 id: 'listen-pdf-2',
-                num: '听2',
+                num: 'P2',
                 titleEn: 'Part 2 · Numbers & Tone Triplets',
-                titleIt: 'Part 2 · Numeri (44/14/40) e Toni (zhì/zhí/zhī)',
+                titleIt: 'Parte 2 · Numeri (44/14/40) e Toni (zhì/zhí/zhī)',
                 meta: `${LISTENING_PDF_PART2_NUM_TONE.length} items`,
                 badge: completedExercises['listen-pdf-2']
                   ? `${completedExercises['listen-pdf-2'].score}/${completedExercises['listen-pdf-2'].total}`
@@ -399,9 +399,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
               },
               {
                 id: 'listen-pdf-3',
-                num: '听3',
+                num: 'P3',
                 titleEn: 'Part 3 · 5 Dialogues (M/F) → 5 Pictures',
-                titleIt: 'Part 3 · 5 dialoghi (女/男) → 5 immagini',
+                titleIt: 'Parte 3 · 5 dialoghi (F/M) → 5 immagini',
                 meta: `${LISTENING_PDF_PART3_DIAL_5IMG.reduce((acc, sItem) => acc + sItem.items.length, 0)} items · ${LISTENING_PDF_PART3_DIAL_5IMG.length} set`,
                 badge: (() => {
                   const doneSets = countCompletedSets('listen-pdf-3', LISTENING_PDF_PART3_DIAL_5IMG.length);
@@ -411,9 +411,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
               },
               {
                 id: 'listen-pdf-4',
-                num: '听4',
-                titleEn: 'Part 4 · Sentence + Q → A / B / C (不知道)',
-                titleIt: 'Part 4 · Frase + domanda (incl. 不知道)',
+                num: 'P4',
+                titleEn: 'Part 4 · Sentence + Q → A / B / C (incl. "don’t know")',
+                titleIt: 'Parte 4 · Frase + domanda (incl. "non si sa")',
                 meta: `${LISTENING_PDF_PART4_SENT_Q.length} items`,
                 badge: completedExercises['listen-pdf-4']
                   ? `${completedExercises['listen-pdf-4'].score}/${completedExercises['listen-pdf-4'].total}`
@@ -429,7 +429,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
               >
                 <div className="flex w-full items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-hanzi flex h-8 min-w-[2.25rem] items-center justify-center rounded-lg bg-[var(--accent)] px-1.5 text-xs font-bold text-[var(--accent-ink)]">
+                    <span className="font-mono-ui flex h-8 min-w-[2.25rem] items-center justify-center rounded-lg bg-[var(--accent)] px-1.5 text-xs font-bold text-[var(--accent-ink)]">
                       {c.num}
                     </span>
                     <span className="font-mono-ui text-[11px] uppercase text-[var(--ink-muted)]">
@@ -519,9 +519,11 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                     )}
                   </div>
                   <div className="space-y-0.5">
-                    <div className="font-hanzi text-sm font-bold leading-snug">{track.titleZh}</div>
-                    <div className="text-xs text-[var(--ink-muted)] leading-snug">
+                    <div className="text-sm font-semibold leading-snug">
                       {uiLang === 'it' ? track.titleIt : track.titleEn}
+                    </div>
+                    <div className="text-xs text-[var(--ink-muted)] leading-snug line-clamp-2">
+                      {uiLang === 'it' ? track.instructionsIt : track.instructionsEn}
                     </div>
                   </div>
                   <div className="flex w-full items-center justify-between border-t border-[var(--border)] pt-2.5 text-xs">
@@ -766,10 +768,9 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
         {/* Track header & master controls */}
         <div className="surface-card p-5 space-y-4">
           <div className="space-y-1">
-            <h1 className="font-hanzi text-xl sm:text-2xl font-bold">{track.titleZh}</h1>
-            <div className="text-sm font-semibold">
+            <h1 className="text-xl sm:text-2xl font-bold">
               {uiLang === 'it' ? track.titleIt : track.titleEn}
-            </div>
+            </h1>
             <p className="text-xs text-[var(--ink-muted)]">
               {uiLang === 'it' ? track.instructionsIt : track.instructionsEn}
             </p>
@@ -1758,8 +1759,8 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
 
     return renderRunnerShell(
       uiLang === 'it'
-        ? '听力.pdf Parte 1 · Immagine + Audio (√ / ×)'
-        : '听力.pdf Part 1 · Picture + Audio (√ / ×)',
+        ? 'Listening PDF Parte 1 · Immagine + Audio (√ / ×)'
+        : 'Listening PDF Part 1 · Picture + Audio (√ / ×)',
       items.length,
       idx,
       <div className="space-y-5">
@@ -1867,8 +1868,8 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
 
     return renderRunnerShell(
       uiLang === 'it'
-        ? `听力.pdf Parte 2 · ${item.kind === 'number' ? 'Numeri' : 'Triplette tonali'}`
-        : `听力.pdf Part 2 · ${item.kind === 'number' ? 'Numbers' : 'Tone Triplets'}`,
+        ? `Listening PDF Parte 2 · ${item.kind === 'number' ? 'Numeri' : 'Triplette tonali'}`
+        : `Listening PDF Part 2 · ${item.kind === 'number' ? 'Numbers' : 'Tone Triplets'}`,
       items.length,
       idx,
       <div className="space-y-5">
@@ -1960,7 +1961,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
     };
 
     return renderRunnerShell(
-      uiLang === 'it' ? `听力.pdf Parte 3 · ${set.titleIt}` : `听力.pdf Part 3 · ${set.titleEn}`,
+      uiLang === 'it' ? `Listening PDF Parte 3 · ${set.titleIt}` : `Listening PDF Part 3 · ${set.titleEn}`,
       set.items.length,
       checked ? set.items.length : Object.keys(matchMap).length,
       <div className="space-y-5">
@@ -2012,7 +2013,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                     className="btn-secondary inline-flex h-9 shrink-0 items-center gap-1.5 px-3 text-xs"
                   >
                     {isPlayingThis ? <Volume2 className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                    {isPlayingThis ? s.audio.playing : (uiLang === 'it' ? 'Dialogo (女/男)' : 'Dialogue (M/F)')}
+                    {isPlayingThis ? s.audio.playing : (uiLang === 'it' ? 'Dialogo (F/M)' : 'Dialogue (M/F)')}
                   </button>
                   {checked && (
                     <div className="min-w-0 space-y-0.5 text-xs">
@@ -2096,16 +2097,16 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
 
     return renderRunnerShell(
       uiLang === 'it'
-        ? '听力.pdf Parte 4 · Ascolta frase e domanda'
-        : '听力.pdf Part 4 · Listen to Sentence & Question',
+        ? 'Listening PDF Parte 4 · Ascolta frase e domanda'
+        : 'Listening PDF Part 4 · Listen to Sentence & Question',
       items.length,
       idx,
       <div className="space-y-5">
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 text-center space-y-3">
           <p className="text-sm text-[var(--ink-muted)]">
             {uiLang === 'it'
-              ? 'Ascolta la frase e la domanda. Attenzione: se l’informazione non è detta, scegli 不知道!'
-              : 'Listen to the sentence and question. If not stated, pick 不知道 (don’t know)!'}
+              ? 'Ascolta la frase e la domanda. Attenzione: se l’informazione non è detta, scegli bù zhīdào!'
+              : 'Listen to the sentence and question. If not stated, pick bù zhīdào (don’t know)!'}
           </p>
           <button
             type="button"
